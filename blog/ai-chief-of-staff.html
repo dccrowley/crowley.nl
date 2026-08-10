@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://crowley.nl/blog/ai-chief-of-staff.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fira+Sans+Condensed:wght@900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"How I Built an AI Chief of Staff Using Claude Code","description":"I stopped using ChatGPT and built an AI Chief of Staff with memory, commands, and context. Here is why AI infrastructure beats better prompting.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"datePublished":"2026-03-01","publisher":{"@type":"Person","name":"Don Crowley"},"url":"https://crowley.nl/blog/ai-chief-of-staff.html","mainEntityOfPage":"https://crowley.nl/blog/ai-chief-of-staff.html","keywords":["Claude Code","AI Chief of Staff","AI productivity system","AI for design leaders","AI workflow automation"]}
 </script>
@@ -24,7 +24,7 @@ body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-he
 .blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
 .blog-main{max-width:var(--max-width)}
 .blog-sidebar{padding-top:.5rem}
-.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar h3{font-family:'Fira Sans Condensed',var(--sans);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
 .blog-sidebar ul{list-style:none;padding:0}
 .blog-sidebar li{margin-bottom:1rem}
 .blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
@@ -35,8 +35,8 @@ body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-he
 article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
 article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
 article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
-article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
-article h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
+article h2{font-family:'Fira Sans Condensed',var(--sans);font-size:1.35rem;font-weight:900;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article h3{font-family:'Fira Sans Condensed',var(--sans);font-size:1.05rem;font-weight:900;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
 article p{margin-bottom:1.15rem}
 article ul,article ol{margin:0 0 1.25rem 1.5rem}
 article li{margin-bottom:.4rem}
@@ -44,7 +44,7 @@ article strong{font-weight:600}
 .metric-inline{font-family:var(--serif);font-weight:600;color:var(--orange)}
 .pullquote{font-family:var(--serif);font-size:1.2rem;font-style:italic;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid var(--orange);color:var(--navy)}
 .outcome-block{background:var(--orange-light);border:1px solid var(--border);padding:1.5rem 2rem;margin:2rem 0;border-radius:6px}
-.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:.75rem;margin-top:0}
+.outcome-block h3{font-family:'Fira Sans Condensed',var(--sans);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:.75rem;margin-top:0}
 .outcome-block p{margin-bottom:.6rem}
 .outcome-block p:last-child{margin-bottom:0}
 table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}
