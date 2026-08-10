@@ -85,7 +85,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fira+Sans+Condensed:wght@900&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -369,7 +369,162 @@
             color: white;
             transform: translateY(-2px);
         }
-        
+
+        /* --- Hero parallax canvas (three.js) --- */
+        .hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            display: none;
+        }
+        .hero--webgl .hero-canvas { display: block; }
+        .hero--webgl .hero-shape-1,
+        .hero--webgl .hero-shape-2 { display: none; }
+
+        /* --- Hero cards (static fallback layout) --- */
+        .hero-stage {
+            margin-top: 4rem;
+        }
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .hero-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1.75rem 1.5rem 1.5rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 32px rgba(44, 62, 80, 0.07);
+            overflow: hidden;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+        .hero-card[data-card="0"]::before { background: linear-gradient(90deg, var(--orange), var(--coral)); }
+        .hero-card[data-card="1"]::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+        .hero-card[data-card="2"]::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+        .hero-card-index {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--orange);
+            opacity: 0.18;
+            line-height: 1;
+        }
+        .hero-card-title {
+            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--navy);
+            margin: 0.75rem 0;
+        }
+        .hero-card-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-mid);
+            flex: 1;
+        }
+        .hero-card-link {
+            display: inline-block;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--orange);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .hero-card-link:hover { color: #b34a00; }
+        .hero-card-link::after { content: ' \2192'; }
+
+        /* --- Hero cards, carousel-enhanced (three.js CSS3D) --- */
+        .hero--carousel .hero-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 460px;
+            gap: 56px;
+            align-items: center;
+        }
+        .hero--carousel .hero-text { max-width: 720px; }
+        .hero--carousel .hero-stage {
+            margin-top: 0;
+            position: relative;
+            height: 520px;
+            touch-action: pan-y;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .hero--carousel .hero-stage.is-dragging { cursor: grabbing; }
+        .hero--carousel .hero-cards { display: none; }
+        .hero-stage-view {
+            position: absolute;
+            inset: 0 0 56px 0;
+        }
+        .hero--carousel .hero-card {
+            width: 270px;
+            height: 372px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .hero-stage-controls {
+            display: none;
+        }
+        .hero--carousel .hero-stage-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        .stage-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .stage-btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        .stage-dots {
+            display: flex;
+            gap: 10px;
+        }
+        .stage-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: var(--border-light);
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .stage-dot.active {
+            background: var(--orange);
+            transform: scale(1.2);
+        }
+
         /* --- Sections --- */
         section {
             padding: var(--section-padding) 0;
@@ -385,10 +540,15 @@
         .section-header {
             margin-bottom: 60px;
         }
+        /* Headers without an intro paragraph: match the 40px of air
+           that intro-bearing headers have beneath their H2 */
+        .section-header--tight {
+            margin-bottom: 24px;
+        }
         .section-title {
-            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: clamp(2.25rem, 3.5vw, 3rem);
-            font-weight: 600;
+            font-weight: 900;
             color: var(--navy);
             margin-bottom: 1rem;
             position: relative;
@@ -470,9 +630,9 @@
             font-family: 'IBM Plex Serif', Georgia, serif;
         }
         .work-title {
-            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.5rem;
-            font-weight: 500;
+            font-weight: 900;
             color: var(--navy);
             margin-bottom: 0.75rem;
             line-height: 1.3;
@@ -714,9 +874,9 @@
             gap: 60px;
         }
         .writing-column h3 {
-            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.35rem;
-            font-weight: 600;
+            font-weight: 900;
             color: var(--navy);
             margin-bottom: 1.5rem;
             padding-bottom: 0.75rem;
@@ -863,6 +1023,18 @@
         }
 
         /* --- Responsive --- */
+        @media (max-width: 1200px) {
+            .hero--carousel .hero-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .hero--carousel .hero-stage {
+                height: 500px;
+                max-width: 560px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
         @media (max-width: 1024px) {
             .work-grid {
                 grid-template-columns: 1fr;
@@ -953,6 +1125,18 @@
             .btn {
                 text-align: center;
             }
+            .hero-cards {
+                grid-template-columns: 1fr;
+            }
+            .hero--carousel .hero-stage {
+                height: 440px;
+            }
+            .hero--carousel .hero-card {
+                width: 232px;
+                height: 340px;
+            }
+            .hero-card-title { font-size: 1.6rem; }
+            .hero-card-text { font-size: 0.92rem; }
         }
 
         /* --- Print --- */
@@ -993,22 +1177,52 @@
     
     <!-- Hero -->
     <section class="hero" id="main-content">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="shape shape-circle hero-shape-1"></div>
         <div class="shape shape-blob hero-shape-2"></div>
         <div class="hero-content">
-            <h1 class="hero-title">
-                I turn <span>design functions</span><br>
-                into business<br>
-                assets
-            </h1>
-            <p class="hero-subtitle">Design Leader &middot; 30 years &middot; Sony Music, Deutsche Bank, Aegon, Iddink Group, Alef Education</p>
-	    <p class="hero-location">Based in Abu Dhabi &middot; Irish citizen &middot; EU work rights &middot; Fluent Dutch<!-- &middot; Available for Europe--></p>
-            <p class="hero-description">
-                I started as a designer and never lost the craft instinct. What changed over three decades is where I direct it: towards the systems, decisions, and team structures that make design matter at an organisational level. I have led design in music, banking, insurance, government services, and EdTech. Today I run 17 people across three teams and eight nationalities, owning design and product operations for a platform serving over a million learners. I am ready to bring that experience to a European organisation that wants design to operate as a strategic function, not a finishing service.
-            </p>
-            <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">See the work</a>
-                <a href="https://www.linkedin.com/in/doncrowley/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View my LinkedIn profile</a>
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    I turn <span>design functions</span><br>
+                    into business<br>
+                    assets
+                </h1>
+                <p class="hero-subtitle">Design Leader &middot; 30 years &middot; Sony Music, Deutsche Bank, Aegon, Iddink Group, Alef Education</p>
+                <p class="hero-location">Based in Abu Dhabi &middot; Irish citizen &middot; EU work rights &middot; Fluent Dutch<!-- &middot; Available for Europe--></p>
+                <p class="hero-description">
+                    I started as a designer and never lost the craft instinct. What changed over three decades is where I direct it: towards the systems, decisions, and team structures that make design matter at an organisational level. I have led design in music, banking, insurance, government services, and EdTech. Today I run 17 people across three teams and eight nationalities, owning design and product operations for a platform serving over a million learners. I am ready to bring that experience to a European organisation that wants design to operate as a strategic function, not a finishing service.
+                </p>
+                <div class="hero-cta">
+                    <a href="#work" class="btn btn-primary">See the work</a>
+                    <a href="https://www.linkedin.com/in/doncrowley/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View my LinkedIn profile</a>
+                </div>
+            </div>
+            <div class="hero-stage" id="heroStage" role="region" aria-roledescription="carousel" aria-label="Three ways I add value">
+                <div class="hero-cards" id="heroCards">
+                    <article class="hero-card" data-card="0">
+                        <span class="hero-card-index" aria-hidden="true">01</span>
+                        <h3 class="hero-card-title">UX Strategy</h3>
+                        <p class="hero-card-text">Six user interviews unlocked a &euro;3M+ roadmap a board had stalled on for three years. Evidence, not enthusiasm.</p>
+                        <a href="magister.html" class="hero-card-link">See the case</a>
+                    </article>
+                    <article class="hero-card" data-card="1">
+                        <span class="hero-card-index" aria-hidden="true">02</span>
+                        <h3 class="hero-card-title">Design Operations</h3>
+                        <p class="hero-card-text">Sixty templates cut to 22 components. &pound;200K saved annually, production 40% faster.</p>
+                        <a href="design-system-ops.html" class="hero-card-link">See the case</a>
+                    </article>
+                    <article class="hero-card" data-card="2">
+                        <span class="hero-card-index" aria-hidden="true">03</span>
+                        <h3 class="hero-card-title">Team Leadership</h3>
+                        <p class="hero-card-text">Seventeen people, three teams, eight nationalities. Zero attrition in 18 months.</p>
+                        <a href="cross-cultural-org.html" class="hero-card-link">See the case</a>
+                    </article>
+                </div>
+                <div class="hero-stage-controls">
+                    <button type="button" class="stage-btn" id="stagePrev" aria-label="Previous card">&#8592;</button>
+                    <div class="stage-dots" id="stageDots"></div>
+                    <button type="button" class="stage-btn" id="stageNext" aria-label="Next card">&#8594;</button>
+                </div>
             </div>
         </div>
     </section>
@@ -1237,7 +1451,7 @@
     <section id="credentials" class="writing-section">
         <div class="shape shape-circle writing-shape"></div>
         <div class="section-container">
-            <div class="section-header">
+            <div class="section-header section-header--tight">
                 <h2 class="section-title">Credentials &amp; Writing</h2>
             </div>
             <div class="writing-grid">
@@ -1266,7 +1480,7 @@
     <section id="contact" class="contact">
         <div class="shape shape-blob contact-shape"></div>
         <div class="section-container contact-container">
-            <div class="section-header">
+            <div class="section-header section-header--tight">
                 <h2 class="section-title">Senior design leadership roles in Europe.</h2>
             </div>
             <div class="contact-content">
@@ -1289,6 +1503,16 @@
     <footer>
         <p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p>
     </footer>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./js/three.module.min.js",
+            "three/addons/renderers/CSS3DRenderer.js": "./js/CSS3DRenderer.js"
+        }
+    }
+    </script>
+    <script type="module" src="js/hero.js"></script>
 
     <script>
         // Scroll progress
