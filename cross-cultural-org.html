@@ -6,9 +6,11 @@
 <title>Building a Cross-Cultural Design Organisation — Don Crowley</title>
 <meta name="description" content="Leading 16 designers across 6 nationalities and 12 markets with zero attrition. How clarity, autonomy, and deliberate cultural navigation built a team that chose to stay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Sans+Condensed:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/fira-sans-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-weight:900;font-display:swap;src:url('fonts/fira-sans-condensed-900.woff2') format('woff2')}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --serif: 'IBM Plex Serif', Georgia, serif;
@@ -73,10 +75,10 @@
     line-height: 1.4;
   }
 
-  h1 {
+  h1{
     font-family: var(--serif);
     font-size: 2.2rem;
-    font-weight: 600;
+    font-weight:300;
     line-height: 1.25;
     margin-bottom: 1rem;
     letter-spacing: -0.01em;
@@ -90,26 +92,25 @@
   }
 
   h2{
-    font-family:'Fira Sans Condensed',var(--sans);
+    font-family:'Fira Sans Condensed','Arial Narrow',var(--sans);
     font-size: 1.35rem;
     font-weight:900;
     margin-top: 3.5rem;
     margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-  }
+    letter-spacing:.01em;
+  ;line-height:1.25}
 
   h3{
-    font-family:'Fira Sans Condensed',var(--sans);
+    font-family:'Fira Sans Condensed','Arial Narrow',var(--sans);
     font-size: 1rem;
     font-weight:900;
     margin-top: 2rem;
     margin-bottom: 0.6rem;
-  }
+  ;letter-spacing:.01em}
 
   p { margin-bottom: 1.2rem; }
 
-  .metric-inline {
-    font-family: var(--serif);
+  .metric-inline{
     font-weight: 600;
     font-size: 1.05rem;
   }
@@ -139,7 +140,7 @@
   }
 
   .outcome-block h3{
-    font-family:'Fira Sans Condensed',var(--sans);
+    font-family:'Fira Sans Condensed','Arial Narrow',var(--sans);
     font-size: 0.75rem;
     font-weight:900;
     text-transform: uppercase;
@@ -186,7 +187,7 @@
 
   @media (max-width: 600px) {
     html { font-size: 16px; }
-    h1 { font-size: 1.8rem; }
+    h1{ font-size: 1.8rem; }
     .case-meta dl { grid-template-columns: 1fr; gap: 1rem; }
     .container { padding: 2rem 1.25rem 4rem; }
   }

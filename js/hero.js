@@ -53,12 +53,13 @@ if (hero && !reduceMotion) {
         ctx.fillRect(0, 0, 256, 256);
         const glowTex = new THREE.CanvasTexture(glowCanvas);
 
-        // x/y in world units, z = depth (more negative = farther = slower)
+        // x/y in world units, z = depth (more negative = farther = slower).
+        // Three fields, all in the identity's orange range; kept away from
+        // the card stage and capped low so they stay background.
         const LAYERS = [
-            { color: 0xcc5500, x: 7.5, y: 3.4, z: -6, scale: 13, opacity: 0.26 },
+            { color: 0xcc5500, x: 8.5, y: 4.8, z: -6, scale: 12, opacity: 0.15 },
             { color: 0xf08866, x: -7.5, y: -3.6, z: -3, scale: 11, opacity: 0.22 },
-            { color: 0xe06633, x: 2.0, y: -4.2, z: -9, scale: 9, opacity: 0.14 },
-            { color: 0xffd93d, x: -3.5, y: 4.6, z: -12, scale: 10, opacity: 0.10 }
+            { color: 0xe06633, x: -2.0, y: -4.4, z: -9, scale: 9, opacity: 0.14 }
         ];
         const sprites = LAYERS.map((l) => {
             const mat = new THREE.SpriteMaterial({
@@ -172,7 +173,7 @@ if (hero && !reduceMotion) {
                 renderer.setSize(w, h);
                 camera.aspect = w / h;
                 const small = w < 480;
-                radius = small ? 190 : 260;
+                radius = small ? 240 : 350;
                 camera.position.set(0, 0, small ? 900 : 1080);
                 camera.updateProjectionMatrix();
                 needsRender = true;
@@ -192,6 +193,8 @@ if (hero && !reduceMotion) {
                     o.rotation.y = phi * TILT;
                     const facing = Math.cos(phi);
                     o.element.style.opacity = (0.3 + 0.7 * Math.max(0, facing)).toFixed(3);
+                    // Hide body copy on side cards — ghost index + title only
+                    o.element.classList.toggle('hero-card--aside', facing < 0.55);
                 });
             }
 
@@ -221,17 +224,13 @@ if (hero && !reduceMotion) {
                 target = rot + shortest(-i * step - rot);
                 needsRender = true;
             }
-            document.getElementById('stagePrev').addEventListener('click', () => {
-                target = Math.round((target + step) / step) * step;
+            function stepBy(dir) {
+                target = Math.round((target + dir * step) / step) * step;
                 needsRender = true;
-            });
-            document.getElementById('stageNext').addEventListener('click', () => {
-                target = Math.round((target - step) / step) * step;
-                needsRender = true;
-            });
+            }
             stage.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') { document.getElementById('stagePrev').click(); }
-                if (e.key === 'ArrowRight') { document.getElementById('stageNext').click(); }
+                if (e.key === 'ArrowLeft') { stepBy(1); e.preventDefault(); }
+                if (e.key === 'ArrowRight') { stepBy(-1); e.preventDefault(); }
             });
             // Bring a card to the front when its link receives focus
             cards.forEach((el, i) => {
@@ -244,7 +243,7 @@ if (hero && !reduceMotion) {
             const DRAG_K = Math.PI / 520; // radians per pixel
 
             stage.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('.stage-btn, .stage-dot')) return;
+                if (e.target.closest('.stage-dot')) return;
                 dragging = true;
                 moved = false;
                 startX = lastX = e.clientX;

@@ -85,9 +85,19 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fira+Sans+Condensed:wght@900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/fira-sans-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+
     <style>
+        /* Headline face is self-hosted: the wayfinding weight must not
+           depend on a third-party request */
+        @font-face {
+            font-family: 'Fira Sans Condensed';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url('fonts/fira-sans-condensed-900.woff2') format('woff2');
+        }
         :root {
             --orange: #CC5500;
             --coral: #E06633;
@@ -283,7 +293,7 @@
         
         /* --- Hero --- */
         .hero {
-            padding: calc(var(--section-padding) + 80px) 0 var(--section-padding);
+            padding: calc(var(--section-padding) + 48px) 0 var(--section-padding);
             position: relative;
             background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-white) 100%);
             overflow: hidden;
@@ -330,13 +340,13 @@
             margin-bottom: 2rem;
         }
         .hero-description {
-            font-size: 1.25rem;
-            line-height: 1.8;
+            font-size: 1.125rem;
+            line-height: 1.7;
             color: var(--text-mid);
             max-width: 780px;
         }
         .hero-cta {
-            margin-top: 2.5rem;
+            margin-top: 2rem;
             display: flex;
             gap: 1rem;
             flex-wrap: wrap;
@@ -424,7 +434,7 @@
             line-height: 1;
         }
         .hero-card-title {
-            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.9rem;
             font-weight: 900;
             line-height: 1.05;
@@ -436,6 +446,7 @@
             line-height: 1.6;
             color: var(--text-mid);
             flex: 1;
+            transition: opacity 0.25s ease;
         }
         .hero-card-link {
             display: inline-block;
@@ -444,7 +455,13 @@
             font-weight: 600;
             color: var(--orange);
             text-decoration: none;
-            transition: color 0.2s;
+            transition: color 0.2s, opacity 0.25s ease;
+        }
+        /* Side cards keep only ghost index + title: words you cannot
+           read are noise, not depth */
+        .hero-card--aside .hero-card-text,
+        .hero-card--aside .hero-card-link {
+            opacity: 0;
         }
         .hero-card-link:hover { color: #b34a00; }
         .hero-card-link::after { content: ' \2192'; }
@@ -460,7 +477,7 @@
         .hero--carousel .hero-stage {
             margin-top: 0;
             position: relative;
-            height: 520px;
+            height: 440px;
             touch-action: pan-y;
             cursor: grab;
             user-select: none;
@@ -474,53 +491,48 @@
         }
         .hero--carousel .hero-card {
             width: 270px;
-            height: 372px;
+            height: 344px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
         }
         .hero-stage-controls {
             display: none;
         }
+        /* Dots only, tethered to the card's left edge; drag and
+           click-a-side-card are the primary controls */
         .hero--carousel .hero-stage-controls {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 20px;
+            gap: 4px;
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
-        .stage-btn {
-            background: none;
-            border: 1px solid var(--border-light);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            font-size: 1rem;
-            color: var(--navy);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .stage-btn:hover {
-            border-color: var(--orange);
-            color: var(--orange);
+            left: calc(50% - 135px);
+            bottom: 14px;
         }
         .stage-dots {
             display: flex;
-            gap: 10px;
+            gap: 4px;
         }
         .stage-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
+            width: 24px;
+            height: 24px;
             border: none;
             padding: 0;
-            background: var(--border-light);
+            background: none;
+            position: relative;
             cursor: pointer;
+        }
+        .stage-dot::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 50%;
+            background: var(--border-light);
             transition: background 0.2s ease, transform 0.2s ease;
         }
-        .stage-dot.active {
+        .stage-dot:hover::before {
+            background: var(--pink);
+        }
+        .stage-dot.active::before {
             background: var(--orange);
             transform: scale(1.2);
         }
@@ -546,9 +558,11 @@
             margin-bottom: 24px;
         }
         .section-title {
-            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: clamp(2.25rem, 3.5vw, 3rem);
             font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.01em;
             color: var(--navy);
             margin-bottom: 1rem;
             position: relative;
@@ -630,12 +644,13 @@
             font-family: 'IBM Plex Serif', Georgia, serif;
         }
         .work-title {
-            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.5rem;
             font-weight: 900;
+            letter-spacing: 0.01em;
             color: var(--navy);
             margin-bottom: 0.75rem;
-            line-height: 1.3;
+            line-height: 1.15;
         }
         .work-org {
             font-size: 0.95rem;
@@ -874,9 +889,10 @@
             gap: 60px;
         }
         .writing-column h3 {
-            font-family: 'Fira Sans Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.35rem;
             font-weight: 900;
+            letter-spacing: 0.01em;
             color: var(--navy);
             margin-bottom: 1.5rem;
             padding-bottom: 0.75rem;
@@ -1029,7 +1045,7 @@
                 gap: 24px;
             }
             .hero--carousel .hero-stage {
-                height: 500px;
+                height: 440px;
                 max-width: 560px;
                 width: 100%;
                 margin: 0 auto;
@@ -1129,11 +1145,14 @@
                 grid-template-columns: 1fr;
             }
             .hero--carousel .hero-stage {
-                height: 440px;
+                height: 400px;
             }
             .hero--carousel .hero-card {
                 width: 232px;
-                height: 340px;
+                height: 320px;
+            }
+            .hero--carousel .hero-stage-controls {
+                left: calc(50% - 116px);
             }
             .hero-card-title { font-size: 1.6rem; }
             .hero-card-text { font-size: 0.92rem; }
@@ -1219,9 +1238,7 @@
                     </article>
                 </div>
                 <div class="hero-stage-controls">
-                    <button type="button" class="stage-btn" id="stagePrev" aria-label="Previous card">&#8592;</button>
                     <div class="stage-dots" id="stageDots"></div>
-                    <button type="button" class="stage-btn" id="stageNext" aria-label="Next card">&#8594;</button>
                 </div>
             </div>
         </div>
