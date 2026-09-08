@@ -1,0 +1,65 @@
+# crowley.nl — machine-readability headers
+# Deployed by FTPS mirror to a DirectAdmin / Apache-LiteSpeed host.
+# Goal: make the standalone structured-data file first-class for AI agents
+# and crawlers that strip inline <script> blocks.
+
+<IfModule mod_headers.c>
+  # Advertise the structured-data document on every response, so an agent
+  # that never parses the HTML can still discover it from the headers.
+  Header set Link "</schema.json>; rel=\"describedby\"; type=\"application/ld+json\""
+
+  # Serve the structured-data payload as JSON-LD and allow any origin to
+  # fetch it, so cross-origin AI readers are not blocked.
+  <Files "schema.json">
+    Header set Content-Type "application/ld+json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>
+
+# Fallback content type for hosts without mod_headers active for the file.
+<IfModule mod_mime.c>
+  AddType application/ld+json .jsonld
+</IfModule>
+
+# Custom 404 in the site's own visual language, replacing the bare Apache
+# default. Absolute path, so it resolves for a missing URL at any depth.
+# ErrorDocument cannot loop or redirect: if the host ignores it, the default
+# page is served instead and nothing else changes.
+ErrorDocument 404 /404.html
+
+# ── HSTS ─────────────────────────────────────────────────────────────────
+# Tells browsers to go straight to HTTPS next time, closing the plaintext
+# gap on the first request that the 301 below cannot protect.
+#
+# Deliberately starting at one week, not the usual year. HSTS is cached by
+# the browser and cannot be called back: if the certificate ever lapses,
+# visitors are hard-locked out for the whole max-age. One week is the
+# standard ramp-up value, and proves the setting is safe here.
+# To raise it once you are confident, change max-age to 31536000 (one year).
+# includeSubDomains and preload are intentionally omitted: preload is
+# effectively irreversible, and includeSubDomains would bind any future
+# subdomain to HTTPS before it has a certificate.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=604800"
+</IfModule>
+
+# ── Canonical host ───────────────────────────────────────────────────────
+# Send www to the apex, in a single hop, so all four host/protocol
+# combinations settle on https://crowley.nl. Keyed on HTTP_HOST, which is
+# reported the same way whether or not a proxy terminates TLS, so this
+# cannot loop: the target host never matches the condition that triggers it.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://crowley.nl%{REQUEST_URI} [L,R=301]
+
+  # Force TLS. Both conditions must hold before redirecting, which is the
+  # loop guard: on a host that terminates TLS at a proxy, Apache can see an
+  # HTTPS request as plain HTTP, and a naive %{HTTPS} check would then
+  # redirect https to https forever. Checking the forwarded-proto header as
+  # well means an already-secure request never matches.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://crowley.nl%{REQUEST_URI} [L,R=301]
+</IfModule>

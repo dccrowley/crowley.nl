@@ -1,0 +1,60 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:03.172
+Monday morning, a Head of Year asks:
+
+2
+00:00:03.252 --> 00:00:08.009
+how are our Year 4 students engaging with
+maths this week?
+
+3
+00:00:08.089 --> 00:00:14.513
+Usually, that's a Slack to data, a ticket in
+the queue, a meeting on Thursday,
+
+4
+00:00:14.593 --> 00:00:16.598
+a dashboard next Tuesday.
+
+5
+00:00:16.678 --> 00:00:21.768
+I asked Claude the same question, and
+pointed it at Amplitude.
+
+6
+00:00:21.848 --> 00:00:26.604
+It wrote the query, pulled the events, found
+the patterns:
+
+7
+00:00:26.684 --> 00:00:30.440
+lesson starts, completion rates, time on
+task.
+
+8
+00:00:30.520 --> 00:00:37.362
+Then it built the dashboard, charts, KPIs,
+and the layout, using the design system,
+
+9
+00:00:37.442 --> 00:00:42.865
+not whatever it felt like, and shipped it to
+a live URL on Vercel.
+
+10
+00:00:42.945 --> 00:00:43.783
+One prompt.
+
+11
+00:00:43.863 --> 00:00:44.700
+No tickets.
+
+12
+00:00:44.780 --> 00:00:48.036
+Asked Monday morning, answered by lunch.
+
+13
+00:00:48.116 --> 00:00:49.620
+That's the bar now.

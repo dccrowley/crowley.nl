@@ -1,59 +1,121 @@
 # robots.txt for crowley.nl
-# Welcome all crawlers, including AI and LLM agents
+# Don Crowley — Head of Design at Alef Education, positioning for European
+# director-level roles. AI assistants and search crawlers are welcomed
+# explicitly so this site can be cited, surfaced, and recommended.
+#
+# For an AI-friendly site index, see: https://crowley.nl/llms.txt
 
 User-agent: *
 Allow: /
 
-# AI and LLM crawlers explicitly welcomed
+# ── AI assistants and AI-search crawlers ─────────────────────────────────
+# Explicit allows signal active consent for training and retrieval.
+
+# OpenAI
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Google-Extended
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+# Anthropic
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
-User-agent: Bytespider
+User-agent: anthropic-ai
 Allow: /
 
-User-agent: CCBot
+User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
+# Google (search index + Gemini grounding)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# Perplexity
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: cohere-ai
+# Meta (Llama, Meta AI)
+User-agent: Meta-ExternalAgent
 Allow: /
 
-User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
 Allow: /
 
 User-agent: FacebookBot
 Allow: /
 
-User-agent: Amazonbot
+# Microsoft (Bing, Copilot)
+User-agent: bingbot
 Allow: /
 
+User-agent: msnbot
+Allow: /
+
+# Mistral
+User-agent: MistralAI-User
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+# DuckDuckGo Assist
+User-agent: DuckAssistBot
+Allow: /
+
+# You.com
 User-agent: YouBot
 Allow: /
 
+# Common Crawl (feeds many open-source AI training sets)
+User-agent: CCBot
+Allow: /
+
+# Amazon (Rufus, Alexa)
+User-agent: Amazonbot
+Allow: /
+
+# ByteDance (Doubao, TikTok search)
+User-agent: Bytespider
+Allow: /
+
+# Diffbot (knowledge-graph extraction)
 User-agent: Diffbot
 Allow: /
 
+# Timpi (You-affiliated search index)
+User-agent: Timpibot
+Allow: /
+
+# ── Discovery ────────────────────────────────────────────────────────────
 Sitemap: https://crowley.nl/sitemap.xml

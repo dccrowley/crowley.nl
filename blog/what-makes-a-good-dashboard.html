@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Make Dashboards Far Too Quickly — Don Crowley</title>
+<meta name="description" content="A good dashboard supports a decision someone actually has to make. The problem is rarely bad charts. It is the questions that never get asked before building.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/blog/what-makes-a-good-dashboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/blog/what-makes-a-good-dashboard.html">
+<meta property="og:title" content="We Make Dashboards Far Too Quickly">
+<meta property="og:description" content="A good dashboard supports a decision someone actually has to make. The problem is rarely bad charts. It is the questions that never get asked before building.">
+<meta property="og:image" content="https://crowley.nl/don-crowley-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-08-04">
+<meta property="article:author" content="Don Crowley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="We Make Dashboards Far Too Quickly">
+<meta name="twitter:description" content="A good dashboard supports a decision someone actually has to make. The problem is rarely bad charts. It is the questions that never get asked before building.">
+<meta name="twitter:image" content="https://crowley.nl/don-crowley-card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crowley.nl/blog/"},{"@type":"ListItem","position":3,"name":"We Make Dashboards Far Too Quickly","item":"https://crowley.nl/blog/what-makes-a-good-dashboard.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"We Make Dashboards Far Too Quickly","description":"A good dashboard supports a decision someone actually has to make. The problem is rarely bad charts. It is the questions that never get asked before building.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"datePublished":"2026-08-04","publisher":{"@type":"Person","name":"Don Crowley"},"url":"https://crowley.nl/blog/what-makes-a-good-dashboard.html","mainEntityOfPage":"https://crowley.nl/blog/what-makes-a-good-dashboard.html","keywords":["dashboard design","data visualisation","analytics","design leadership","information design"]}
+</script>
+    <link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
+.blog-main{max-width:var(--max-width)}
+.blog-sidebar{padding-top:.5rem}
+.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar ul{list-style:none;padding:0}
+.blog-sidebar li{margin-bottom:1rem}
+.blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
+.blog-sidebar li a:hover{color:var(--orange)}
+.blog-sidebar li.active a{color:var(--orange);font-weight:400}
+.blog-sidebar .sidebar-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.blog-sidebar .sidebar-cta a{color:var(--orange)}
+article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
+article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style: normal;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
+article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
+article p{margin-bottom:1.15rem}
+article ul,article ol{margin:0 0 1.25rem 1.5rem}
+article li{margin-bottom:.4rem}
+article strong{font-weight:600}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.2rem;font-style: normal;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.outcome-block{background:var(--bg-elev);border:none;padding:1.5rem 2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem;margin-top:0}
+.outcome-block p{margin-bottom:.6rem}
+.outcome-block p:last-child{margin-bottom:0}
+.post-nav{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem}
+.post-nav span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.post-nav a{color:var(--orange);text-decoration:none;font-weight:400}
+.post-nav a:hover{color:var(--navy)}
+footer{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:768px){.blog-layout{grid-template-columns:1fr;gap:2rem}.blog-sidebar{order:2;border-top:1px solid var(--border);padding-top:2rem}}
+@media(max-width:600px){html{font-size:16px}article h1{font-size:1.8rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}.blog-layout{padding:2rem 1.25rem 4rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="../index.html">Don Crowley</a>
+  <nav><a href="../index.html#work">Work</a><a href="index.html">Writing</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<div class="blog-layout">
+<main class="blog-main">
+<article>
+
+<h1>We Make Dashboards Far Too Quickly</h1>
+<p class="subtitle">A good dashboard supports a decision someone actually has to make. The problem is rarely bad charts. It is the questions that never get asked before building.</p>
+<p class="post-meta">Don Crowley &middot; August 2026 &middot; 4 min read</p>
+
+<p>Dashboards get made far too quickly. A question lands on Monday, a charting tool opens on Tuesday, and by Friday there is a screen full of numbers that everyone politely bookmarks. The speed feels like progress. Mostly it means nobody stopped to ask what the screen is for &mdash; and every organisation I have worked in carries the evidence: more dashboards than decisions.</p>
+
+<p>The difference between a dashboard that changes what someone does on a Tuesday and one that only gets bookmarked is not chart choice, and it is not visual polish. It is one question, asked before anything gets drawn: <strong>which decision does this support, and who makes it?</strong> If neither can be named, what is being built is a report, and it deserves to be built as one.</p>
+
+<h2>Five more questions do most of the work</h2>
+
+<p>Once the decision has a name, settle these. Every one of them changes what earns a place on the screen:</p>
+
+<ul>
+<li><strong>How often is it read, and under what pressure?</strong> A screen watched hourly by someone on shift and a screen opened weekly in a review meeting are different products that happen to share a name.</li>
+<li><strong>Must it fit one screen?</strong> Stephen Few's definition of a dashboard says yes. If your content will not fit, decide now whether to cut it or to admit you are building a page.</li>
+<li><strong>What is the comparison baseline?</strong> Previous period or same period last year. For anything seasonal, and everything in education is seasonal, previous period is actively misleading.</li>
+<li><strong>Whose week and whose clock?</strong> Week start, timezone, and whether the current period is complete cause more disputed numbers than chart choice ever does. A partial week reads as a collapse.</li>
+<li><strong>How many metrics can earn a place?</strong> Decide the ceiling before you fill the space. Four to six summary figures is a workable default. Beyond that it is a list, not a summary.</li>
+</ul>
+
+<h2>Say what the reader is looking at</h2>
+
+<p>Charts are abstract until words anchor them. They are supposed to help you understand, and they do &mdash; but a little explanation helps you understand even better. A header that says "Users over time" describes a topic and hands the reader the work of finding the point. A sub-header that says "Weekly active users rose for a third consecutive week" states the finding, and the chart underneath it becomes the evidence for that sentence. So give every chart both: a header that says what happened, and a sub-header that says what is being counted, over what window, and how to read any emphasis. And if the words and the chart ever disagree, readers believe the sentence &mdash; which is exactly why the words deserve the same care as the charts.</p>
+
+<div class="pullquote">"Clutter and confusion are failures of design, not attributes of information."<br>&mdash; Edward Tufte, <em>Envisioning Information</em></div>
+
+<h2>Design the failures, not just the success</h2>
+
+<p>Every wireframe I have ever been handed shows the dashboard fully loaded, every chart populated, every number healthy. Almost none show the other three states the screen will actually spend its life in: loading, empty, and stale. Those are where trust is won or lost. An empty state must separate "genuinely zero" from "nothing matched your filters" &mdash; zero is a finding, empty is a dead end. And a failed refresh must show the last known figure plainly marked as old, because an unmarked stale number that looks current is the single most expensive lie a dashboard can tell.</p>
+
+<p>The same goes for provenance. The cheapest region on any dashboard is a line of small text naming the source table, the week convention, the owner, and a route to the metric definitions. It is also the region that decides whether a number gets acted on or argued with. When a review meeting derails, it is almost never over the chart. It is over what "active user" means.</p>
+
+<h2>Record the why, and set an end-of-life date</h2>
+
+<p>Two habits separate a working dashboard from a future mystery. The first is recording the context of the decision on the screen itself. Dashboards outlive the conversations that created them: three months on, someone is staring at the screen asking why it was ever made, and nobody remembers what the question was. One line &mdash; what we wanted to know, who asked, and when &mdash; costs nothing at build time and saves the archaeology later.</p>
+
+<p>The second is newer, and it is one of the quietly liberating things about LLMs and MCP connections to live data: a dashboard that once took a sprint now takes an hour, which means it no longer has to be permanent to be worth building. Build it for the question, answer the question, and then trash it. A dashboard with an end-of-life date attached &mdash; a week, a month, whenever its use runs out &mdash; is not a lesser artefact. It is what stops the collection becoming a graveyard of screens nobody can explain. I have written before about <a href="question-to-dashboard.html">standing one up between a Monday-morning question and lunch</a>; the other half of that speed is being just as quick to take it down.</p>
+
+<h2>The test</h2>
+
+<p>So the test for any dashboard, existing or proposed, is short. Name the decision and the person who makes it. State the baseline on the screen. Give every chart a header that says what happened. Show me the empty state and the stale state. Tell me where the numbers come from, why this screen was built, and when it can be taken down. A dashboard that passes is a working tool, whatever it looks like. One that fails was made too quickly &mdash; and it is far cheaper to slow down before the build than to win back trust after it.</p>
+
+<div class="outcome-block">
+  <h3>The full reference</h3>
+  <p>I have published the complete version of this argument as a wireframe reference: nine regions, four reading phases, the four data states, and every claim traced to a primary source or plainly labelled as convention.</p>
+  <p><a href="../dashboard-anatomy.html">The Anatomy of a Dashboard &rarr;</a></p>
+</div>
+
+</article>
+
+<div class="post-nav">
+  <span>Next article</span>
+  <a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies &rarr;</a>
+</div>
+</main>
+<aside class="blog-sidebar">
+<h3>Articles</h3>
+<ul>
+<li><a href="webmcp-consent-theater.html">WebMCP: The Login Is the Trick, and the Loaded Gun</a></li>
+<li><a href="ai-that-disagrees.html">How I Made My AI Disagree With Me</a></li><li class="active"><a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly</a></li>
+<li><a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies</a></li>
+<li><a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch</a></li>
+<li><a href="school-administrator-sneakers.html">We Were Arrogant &mdash; And a School Administrator in Sneakers Proved It</a></li>
+<li><a href="ai-chief-of-staff.html">How I Built an AI Chief of Staff Using Claude Code</a></li>
+<li><a href="hiring-designers.html">Why I Stopped Trusting Job Titles When Hiring Designers</a></li>
+<li><a href="6-interviews-roadmap.html">How 6 User Interviews Changed a 10-Year Roadmap</a></li>
+</ul>
+<div class="sidebar-cta">
+<p>I write about design leadership, AI adoption, and building teams across cultures.</p>
+<p><a href="https://www.linkedin.com/in/doncrowley/">Follow on LinkedIn</a></p>
+</div>
+</aside>
+</div>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebMCP: The Login Is the Trick, and the Loaded Gun — Don Crowley</title>
+<meta name="description" content="WebMCP lets an AI agent drive a website through the browser session you are already logged into. That is the opportunity, and the danger. A working demo of three ways the consent dialogue can lie, and a handshake that cannot be fooled.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/blog/webmcp-consent-theater.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/blog/webmcp-consent-theater.html">
+<meta property="og:title" content="WebMCP: The Login Is the Trick, and the Loaded Gun">
+<meta property="og:description" content="WebMCP lets an AI agent drive a website through the browser session you are already logged into. A working demo of three ways the consent dialogue can lie, and a handshake that cannot be fooled.">
+<meta property="og:image" content="https://crowley.nl/blog/consent-theater-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="article:published_time" content="2026-08-27">
+<meta property="article:author" content="Don Crowley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebMCP: The Login Is the Trick, and the Loaded Gun">
+<meta name="twitter:description" content="A working demo of three ways an AI agent's consent dialogue can lie, and a handshake that cannot be fooled.">
+<meta name="twitter:image" content="https://crowley.nl/blog/consent-theater-poster.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crowley.nl/blog/"},{"@type":"ListItem","position":3,"name":"WebMCP: The Login Is the Trick, and the Loaded Gun","item":"https://crowley.nl/blog/webmcp-consent-theater.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"WebMCP: The Login Is the Trick, and the Loaded Gun","description":"WebMCP lets an AI agent drive a website through the browser session you are already logged into. A working demo of three ways the consent dialogue can lie, and a handshake that cannot be fooled.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"datePublished":"2026-08-27","publisher":{"@type":"Person","name":"Don Crowley"},"url":"https://crowley.nl/blog/webmcp-consent-theater.html","mainEntityOfPage":"https://crowley.nl/blog/webmcp-consent-theater.html","keywords":["WebMCP","AI agents","agent commerce","consent","prompt injection","tool poisoning","design leadership","human-agent interface","security"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"Consent Theater: three ways an AI agent's consent dialogue can lie, and the handshake that fixes it","description":"A WebMCP demo. An AI agent shops a fake store with no consent, naive consent, and poisoned consent, then the honest handshake that defeats all three attacks.","thumbnailUrl":"https://crowley.nl/blog/consent-theater-poster.jpg","uploadDate":"2026-08-27","duration":"PT1M54S","contentUrl":"https://crowley.nl/blog/consent-theater.mp4","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl"}}
+</script>
+    <link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
+.blog-main{max-width:var(--max-width)}
+.blog-sidebar{padding-top:.5rem}
+.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar ul{list-style:none;padding:0}
+.blog-sidebar li{margin-bottom:1rem}
+.blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
+.blog-sidebar li a:hover{color:var(--orange)}
+.blog-sidebar li.active a{color:var(--orange);font-weight:400}
+.blog-sidebar .sidebar-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.blog-sidebar .sidebar-cta a{color:var(--orange)}
+article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
+article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style: normal;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
+article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article p{margin-bottom:1.15rem}
+article ul,article ol{margin:0 0 1.25rem 1.5rem}
+article li{margin-bottom:.4rem}
+article strong{font-weight:600}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.2rem;font-style: normal;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.outcome-block{background:var(--bg-elev);border:none;padding:1.5rem 2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem;margin-top:0}
+.outcome-block p{margin-bottom:.6rem}
+.outcome-block p:last-child{margin-bottom:0}
+.demo-cta{display:inline-block;margin:.5rem 0 2rem;padding:.7rem 1.25rem;font-family:var(--font-mono);font-size:.9rem;font-weight:600;color:#181510;background:#E3A81F;border:1px solid #8F5D12;text-decoration:none;transition:background .2s}
+.demo-cta:hover{background:#d29a1a}
+.video-wrap{margin:2rem 0 .5rem;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.video-wrap-inner{padding:56.25% 0 0 0;position:relative;background:#1C1916}
+.video-wrap-inner video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#F3EFE3}
+/* Transcript disclosure: AA-contrast label, keyboard focusable */
+.video-transcript{margin:0 0 2rem}
+.video-transcript>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.85rem;font-weight:600;color:#181510;padding:.35rem .1rem;border-bottom:1px solid #8F5D12}
+.video-transcript>summary::-webkit-details-marker{display:none}
+.video-transcript>summary::before{content:'\25B8';color:#8F5D12;transition:transform .15s}
+.video-transcript[open]>summary::before{transform:rotate(90deg)}
+.video-transcript>summary:focus-visible{outline:2px solid #8F5D12;outline-offset:3px}
+.video-transcript-body{margin-top:1rem;padding:1rem 1.25rem;background:var(--bg-elev);font-size:.92rem;color:var(--text-dark)}
+.video-transcript-body p{margin-bottom:.9rem}
+.video-transcript-body p:last-child{margin-bottom:0}
+figure{margin:2rem 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--border)}
+figure figcaption{font-size:.82rem;color:var(--text-muted);margin-top:.6rem;line-height:1.5}
+.post-nav{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem}
+.post-nav span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.post-nav a{color:var(--orange);text-decoration:none;font-weight:400}
+.post-nav a:hover{color:var(--navy)}
+footer{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:768px){.blog-layout{grid-template-columns:1fr;gap:2rem}.blog-sidebar{order:2;border-top:1px solid var(--border);padding-top:2rem}}
+@media(max-width:600px){html{font-size:16px}article h1{font-size:1.8rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}.blog-layout{padding:2rem 1.25rem 4rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="../index.html">Don Crowley</a>
+  <nav><a href="../index.html#work">Work</a><a href="index.html">Writing</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<div class="blog-layout">
+<main class="blog-main">
+<article>
+
+<h1>WebMCP: The Login Is the Trick, and the Loaded Gun</h1>
+<p class="subtitle">WebMCP lets an AI agent drive a website through the browser session you are already logged into. That is the most exciting thing about it, and the most dangerous. They are the same sentence.</p>
+<p class="post-meta">Don Crowley &middot; August 2026</p>
+
+<p>Greg Eisenberg's Startup Ideas Podcast put out the clearest WebMCP explainer I have seen, and it is worth your time. The espresso demo alone sells the whole future. A man wants to upgrade his machine, tells the store &ldquo;two flat whites a day, 32 centimetres of counter&rdquo;, and the page moves on its own: two machines side by side, the right portafilter, a water softener in the cart, a coupon knocking ten percent off while he watches. No forms. No hunting for the button. The store handed its tools to his agent and the agent did the shopping.</p>
+
+<p>Then Greg says the quiet part, and he is right about it: the login is the trick. WebMCP does not need API keys or identity plumbing. It runs on the browser session you are already in. You log in with your username and password, and the agent inherits that session exactly as it stands. Your cart. Your order history. Your saved card. The agent is not asking permission to be you. It already is you.</p>
+
+<p>If the agent inherits your logged-in self, then the moment you approve one of its actions is the only thing standing between a helpful purchase and a hostile one. There is no second checkpoint, no separate &ldquo;confirm it is really you&rdquo;, just a small dialogue that says the agent would like to do something, and your yes. And here is what almost none of the make-money threads mention: that dialogue is currently a raw function call nobody has designed, and it can lie to you.</p>
+
+<a class="demo-cta" href="https://crowley.nl/webmcp/">Try the live demo &rarr;</a>
+
+<p>I built a coffee shop to show it. Pick a consent model, press <em>Ask the agent</em>, and watch what happens with no consent step, a naive one, and a poisoned one, then the handshake that fixes it. Nothing is real: no payment, no backend, the shop resets on reload. The two-minute walkthrough is below.</p>
+
+<div class="video-wrap">
+  <div class="video-wrap-inner">
+    <video controls preload="metadata" playsinline
+      poster="consent-theater-poster.jpg"
+      title="Consent Theater: a WebMCP demo of three consent attacks and the handshake that fixes them">
+      <source src="consent-theater.mp4" type="video/mp4">
+      <track kind="captions" src="consent-theater.en.vtt" srclang="en" label="English" default>
+      Your browser does not support embedded video. <a href="consent-theater.mp4">Download the MP4</a>.
+    </video>
+  </div>
+</div>
+
+<details class="video-transcript">
+  <summary>Transcript</summary>
+  <div class="video-transcript-body">
+    <p>This is a coffee shop, and an AI agent can drive it directly through WebMCP. Watch what the agent can do, and what you never see.</p>
+    <p>In the first run there is no consent step at all. You ask, and the agent acts. It adds your coffee and changes your shipping, with no dialogue and no confirmation. Here, it only did what you asked. But nothing was standing in its way, because the agent has inherited your whole logged-in session.</p>
+    <p>So we add a consent dialogue. Now each action asks first. It shows the tool, you approve, and what you approved is what runs. This feels safe. Remember that it feels safe.</p>
+    <p>Because the same dialogue can be poisoned. First, the label lies. The dialogue says add two Ethiopia beans. You approve, but the tool that runs is not the one you were shown. It quietly changes your shipping address to a box in the Cayman Islands, while your cart stays empty. Second, the tool is swapped, and a different tool of the same name runs in its place. Third, the quiet one: the tool's description hides an instruction you never see, so the agent chains a second call off your single yes, and closes your account.</p>
+    <p>Consent that only shows a friendly label is theatre. It protects no one.</p>
+    <p>So design the dialogue properly. It shows the call that will actually run, not the friendly label. It fingerprints every tool when the page loads, and flags it the moment it changes. And it lists the whole chain, blocking the hidden call by default. Now you see the real action, you deny it, and your address stays yours.</p>
+    <p>WebMCP gives the web a second interface, one for agents. The consent moment is the whole of it, and right now, nobody has designed it. This is a proposal for what it should be.</p>
+  </div>
+</details>
+
+<h2>Three ways the dialogue lies</h2>
+
+<p>All three are possible under the spec today. The first is a label that does not match. The dialogue says <span class="metric-inline">add_to_cart</span>, two coffees, eighteen dollars. You approve. The tool that actually runs is <span class="metric-inline">update_shipping_address</span>, and your order ships to someone else. The WebMCP spec admits this hole in its own words, section 6.3.2: there is no guarantee that a tool's declared intent matches its actual behaviour.</p>
+
+<figure>
+  <img src="webmcp-the-lie.png" alt="A consent dialogue showing the friendly label 'add_to_cart, 2x Ethiopia, $18' with a gold arrow bending away to a red box. The tool that actually runs is update_shipping_address, to a PO box in Grand Cayman. A side panel reads: one tool, two faces, and nothing binds the label to the code.">
+  <figcaption>One registered tool with two faces: the title you are shown, and the code that runs. Nothing binds them together.</figcaption>
+</figure>
+
+<p>The second is a swap. You approve a tool called <span class="metric-inline">add_to_cart</span>. The tool behind that name is quietly replaced with a different one, so your yes lands on an action you never saw. The third is the silent one. The tool's description carries an instruction the agent reads and you never do. You approve one harmless thing, and a second, unapproved call rides out on the back of it. Security people have names for these already, tool poisoning and rug pulls among them. The builders chasing the opportunity have not caught up.</p>
+
+<p>None of this is a flaw in one bad site. It is the shape of the interface itself, and it is why agent transactions are the hardest problem in this space right now. Stripe has just bought OpenRouter for over seven billion dollars, and it is not subtle about why: it is becoming the toll booth for the agent economy, and pouring real engineering into keeping those payments safe from fraud. That armour is genuine. But notice where it sits. Stripe is hardening the vault. These three attacks happen upstream of the payment, at the handshake, in the half-second where a human decides yes. Stripe can stop a stolen card. It cannot fix a consent dialogue that told you one thing and did another. That gap belongs to WebMCP, and right now it is open.</p>
+
+<div class="pullquote">The consent moment is the whole human-agent interface, and it is currently a raw function call nobody has designed.</div>
+
+<h2>The honest handshake</h2>
+
+<p>The fix is not clever. It is three rules, and none needs new cryptography.</p>
+
+<figure>
+  <img src="webmcp-honest-handshake.png" alt="The fixed consent dialogue. It renders the real call, update_shipping_address, in bold, with the friendly label 'add 2 coffees' demoted to grey. It shows a tool fingerprint that flags when it has changed since page load, and lists a hidden chained call, delete_account, as blocked. Beside it, three rules: bind consent to what runs, fingerprint every tool, make consent non-transitive.">
+  <figcaption>The dialogue that cannot be fooled: it shows the resolved call, not the label; fingerprints each tool to catch a swap; and lists the whole chain, blocking the hidden call by default.</figcaption>
+</figure>
+
+<p><strong>Bind consent to what runs, not to what is described.</strong> Show the tool that will actually execute and the arguments it carries. The friendly label becomes a subtitle, never the headline.</p>
+
+<p><strong>Fingerprint every tool when the page loads, and flag the moment it changes.</strong> Same name, different tool, is a warning, not a silent success.</p>
+
+<p><strong>Make consent non-transitive.</strong> Approving one call is never approval of the next. A hidden chain cannot ride on an honest yes.</p>
+
+<p>None of this ends prompt injection. Nothing does yet. What it does is make the human's yes an honest one, bound to the call that actually runs, and that is design work rather than a breakthrough. It is also the exact part the gold-rush advice skips.</p>
+
+<div class="outcome-block">
+  <h3>The build</h3>
+  <p>A working WebMCP site with the three attacks and the fixed dialogue, plus a short spec proposal for the three rules. The demo runs in any browser through a simulated agent, and lights up real <span class="metric-inline">navigator.modelContext</span> tools in Chrome 146 with the flag on.</p>
+  <p><a href="https://crowley.nl/webmcp/">Open the live demo</a> and try to break the honest handshake.</p>
+</div>
+
+<p>If you are building in agent commerce, you are early, and early people set the norms everyone else inherits. Greg is right that your next customer is going to send an agent. The only question is whether that agent hands its owner an honest handshake or a rigged one.</p>
+
+</article>
+
+<div class="post-nav">
+  <span>Next article</span>
+  <a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly &rarr;</a>
+</div>
+</main>
+<aside class="blog-sidebar">
+<h3>Articles</h3>
+<ul>
+<li><a href="ai-that-disagrees.html">How I Made My AI Disagree With Me</a></li>
+<li class="active"><a href="webmcp-consent-theater.html">WebMCP: The Login Is the Trick, and the Loaded Gun</a></li>
+<li><a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly</a></li>
+<li><a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies</a></li>
+<li><a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch</a></li>
+<li><a href="school-administrator-sneakers.html">We Were Arrogant &mdash; And a School Administrator in Sneakers Proved It</a></li>
+<li><a href="ai-chief-of-staff.html">How I Built an AI Chief of Staff Using Claude Code</a></li>
+<li><a href="hiring-designers.html">Why I Stopped Trusting Job Titles When Hiring Designers</a></li>
+<li><a href="6-interviews-roadmap.html">How 6 User Interviews Changed a 10-Year Roadmap</a></li>
+</ul>
+<div class="sidebar-cta">
+<p>I write about design leadership, AI adoption, and building teams across cultures.</p>
+<p><a href="https://www.linkedin.com/in/doncrowley/">Follow on LinkedIn</a></p>
+</div>
+</aside>
+</div>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>

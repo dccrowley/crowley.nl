@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Two-Rail Analytics Workflow — Don Crowley</title>
+<meta name="description" content="A two-rail analytics workflow that turns Amplitude data into a deployed page in 10 to 20 minutes, with a data gate and an independent critique step that refuses to ship a misleading result.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/amplitude-workflow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/amplitude-workflow.html">
+<meta property="og:title" content="A Two-Rail Analytics Workflow">
+<meta property="og:description" content="A two-rail analytics workflow that turns Amplitude data into a deployed page in 10 to 20 minutes, with a data gate and an independent critique step that refuses to ship a misleading result.">
+<meta property="og:image" content="https://crowley.nl/don-crowley-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Two-Rail Analytics Workflow">
+<meta name="twitter:description" content="A two-rail analytics workflow that turns Amplitude data into a deployed page in 10 to 20 minutes, with a data gate and an independent critique step that refuses to ship a misleading result.">
+<meta name="twitter:image" content="https://crowley.nl/don-crowley-card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"A Two-Rail Analytics Workflow That Refuses to Lie","description":"A two-rail analytics workflow that turns Amplitude data into a deployed page in 10 to 20 minutes, with a data gate and an independent critique step that refuses to ship a misleading result.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"publisher":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl"},"datePublished":"2026-05-22","dateModified":"2026-05-22","url":"https://crowley.nl/amplitude-workflow.html","mainEntityOfPage":"https://crowley.nl/amplitude-workflow.html","image":"https://crowley.nl/don-crowley-card.jpg","keywords":["Amplitude","analytics workflow","AI workflow","data visualisation","Claude Code","data gate","product analytics"],"about":["product analytics","AI-assisted data workflows","analytics quality control"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://crowley.nl/#work"},{"@type":"ListItem","position":3,"name":"A Two-Rail Analytics Workflow","item":"https://crowley.nl/amplitude-workflow.html"}]}
+</script>
+    <link rel="stylesheet" href="strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.container{max-width:var(--max-width);margin:0 auto;padding:3.5rem 1.5rem 6rem}
+.case-meta{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.case-meta dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;font-size:.85rem}
+.case-meta dt{color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.25rem}
+.case-meta dd{font-weight:400;color:var(--navy);line-height:1.4}
+h1{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1.2;margin-bottom:1rem;letter-spacing:-.02em;color:var(--navy)}
+.subtitle{font-size:1.15rem;color:var(--text-light);line-height:1.65;margin-bottom:3rem}
+h2{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-top:3.5rem;margin-bottom:1rem;letter-spacing:-.01em;color:var(--navy)}
+h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2.25rem;margin-bottom:.6rem;color:var(--navy)}
+p{margin-bottom:1.25rem}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.25rem;font-style: normal;line-height:1.55;margin:2.5rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.case-figure{margin:2.5rem -2rem;padding:0}
+.case-figure img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--border);background:var(--bg-off)}
+.case-figure figcaption{font-size:.8rem;color:var(--text-muted);margin-top:.75rem;line-height:1.5;padding:0 2rem}
+.image-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2.5rem -2rem}
+.image-grid img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--border);background:var(--bg-off)}
+.image-grid-caption{font-size:.8rem;color:var(--text-muted);margin-top:.75rem;line-height:1.5;padding:0 2rem;grid-column:1/-1}
+.outcome-block{background:var(--bg-elev);border:none;padding:2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:1rem;margin-top:0}
+.outcome-block p{margin-bottom:.75rem}
+.outcome-block p:last-child{margin-bottom:0}
+.divider{border:none;border-top:1px solid var(--border);margin:3rem 0}
+.reflection{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.reflection h2{margin-top:0}
+.reflection p{color:var(--text-mid)}
+.case-testimonial{background:var(--bg-elev);border:none;border-radius:0;padding:2rem;margin:2.5rem 0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.case-testimonial blockquote{font-family:var(--serif);font-style: normal;font-size:1.05rem;line-height:1.65;color:var(--text-mid);margin-bottom:1rem;border-left:none;padding-left:0}
+.case-testimonial cite{font-style:normal;font-size:.85rem;font-weight:400;color:var(--navy);display:block}
+.case-testimonial cite span{font-weight:400;color:var(--text-muted);display:block}
+.nav-next{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.85rem}
+.nav-next span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.nav-next a{color:var(--orange);text-decoration:none;font-weight:400;transition:color .2s}
+.nav-next a:hover{color:var(--navy)}
+footer{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:600px){html{font-size:16px}h1{font-size:1.9rem}.case-meta dl{grid-template-columns:1fr;gap:.75rem}.container{padding:2.5rem 1.25rem 4rem}.case-figure{margin:2rem -.5rem}.case-figure figcaption{padding:0 .5rem}.image-grid{margin:2rem -.5rem;gap:8px}.image-grid-caption{padding:0 .5rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="index.html">Don Crowley</a>
+  <nav><a href="index.html#work">Work</a><a href="blog/">Writing</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main class="container">
+
+<h1>A Two-Rail Analytics Workflow That Refuses to Lie</h1>
+<p class="subtitle">Two rails for turning Amplitude data into a deployed analytics page. A daily snapshot for recurring numbers. A question-driven build for meeting-driven investigations. Both share a data gate that refuses to ship a misleading result, and an independent critique step that has to find at least one thing wrong.</p>
+
+<div class="case-meta">
+  <dl>
+    <div><dt>Role</dt><dd>Head of Design &amp; Product Operations</dd></div>
+    <div><dt>Organisation</dt><dd>Alef Education, Abu Dhabi</dd></div>
+    <div><dt>Timeline</dt><dd>2024 &ndash; present</dd></div>
+  </dl>
+</div>
+
+<h2>The problem</h2>
+
+<p>Alef ran on a healthy stack of analytics tools. Amplitude was capturing event-level behaviour from <span class="metric-inline">1.8 million learners</span>. Usersnap was catching qualitative feedback in-product. CSV exports were flowing into spreadsheets. And nobody could answer the simplest question that mattered to product decisions: what is the user actually trying to do, and where does the platform fail them?</p>
+
+<p>Each tool was working. The integration was the gap. Product managers were citing Amplitude charts in standups. Designers were quoting Usersnap comments in critiques. Neither group was connecting the two. Decisions were being made on partial evidence, dressed up as data-driven.</p>
+
+<p>The deeper problem surfaced once the integration started shipping. A fast pipeline produces fast pages. Fast pages produce fast errors. In one week of post-deploy commits, the team fixed mislabelled axes, percentages without denominators, footers in the wrong date format, and finding bullets that overstated what the data actually showed. Every error was caught by a human reading the live page. Every error should have been caught before the page was live.</p>
+
+<h2>What I built</h2>
+
+<p>An automated workflow that turns an Amplitude question into a deployed analytics page in <span class="metric-inline">10 to 20 minutes</span>. Not a dashboard. A workflow with two rails, three checks, and an independent critique step before anything ships.</p>
+
+<h3>Rail 1: the daily snapshot</h3>
+
+<p>One command. Same recurring charts, same shape, every day. The system reads a canonical chart registry, queries Amplitude, builds an HTML page, runs the data gate, and deploys to Vercel. End-to-end. No question, no review, because the questions are already encoded in the registry.</p>
+
+<h3>Rail 2: the question-driven build</h3>
+
+<p>Pass it a hypothesis, a design tension, or a quote from the room. It matches the question to a topic in the registry, runs discovery if no topic matches, builds a page that answers that specific question, and then stops. The build hands back a file path. I read it. Then I deploy. The stop is intentional. It was added in direct response to the rework week.</p>
+
+<figure class="case-figure">
+  <img src="amplitude-workflow-page.png" alt="An analytics page titled Teacher Behaviour, Present Mode and Preview, showing 6,592 section accesses, 765 Present Mode clicks, and an 88.4 percent drop-off at the second step of a conversion funnel. The page header includes chart IDs and a 60-day window. A teal-highlighted design question explains why the page exists." loading="lazy">
+  <figcaption>A live page from the workflow. The design question framed at the top, chart IDs in the source line, and the 88.4% drop-off that answered the team's proposed flow change with data. The whole page is built, gated, and deployed in one pass.</figcaption>
+</figure>
+
+<h3>The data gate</h3>
+
+<p>Both rails run the same three checks before deploy. <strong>Sourcing:</strong> every number on the page has a chart ID, metric, date range, cohort, and supporting sample size. Mixed windows wear an amber badge so they cannot be silently averaged. <strong>Hallucination:</strong> at least three headline numbers are spot-checked against the raw Amplitude API responses from the build session. If the checks run on a page from a previous session with no tool history, the result is &ldquo;cannot verify&rdquo;, not &ldquo;pass&rdquo;. <strong>Privacy:</strong> no PII, no cohorts under five users, no internal URLs, no Jira or Notion IDs, no tokens, <code>noindex, nofollow</code> confirmed in the head. The gate refuses to deploy on any failure.</p>
+
+<h3>The cold-reader sub-agent</h3>
+
+<p>An independent critique step on Rail 2. It reads the file with no context from the build session and returns three to five bullets covering: the ten-second misread, the misleading number, the trace from question to finding, the conclusion test, and the weakest label. It must list at least one thing wrong. If genuinely nothing is wrong, it has to justify in one line.</p>
+
+<p>The cold-reader exists because the build session and the review session share too much context. A reader who has watched the page being built has already accepted its framing. A reader without that context catches what the builder missed.</p>
+
+<div class="pullquote">A fast pipeline is straightforward. A fast pipeline that refuses to ship a misleading page is the harder problem.</div>
+
+<h2>What mattered</h2>
+
+<p>The technical work was the easy part. The harder work was deciding what not to ship. Most analytics dashboards fail because they try to answer every question. Each page from this workflow answers one. Three questions, well-instrumented, beat thirty questions half-answered.</p>
+
+<p>The real lesson was about trust. The data gate and cold-reader pattern came from a specific week of rework: labels that misread at a glance, percentages without denominators, calculated values that nobody could trace back to a chart ID. Each fix became a rule. Each rule became a check. The workflow now encodes those failure modes as automated guards, which means the team can move fast without sacrificing the discipline that earns design a seat at the product table.</p>
+
+<p>The third lesson: AI-assisted tooling makes this kind of integration cheap. A workflow that would have taken a quarter of engineering time five years ago took a working week with Claude Code as the build partner. That changes what design operations can credibly own.</p>
+
+<div class="outcome-block">
+  <h3>Results</h3>
+  <p>Speed-to-insight reduced from <span class="metric-inline">days to 10 to 20 minutes</span> per analysis.</p>
+  <p>Workflow adopted internally and now serves as the template for further analytics pages across the product organisation.</p>
+  <p>Documented as a P-ops playbook with command reference, design rules, and a labelling taxonomy derived from observed rework.</p>
+  <p>Design questions now arrive at sprint planning with data attached, rather than data being requested after a decision is already drafted.</p>
+</div>
+
+<div class="reflection">
+  <h2>What I learned</h2>
+  <p>Most analytics work goes into building more dashboards. The leverage was in the discipline layer that sits above the dashboards: a gate that has to pass, a critique that has to find a flaw, a registry that makes the same question return the same answer two days running. The artefact is the page. The actual product is the trust the team places in the page.</p>
+  <p>The other thing this work taught me is that AI-augmented design operations is not a slogan. It is a real change in what a small design and product ops team can credibly own. A pipeline like this used to require a data engineer. It now requires a design leader who can specify the guardrails clearly enough to delegate the build to an AI partner. The role of the design leader shifts from doing the work to specifying the work in language that produces the right work.</p>
+</div>
+
+<div class="nav-next">
+  <span>Next case study</span>
+  <a href="product-operations.html">Product Operations as a Discipline &rarr;</a>
+</div>
+
+</main>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>

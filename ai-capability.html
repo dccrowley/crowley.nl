@@ -5,52 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Building AI Capability Across 40 People — Don Crowley</title>
 <meta name="description" content="How I built an AI training programme from scratch: a five-level prompting framework, hands-on workshops, and automation workflows that changed how teams make decisions.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
 <link rel="canonical" href="https://crowley.nl/ai-capability.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/ai-capability.html">
+<meta property="og:title" content="Building AI Capability Across 40 People">
+<meta property="og:description" content="How I built an AI training programme from scratch: a five-level prompting framework, hands-on workshops, and automation workflows that changed how teams make decisions.">
+<meta property="og:image" content="https://crowley.nl/don-crowley-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building AI Capability Across 40 People">
+<meta name="twitter:description" content="How I built an AI training programme from scratch: a five-level prompting framework, hands-on workshops, and automation workflows that changed how teams make decisions.">
+<meta name="twitter:image" content="https://crowley.nl/don-crowley-card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Building AI Capability Across 40 People","description":"How I built an AI training programme from scratch: a five-level prompting framework, hands-on workshops, and automation workflows that changed how teams make decisions.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"publisher":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl"},"datePublished":"2026-05-22","dateModified":"2026-05-22","url":"https://crowley.nl/ai-capability.html","mainEntityOfPage":"https://crowley.nl/ai-capability.html","image":"https://crowley.nl/don-crowley-card.jpg","keywords":["AI capability","prompting framework","AI training","design teams","AI adoption","workshops","automation workflows"],"about":["AI adoption in design organisations","prompt engineering","team capability building"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://crowley.nl/#work"},{"@type":"ListItem","position":3,"name":"Building AI Capability Across 40 People","item":"https://crowley.nl/ai-capability.html"}]}
+</script>
+    <link rel="stylesheet" href="strategic-cobalt.css?v=20260810">
+    <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--serif:'IBM Plex Serif',Georgia,serif;--sans:'IBM Plex Sans',-apple-system,sans-serif;--orange:#CC5500;--orange-light:#FFF8F3;--navy:#2C3E50;--text-dark:#1a1a1a;--text-mid:#444;--text-light:#666;--text-muted:#999;--bg:#ffffff;--bg-off:#fafaf9;--border:#e8e2dc;--max-width:720px}
-html{font-size:17px;scroll-behavior:smooth}
+
+html{font-size:16px;scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
 .top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
 .top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
 .top-bar a:hover{color:var(--orange)}
-.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:500;margin-left:2rem}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
 .container{max-width:var(--max-width);margin:0 auto;padding:3.5rem 1.5rem 6rem}
 .case-meta{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
 .case-meta dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;font-size:.85rem}
 .case-meta dt{color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.25rem}
-.case-meta dd{font-weight:500;color:var(--navy);line-height:1.4}
+.case-meta dd{font-weight:400;color:var(--navy);line-height:1.4}
 h1{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1.2;margin-bottom:1rem;letter-spacing:-.02em;color:var(--navy)}
 .subtitle{font-size:1.15rem;color:var(--text-light);line-height:1.65;margin-bottom:3rem}
 h2{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-top:3.5rem;margin-bottom:1rem;letter-spacing:-.01em;color:var(--navy)}
 h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2.25rem;margin-bottom:.6rem;color:var(--navy)}
 p{margin-bottom:1.25rem}
-.metric-inline{font-family:var(--serif);font-weight:600;color:var(--orange)}
-.pullquote{font-family:var(--serif);font-size:1.25rem;font-style:italic;line-height:1.55;margin:2.5rem 0;padding-left:1.5rem;border-left:4px solid var(--orange);color:var(--navy)}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.25rem;font-style: normal;line-height:1.55;margin:2.5rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
 .case-figure{margin:2.5rem -2rem;padding:0}
 .case-figure img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--border);background:var(--bg-off)}
 .case-figure figcaption{font-size:.8rem;color:var(--text-muted);margin-top:.75rem;line-height:1.5;padding:0 2rem}
 .image-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2.5rem -2rem}
 .image-grid img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--border);background:var(--bg-off)}
 .image-grid-caption{font-size:.8rem;color:var(--text-muted);margin-top:.75rem;line-height:1.5;padding:0 2rem;grid-column:1/-1}
-.outcome-block{background:var(--orange-light);border:1px solid var(--border);padding:2rem;margin:2rem 0;border-radius:6px}
-.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:1rem;margin-top:0}
+.outcome-block{background:var(--bg-elev);border:none;padding:2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:1rem;margin-top:0}
 .outcome-block p{margin-bottom:.75rem}
 .outcome-block p:last-child{margin-bottom:0}
 .divider{border:none;border-top:1px solid var(--border);margin:3rem 0}
 .reflection{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
 .reflection h2{margin-top:0}
 .reflection p{color:var(--text-mid)}
-.case-testimonial{background:var(--orange-light);border:1px solid var(--border);border-radius:6px;padding:2rem;margin:2.5rem 0}
-.case-testimonial blockquote{font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.65;color:var(--text-mid);margin-bottom:1rem}
-.case-testimonial cite{font-style:normal;font-size:.85rem;font-weight:500;color:var(--navy);display:block}
+.case-testimonial{background:var(--bg-elev);border:none;border-radius:0;padding:2rem;margin:2.5rem 0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.case-testimonial blockquote{font-family:var(--serif);font-style: normal;font-size:1.05rem;line-height:1.65;color:var(--text-mid);margin-bottom:1rem;border-left:none;padding-left:0}
+.case-testimonial cite{font-style:normal;font-size:.85rem;font-weight:400;color:var(--navy);display:block}
 .case-testimonial cite span{font-weight:400;color:var(--text-muted);display:block}
 .nav-next{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.85rem}
 .nav-next span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
-.nav-next a{color:var(--orange);text-decoration:none;font-weight:500;transition:color .2s}
+.nav-next a{color:var(--orange);text-decoration:none;font-weight:400;transition:color .2s}
 .nav-next a:hover{color:var(--navy)}
 footer{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
 @media(max-width:600px){html{font-size:16px}h1{font-size:1.9rem}.case-meta dl{grid-template-columns:1fr;gap:.75rem}.container{padding:2.5rem 1.25rem 4rem}.case-figure{margin:2rem -.5rem}.case-figure figcaption{padding:0 .5rem}.image-grid{margin:2rem -.5rem;gap:8px}.image-grid-caption{padding:0 .5rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}}
@@ -135,5 +155,7 @@ footer{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem 3rem;font-size:
 
 </main>
 <footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
 </body>
 </html>

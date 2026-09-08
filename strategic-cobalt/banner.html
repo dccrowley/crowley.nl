@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LinkedIn Banner — Strategic Cobalt v2</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+    /*
+       LinkedIn banner — 1584×396 exact.
+       Left anchor: stark-illustration SVG (design transformation narrative).
+       No grid. No DC monogram.
+       Profile picture on LinkedIn covers bottom-left ~280×280 on desktop.
+       The illustration sits left; it partially peeks around the profile pic.
+       Content (headline) is centred-right, clear of the profile zone.
+
+       To export:
+       Chrome → DevTools → Cmd+Shift+P → "Capture full size screenshot"
+       OR: use the headless Chrome command in README.md
+    */
+    body {
+        background: #1a1a1a;
+        padding: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .banner {
+        width: 1584px;
+        height: 396px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+    }
+
+    /* ── Illustration anchor (left) ───────────────────────── */
+    .illustration {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 420px;
+        height: 396px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .illustration img,
+    .illustration svg {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+        object-position: left center;
+        opacity: 0.88;
+    }
+    /* Soft right-edge fade so illustration dissolves into content */
+    .illustration::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
+        pointer-events: none;
+    }
+
+    /* ── Dot field: fills gap between illustration and content ── */
+    /* Designer dots — a halftone-style grid of tiny circles      */
+    .dots {
+        position: absolute;
+        left: 300px;
+        top: 0;
+        width: 600px;
+        height: 396px;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0.18;
+    }
+    .dots svg { width: 100%; height: 100%; }
+
+    /* ── Content zone (right of centre) ──────────────────── */
+    .content {
+        position: absolute;
+        left: 580px;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 80px;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 20px;
+    }
+    .eyebrow .dot-mark {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+
+    .headline {
+        font-family: var(--font-sans);
+        font-size: 62px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+        margin: 0 0 20px;
+    }
+    .headline .dot { color: var(--accent); }
+
+    .sub {
+        font-size: 18px;
+        color: var(--ink-mid);
+        line-height: 1.4;
+        margin: 0;
+        max-width: 760px;
+    }
+
+    /* ── Bottom-right attribution ─────────────────────────── */
+    .tag {
+        position: absolute;
+        right: 80px;
+        bottom: 28px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+    .tag .accent-dot { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="banner">
+
+    <!-- Left: stark illustration — design transformation narrative -->
+    <div class="illustration">
+        <img src="illustration-banner.svg" alt="Design transformation illustration">
+    </div>
+
+    <!-- Middle: designer dot field (bridges illustration to content) -->
+    <div class="dots">
+        <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 14 columns × 9 rows = 126 dots, 42px spacing -->
+            <g fill="#1A1A1A">
+                <!-- Row y=22, step 44 -->
+                <circle cx="22"  cy="22" r="2.5"/><circle cx="66"  cy="22" r="2.5"/>
+                <circle cx="110" cy="22" r="2.5"/><circle cx="154" cy="22" r="2.5"/>
+                <circle cx="198" cy="22" r="2.5"/><circle cx="242" cy="22" r="2.5"/>
+                <circle cx="286" cy="22" r="2.5"/><circle cx="330" cy="22" r="2.5"/>
+                <circle cx="374" cy="22" r="2.5"/><circle cx="418" cy="22" r="2.5"/>
+                <circle cx="462" cy="22" r="2.5"/><circle cx="506" cy="22" r="2.5"/>
+                <circle cx="550" cy="22" r="2.5"/><circle cx="594" cy="22" r="2.5"/>
+                <!-- Row y=66 -->
+                <circle cx="22"  cy="66" r="2.5"/><circle cx="66"  cy="66" r="2.5"/>
+                <circle cx="110" cy="66" r="2.5"/><circle cx="154" cy="66" r="2.5"/>
+                <circle cx="198" cy="66" r="2.5"/><circle cx="242" cy="66" r="2.5"/>
+                <circle cx="286" cy="66" r="2.5"/><circle cx="330" cy="66" r="2.5"/>
+                <circle cx="374" cy="66" r="2.5"/><circle cx="418" cy="66" r="2.5"/>
+                <circle cx="462" cy="66" r="2.5"/><circle cx="506" cy="66" r="2.5"/>
+                <circle cx="550" cy="66" r="2.5"/><circle cx="594" cy="66" r="2.5"/>
+                <!-- Row y=110 -->
+                <circle cx="22"  cy="110" r="2.5"/><circle cx="66"  cy="110" r="2.5"/>
+                <circle cx="110" cy="110" r="2.5"/><circle cx="154" cy="110" r="2.5"/>
+                <circle cx="198" cy="110" r="2.5"/><circle cx="242" cy="110" r="2.5"/>
+                <circle cx="286" cy="110" r="2.5"/><circle cx="330" cy="110" r="2.5"/>
+                <circle cx="374" cy="110" r="2.5"/><circle cx="418" cy="110" r="2.5"/>
+                <circle cx="462" cy="110" r="2.5"/><circle cx="506" cy="110" r="2.5"/>
+                <circle cx="550" cy="110" r="2.5"/><circle cx="594" cy="110" r="2.5"/>
+                <!-- Row y=154 -->
+                <circle cx="22"  cy="154" r="2.5"/><circle cx="66"  cy="154" r="2.5"/>
+                <circle cx="110" cy="154" r="2.5"/><circle cx="154" cy="154" r="2.5"/>
+                <circle cx="198" cy="154" r="2.5"/><circle cx="242" cy="154" r="2.5"/>
+                <circle cx="286" cy="154" r="2.5"/><circle cx="330" cy="154" r="2.5"/>
+                <circle cx="374" cy="154" r="2.5"/><circle cx="418" cy="154" r="2.5"/>
+                <circle cx="462" cy="154" r="2.5"/><circle cx="506" cy="154" r="2.5"/>
+                <circle cx="550" cy="154" r="2.5"/><circle cx="594" cy="154" r="2.5"/>
+                <!-- Row y=198 -->
+                <circle cx="22"  cy="198" r="2.5"/><circle cx="66"  cy="198" r="2.5"/>
+                <circle cx="110" cy="198" r="2.5"/><circle cx="154" cy="198" r="2.5"/>
+                <circle cx="198" cy="198" r="2.5"/><circle cx="242" cy="198" r="2.5"/>
+                <circle cx="286" cy="198" r="2.5"/><circle cx="330" cy="198" r="2.5"/>
+                <circle cx="374" cy="198" r="2.5"/><circle cx="418" cy="198" r="2.5"/>
+                <circle cx="462" cy="198" r="2.5"/><circle cx="506" cy="198" r="2.5"/>
+                <circle cx="550" cy="198" r="2.5"/><circle cx="594" cy="198" r="2.5"/>
+                <!-- Row y=242 -->
+                <circle cx="22"  cy="242" r="2.5"/><circle cx="66"  cy="242" r="2.5"/>
+                <circle cx="110" cy="242" r="2.5"/><circle cx="154" cy="242" r="2.5"/>
+                <circle cx="198" cy="242" r="2.5"/><circle cx="242" cy="242" r="2.5"/>
+                <circle cx="286" cy="242" r="2.5"/><circle cx="330" cy="242" r="2.5"/>
+                <circle cx="374" cy="242" r="2.5"/><circle cx="418" cy="242" r="2.5"/>
+                <circle cx="462" cy="242" r="2.5"/><circle cx="506" cy="242" r="2.5"/>
+                <circle cx="550" cy="242" r="2.5"/><circle cx="594" cy="242" r="2.5"/>
+                <!-- Row y=286 -->
+                <circle cx="22"  cy="286" r="2.5"/><circle cx="66"  cy="286" r="2.5"/>
+                <circle cx="110" cy="286" r="2.5"/><circle cx="154" cy="286" r="2.5"/>
+                <circle cx="198" cy="286" r="2.5"/><circle cx="242" cy="286" r="2.5"/>
+                <circle cx="286" cy="286" r="2.5"/><circle cx="330" cy="286" r="2.5"/>
+                <circle cx="374" cy="286" r="2.5"/><circle cx="418" cy="286" r="2.5"/>
+                <circle cx="462" cy="286" r="2.5"/><circle cx="506" cy="286" r="2.5"/>
+                <circle cx="550" cy="286" r="2.5"/><circle cx="594" cy="286" r="2.5"/>
+                <!-- Row y=330 -->
+                <circle cx="22"  cy="330" r="2.5"/><circle cx="66"  cy="330" r="2.5"/>
+                <circle cx="110" cy="330" r="2.5"/><circle cx="154" cy="330" r="2.5"/>
+                <circle cx="198" cy="330" r="2.5"/><circle cx="242" cy="330" r="2.5"/>
+                <circle cx="286" cy="330" r="2.5"/><circle cx="330" cy="330" r="2.5"/>
+                <circle cx="374" cy="330" r="2.5"/><circle cx="418" cy="330" r="2.5"/>
+                <circle cx="462" cy="330" r="2.5"/><circle cx="506" cy="330" r="2.5"/>
+                <circle cx="550" cy="330" r="2.5"/><circle cx="594" cy="330" r="2.5"/>
+                <!-- Row y=374 -->
+                <circle cx="22"  cy="374" r="2.5"/><circle cx="66"  cy="374" r="2.5"/>
+                <circle cx="110" cy="374" r="2.5"/><circle cx="154" cy="374" r="2.5"/>
+                <circle cx="198" cy="374" r="2.5"/><circle cx="242" cy="374" r="2.5"/>
+                <circle cx="286" cy="374" r="2.5"/><circle cx="330" cy="374" r="2.5"/>
+                <circle cx="374" cy="374" r="2.5"/><circle cx="418" cy="374" r="2.5"/>
+                <circle cx="462" cy="374" r="2.5"/><circle cx="506" cy="374" r="2.5"/>
+                <circle cx="550" cy="374" r="2.5"/><circle cx="594" cy="374" r="2.5"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Right: headline content -->
+    <div class="content">
+        <div class="eyebrow">
+            <span class="dot-mark"></span>
+            <span>Head of Design · Alef Education</span>
+        </div>
+        <h1 class="headline">
+            Better decisions. Stronger teams. Impact at scale<span class="dot">.</span>
+        </h1>
+        <p class="sub">
+            Design transformation that improves outcomes — and helps products reach more people.
+        </p>
+    </div>
+
+    <div class="tag">
+        crowley.nl <span class="accent-dot">·</span> Abu Dhabi
+    </div>
+
+</div>
+
+</body>
+</html>

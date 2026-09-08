@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Question to Dashboard — Don Crowley</title>
+<meta name="description" content="A Head of Year asked how her Year 4 students were engaging with maths this week. The old route would surface a URL next Tuesday. The new route surfaced one before the next bell.">
+<link rel="canonical" href="https://crowley.nl/blog/question-to-dashboard.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Monday-Morning Question, Lunch-Time Dashboard">
+<meta property="og:description" content="How AI compresses the data-request loop. A 50-second walkthrough.">
+<meta property="og:url" content="https://crowley.nl/qd">
+<meta property="og:image" content="https://crowley.nl/blog/question-to-dashboard-featured-1080.png">
+
+<link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--bg);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+
+  .grid-bg{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(to right, rgba(26,26,26,0.04) 1px, transparent 1px);
+    background-size:calc(100% / 12) 100%;
+  }
+
+  .wrap{
+    position:relative;z-index:1;flex:1;
+    max-width:1080px;width:100%;margin:0 auto;
+    padding:6rem 2rem 3rem;
+    display:flex;flex-direction:column;
+  }
+
+  .label{
+    font-family:var(--mono);font-size:0.78rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--ink-mid);margin-bottom:1.5rem;
+  }
+
+  h1{
+    font-family:var(--sans);font-weight:800;font-size:clamp(2.2rem, 5.5vw, 4.4rem);
+    line-height:1.02;letter-spacing:-0.035em;color:var(--ink);
+    margin-bottom:1.5rem;max-width:18ch;
+  }
+
+  .subtitle{
+    font-size:clamp(1.05rem, 1.6vw, 1.35rem);color:var(--ink-mid);
+    max-width:48ch;margin-bottom:3.5rem;
+  }
+
+  .choices{
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:1.25rem;margin-bottom:3rem;
+  }
+
+  .choice{
+    display:flex;flex-direction:column;
+    padding:2rem 1.75rem;border:1.5px solid var(--rule);
+    background:var(--bg-elev);border-radius:8px;
+    text-decoration:none;color:var(--ink);
+    transition:border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .choice:hover{
+    border-color:var(--accent);
+    transform:translateY(-2px);
+    box-shadow:0 6px 24px rgba(30,95,102,0.08);
+  }
+
+  .choice-label{
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem;
+  }
+  .choice-title{
+    font-weight:700;font-size:1.35rem;line-height:1.2;
+    letter-spacing:-0.015em;margin-bottom:0.5rem;
+  }
+  .choice-desc{
+    font-size:0.95rem;color:var(--ink-mid);line-height:1.5;
+    margin-bottom:1.5rem;flex:1;
+  }
+  .choice-cta{
+    font-family:var(--mono);font-size:0.78rem;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--accent);
+    display:inline-flex;align-items:center;gap:0.5rem;
+  }
+  .choice-cta .arrow{transition:transform 0.18s ease}
+  .choice:hover .choice-cta .arrow{transform:translateX(4px)}
+
+  footer{
+    position:relative;z-index:1;
+    max-width:1080px;width:100%;margin:0 auto;
+    padding:1.5rem 2rem 2rem;
+    border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  footer a{color:var(--ink-soft);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  @media(max-width:600px){
+    .wrap{padding:3rem 1.25rem 2rem}
+    footer{padding:1.5rem 1.25rem 2rem;flex-direction:column;gap:0.5rem}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<main class="wrap">
+  <div class="label">Case Study &middot; 01</div>
+  <h1>Monday-Morning Question, Lunch-Time Dashboard</h1>
+  <p class="subtitle">A Head of Year asked how her Year 4 students were engaging with maths this week. The old route would surface a URL next Tuesday. The new route surfaced one before the next bell.</p>
+
+  <div class="choices">
+    <a class="choice" href="/blog/question-to-dashboard.html">
+      <div class="choice-label">Read &middot; 4 min</div>
+      <div class="choice-title">The full write-up</div>
+      <div class="choice-desc">How the workflow was built, what changed, and the numbers behind the shift. Embedded 50-sec video.</div>
+      <div class="choice-cta">Read on crowley.nl <span class="arrow">&rarr;</span></div>
+    </a>
+
+    <a class="choice" href="https://www.linkedin.com/in/doncrowley/recent-activity/all/" rel="noopener">
+      <div class="choice-label">Watch &middot; 50 sec</div>
+      <div class="choice-title">The video on LinkedIn</div>
+      <div class="choice-desc">A 50-second walkthrough. Join the conversation in the comments.</div>
+      <div class="choice-cta">Open on LinkedIn <span class="arrow">&rarr;</span></div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div>Don Crowley &middot; Head of Design &middot; Alef Education</div>
+  <div><a href="/">crowley.nl</a></div>
+</footer>
+</body>
+</html>

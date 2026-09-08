@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fifteen Charts, Two Themes, Zero Dependencies — Don Crowley</title>
+<meta name="description" content="A complete SVG chart library — KPI strips, sankey, funnel, heatmap, fifteen chart types in total — built solo over a working week to match my design system instead of fighting Chart.js.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/blog/dcharts-svg-library.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/blog/dcharts-svg-library.html">
+<meta property="og:title" content="Fifteen Charts, Two Themes, Zero Dependencies">
+<meta property="og:description" content="A complete SVG chart library — KPI strips, sankey, funnel, heatmap, fifteen chart types in total — built solo over a working week to match my design system instead of fighting Chart.js.">
+<meta property="og:image" content="https://crowley.nl/ai-and-features/dcharts-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="article:published_time" content="2026-05-21">
+<meta property="article:author" content="Don Crowley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fifteen Charts, Two Themes, Zero Dependencies">
+<meta name="twitter:description" content="A complete SVG chart library — KPI strips, sankey, funnel, heatmap, fifteen chart types in total — built solo over a working week to match my design system instead of fighting Chart.js.">
+<meta name="twitter:image" content="https://crowley.nl/ai-and-features/dcharts-poster.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Fifteen Charts, Two Themes, Zero Dependencies","description":"A complete SVG chart library, built solo to match a real design system instead of bending Chart.js or Recharts.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"datePublished":"2026-05-21","publisher":{"@type":"Person","name":"Don Crowley"},"url":"https://crowley.nl/blog/dcharts-svg-library.html","mainEntityOfPage":"https://crowley.nl/blog/dcharts-svg-library.html","keywords":["SVG charts","chart library","data visualisation","design system","Claude Code","dashboard design","AI workflow"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crowley.nl/blog/"},{"@type":"ListItem","position":3,"name":"Fifteen Charts, Two Themes, Zero Dependencies","item":"https://crowley.nl/blog/dcharts-svg-library.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"dcharts: a complete SVG chart library","description":"Fifteen chart types, two themes, zero runtime dependencies. A walkthrough of the SVG chart library Don Crowley built solo to match his design system.","thumbnailUrl":"https://crowley.nl/ai-and-features/dcharts-poster.jpg","uploadDate":"2026-05-21","duration":"PT3M10S","contentUrl":"https://crowley.nl/ai-and-features/dcharts-16x9--1440p.mp4","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl"}}
+</script>
+    <link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
+.blog-main{max-width:var(--max-width)}
+.blog-sidebar{padding-top:.5rem}
+.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar ul{list-style:none;padding:0}
+.blog-sidebar li{margin-bottom:1rem}
+.blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
+.blog-sidebar li a:hover{color:var(--orange)}
+.blog-sidebar li.active a{color:var(--orange);font-weight:400}
+.blog-sidebar .sidebar-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.blog-sidebar .sidebar-cta a{color:var(--orange)}
+article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
+article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style: normal;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
+article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
+article p{margin-bottom:1.15rem}
+article ul,article ol{margin:0 0 1.25rem 1.5rem}
+article li{margin-bottom:.4rem}
+article strong{font-weight:600}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.2rem;font-style: normal;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.outcome-block{background:var(--bg-elev);border-left:4px solid #8F5D12;padding:1.5rem 2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--font-mono);font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);margin-bottom:.75rem;margin-top:0}
+.outcome-block p{margin-bottom:.6rem}
+.outcome-block p:last-child{margin-bottom:0}
+.video-wrap{margin:2rem 0;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.video-wrap-inner{padding:56.25% 0 0 0;position:relative;background:#0e0f12}
+.series-callout{margin:2.5rem 0;padding-top:1.25rem;border-top:1px solid var(--border);font-size:.92rem;line-height:1.6;color:var(--text-mid)}
+.series-callout strong{color:var(--ink-soft);display:block;font-family:var(--font-mono);font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem}
+.post-nav{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem}
+.post-nav span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.post-nav a{color:var(--orange);text-decoration:none;font-weight:400}
+.post-nav a:hover{color:var(--navy)}
+footer{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:768px){.blog-layout{grid-template-columns:1fr;gap:2rem}.blog-sidebar{order:2;border-top:1px solid var(--border);padding-top:2rem}}
+@media(max-width:600px){html{font-size:16px}article h1{font-size:1.8rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}.blog-layout{padding:2rem 1.25rem 4rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="../index.html">Don Crowley</a>
+  <nav><a href="../index.html#work">Work</a><a href="index.html">Writing</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<div class="blog-layout">
+<main class="blog-main">
+<article>
+
+<h1>Fifteen Charts, Two Themes, Zero Dependencies</h1>
+<p class="subtitle">I needed dashboard charts that match my design system. None existed. So I built the library.</p>
+<p class="post-meta">Don Crowley &middot; May 2026 &middot; Part 2 of 2</p>
+
+<p>A complete SVG chart library &mdash; KPI strips, sankey diagrams, line charts with tooltips, funnels, heatmaps, treemaps, and nine more on top of those. Dark theme and light theme, both designed from day one. Built solo in a working week. <span class="metric-inline">Zero runtime dependencies</span>.</p>
+
+<div class="video-wrap">
+  <div class="video-wrap-inner">
+    <video
+      controls
+      preload="metadata"
+      playsinline
+      poster="../ai-and-features/dcharts-poster.jpg"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#0e0f12;"
+      title="dcharts: a complete SVG chart library">
+      <source src="../ai-and-features/dcharts-16x9--1440p.mp4" type="video/mp4">
+      <track kind="captions" src="../ai-and-features/dcharts-16x9--1440p.en.vtt" srclang="en" label="English" default>
+      Your browser does not support embedded video. <a href="../ai-and-features/dcharts-16x9--1440p.mp4">Download the MP4</a>.
+    </video>
+  </div>
+</div>
+
+<details class="video-transcript">
+  <summary>Transcript</summary>
+  <div class="video-transcript-body">
+    <p>Data has always had a clarity problem. Numbers exist, meaning doesn't. Not until someone decides how to show it. This is a chart library built for that decision.</p>
+    <p>KPI cards start with signal. Headline metrics live at the top, compact, unambiguous, with the trend line built in. No chart needed when a number can speak.</p>
+    <p>Donut and line. The donut gives proportion at a glance. Soft fills a deliberate gap. The line chart beside it shows the same story across time: monthly active users, the slope doing the work.</p>
+    <p>Mouse over on the line chart, a tooltip appears. Hover anywhere, and a tooltip surfaces the exact value. Every chart in the library responds the same way.</p>
+    <p>Bars and stacked bars. Grouped bars for comparison, stacked bars for composition. Rounded ends, chalky fill, room to breathe between columns. The palette is restrained: enough colour to encode meaning, not enough to distract from it.</p>
+    <p>Stacked area. The stacked area chart layers contribution over time. Translucent fills let the lower series show through. The eye reads both the total and the parts simultaneously.</p>
+    <p>Sankey. The Sankey is the most ambitious chart in this set, and the one that earns its complexity. Flows move left to right. The width of each ribbon is proportional to volume. You can follow a cohort from entry through every decision point: where they continue, where they exit, where they convert. The tooltip lights up with count and percentage. Hover a flow, and it isolates, dimming everything else. The 46% completion figure in the stat panel updates in context. A Sankey shouldn't need a legend. It should explain itself. This one does.</p>
+    <p>Funnel. The funnel strips a journey to its essentials. Each step is a bar. Each bar is labelled. Drop-off is visible between rows, not buried in a table. Sequential, unambiguous.</p>
+    <p>Matrix, scatter and box. The matrix handles multi-dimensional comparison: heat-map colouring over a grid, so the eye finds the outlier faster than a sorted table would allow. Scatter plots map two continuous variables. The dot size can carry a third. The box plot beside it shows the same distribution differently: median, spread, outliers, without obscuring individual points.</p>
+    <p>Bubble, Gantt and waterfall. Bubble charts for three-dimensional positioning, Gantt for sequencing phases and dependencies, and a waterfall bridge for financial storytelling, where additions and subtractions stack to a net result.</p>
+    <p>Radar. The radar chart surfaces multi-axis balance, or imbalance. The heat map closes the library: frequency and intensity across two categorical axes, colour carrying all the weight.</p>
+    <p>Every chart is SVG. Every chart has a tooltip. Every chart was built to be read by someone who doesn't have time to wonder what they're looking at. That's the standard. That's the library.</p>
+  </div>
+</details>
+
+<h2>Why it matters</h2>
+
+<p>Every design leader who needs charts faces the same false choice. Bend Chart.js, Recharts, or ECharts to fit the design system and lose half a day per chart to CSS overrides. Or commission a designer to hand-draw SVGs that an engineer then has to make data-driven. Neither is fast. Neither produces charts the team actually wants to use.</p>
+
+<p>The cost compounds. Every dashboard shipped with off-the-shelf charts erodes brand consistency. Every override conversation between design and engineering is a tax. Every "the chart looks wrong in dark mode" Slack message is a paper cut.</p>
+
+<div class="pullquote">Owning the chart vocabulary is owning the conversation. Charts are the surface on which every product decision is judged.</div>
+
+<h2>What the library covers</h2>
+
+<ul>
+<li>KPI cards and KPI strips, with sparklines</li>
+<li>Donut, line (with tooltips), grouped bars, stacked bars, area</li>
+<li>Sankey &mdash; the ambitious one</li>
+<li>Funnel, heatmap, scatter, box plot, bubble</li>
+<li>Gantt, waterfall, radar, treemap</li>
+<li>All themed for both dark and light surfaces, with hover states and entry animations included</li>
+</ul>
+
+<h2>How it's built</h2>
+
+<ol>
+<li>Pure SVG. No Canvas, no WebGL, no heavyweight rendering layer.</li>
+<li>Each chart is a single React component, themed via CSS variables.</li>
+<li>Dark and light themes are first-class, not retrofitted as a colour-swap afterthought.</li>
+<li>Tooltips, hover states, and entry animations match the surrounding design system, not the library's defaults.</li>
+<li>Drops directly into the AMP&rarr;Vercel workflow from Part 1 &mdash; same look as the dashboards they live on.</li>
+</ol>
+
+<h2>The stack</h2>
+
+<ul>
+<li><strong>React + SVG</strong> for the runtime &mdash; no chart-library dependency</li>
+<li><strong>Claude Code</strong> as the build partner</li>
+<li><strong>CSS variables</strong> for theme tokens, so dark/light is a single attribute switch</li>
+<li><strong>Remotion</strong> for this walkthrough video, with the same Strategic Cobalt design system</li>
+</ul>
+
+<h2>What this changes</h2>
+
+<p>Most design leaders treat charts as a thing engineering owns. But charts are the surface on which every product decision is judged. When the same person can specify the chart, design it, build it, and ship it, the gap between "we should look at this data differently" and "the team is now looking at this data differently" closes from weeks to hours.</p>
+
+<p>The library is the second piece of the AI-assisted analytics workflow. The first piece is the pipeline that turns a question into a deployed dashboard. This is the chart layer that pipeline renders into.</p>
+
+<div class="outcome-block">
+  <h3>Outcome</h3>
+  <p><span class="metric-inline">15+ chart types</span>, two themes, built solo in one working week.</p>
+  <p>Used in production on crowley.nl dashboards and inside the AMP&rarr;Vercel workflow.</p>
+  <p>Zero npm dependencies in the runtime. Drops into any React project as plain SVG.</p>
+</div>
+
+<div class="series-callout">
+  <strong>Part 2 of 2</strong>
+  This is the chart layer. <a href="question-to-dashboard.html">Part 1</a> shows the workflow that renders into it: a teacher's question to a live Vercel URL, before the next bell.
+</div>
+
+</article>
+
+<div class="post-nav">
+  <span>Next article</span>
+  <a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch &rarr;</a>
+</div>
+</main>
+<aside class="blog-sidebar">
+<h3>Articles</h3>
+<ul>
+<li><a href="webmcp-consent-theater.html">WebMCP: The Login Is the Trick, and the Loaded Gun</a></li>
+<li><a href="ai-that-disagrees.html">How I Made My AI Disagree With Me</a></li><li><a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly</a></li>
+<li class="active"><a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies</a></li>
+<li><a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch</a></li>
+<li><a href="school-administrator-sneakers.html">We Were Arrogant &mdash; And a School Administrator in Sneakers Proved It</a></li>
+<li><a href="ai-chief-of-staff.html">How I Built an AI Chief of Staff Using Claude Code</a></li>
+<li><a href="hiring-designers.html">Why I Stopped Trusting Job Titles When Hiring Designers</a></li>
+<li><a href="6-interviews-roadmap.html">How 6 User Interviews Changed a 10-Year Roadmap</a></li>
+</ul>
+<div class="sidebar-cta">
+<p>I write about design leadership, AI adoption, and building teams across cultures.</p>
+<p><a href="https://www.linkedin.com/in/doncrowley/">Follow on LinkedIn</a></p>
+</div>
+</aside>
+</div>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>

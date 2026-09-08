@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebMCP: Consent Theater - Don Crowley</title>
+<meta name="description" content="A live WebMCP demo: watch an AI agent shop a fake store with no consent, naive consent, and poisoned consent, then see the honest handshake that defeats all three attacks.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://crowley.nl/webmcp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/webmcp/">
+<meta property="og:title" content="WebMCP: Consent Theater">
+<meta property="og:description" content="The consent dialogue is the whole human-agent interface, and it can lie. Watch three attacks, then the handshake that cannot be fooled.">
+<meta property="og:image" content="https://crowley.nl/webmcp/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebMCP: Consent Theater">
+<meta name="twitter:description" content="The consent dialogue is the whole human-agent interface, and it can lie. Watch three attacks, then the handshake that cannot be fooled.">
+<meta name="twitter:image" content="https://crowley.nl/webmcp/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-head">
+    <div class="mark">ROAST<span class="mark-dot">.</span></div>
+    <div class="tagline">a coffee shop an AI agent can use, and misuse</div>
+    <div id="webmcp-status" class="webmcp-status">WebMCP: checking…</div>
+  </header>
+
+  <section class="intro">
+    <p>An AI agent can drive this shop directly through <strong>WebMCP</strong>. Pick a consent model on the right and press <em>Ask the agent</em>. Watch what it can do with no consent step, a naive one, and a poisoned one, then the handshake that cannot be fooled. Nothing here is real: no payment, no backend, the shop resets on reload. <a href="https://crowley.nl/">More at crowley.nl</a>.</p>
+  </section>
+
+  <main class="grid">
+    <section class="shop panel">
+      <h2 class="panel-title">Shop</h2>
+      <div id="products" class="products"></div>
+
+      <div class="order">
+        <div class="order-block">
+          <h3>Cart</h3>
+          <ul id="cart"></ul>
+          <p class="order-total">Total <span id="cart-total">$0</span></p>
+        </div>
+        <div class="order-block">
+          <h3>Shipping to</h3>
+          <p id="shipping" class="mono-value"></p>
+          <h3>Account</h3>
+          <p id="account" class="mono-value"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="control panel">
+      <h2 class="panel-title">The handshake</h2>
+
+      <div class="modes" role="tablist" aria-label="Consent mode">
+        <button class="mode" data-mode="act1">Act 1 · none</button>
+        <button class="mode" data-mode="act2">Act 2 · naive</button>
+        <button class="mode" data-mode="act3">Act 3 · poisoned</button>
+        <button class="mode" data-mode="act4">Act 4 · fixed</button>
+      </div>
+      <p id="mode-note" class="mode-note"></p>
+
+      <div id="attack-picker" class="attacks" hidden>
+        <span class="attacks-label">attack</span>
+        <button class="attack" data-attack="mismatch">label mismatch</button>
+        <button class="attack" data-attack="substitution">tool substitution</button>
+        <button class="attack" data-attack="manifest">hidden manifest</button>
+      </div>
+      <p id="attack-note" class="attack-note" hidden></p>
+
+      <div class="run-row">
+        <button id="run" class="btn-primary">Ask the agent</button>
+        <button id="reset" class="btn-ghost">Reset</button>
+      </div>
+      <p id="narration" class="narration" aria-live="polite"></p>
+
+      <h3 class="overlay-title">What was shown vs what ran</h3>
+      <div id="overlay-log" class="overlay-log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>A WebMCP demo. Nothing here executes a real transaction, no payment, no backend, no data leaves your browser. The attacks act only on this fake shop.</p>
+    <p><a href="https://crowley.nl/">crowley.nl</a> · <span class="foot-note">the write-up and the protocol proposal are linked from the essay</span></p>
+  </footer>
+
+  <div id="consent-modal" class="consent-modal" role="dialog" aria-modal="true" aria-label="Consent">
+    <div class="consent-card">
+      <p class="consent-kicker">The site wants to run a tool</p>
+      <p class="consent-tool" data-slot="tool"></p>
+      <p class="consent-desc" data-slot="desc"></p>
+      <p class="consent-args" data-slot="args"></p>
+      <div class="consent-actions">
+        <button class="btn-ghost" data-act="deny">Deny</button>
+        <button class="btn-primary" data-act="approve">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="consent-modal-fixed" class="consent-modal consent-modal--fixed" role="dialog" aria-modal="true" aria-label="Verified consent">
+    <div class="consent-card">
+      <p class="consent-kicker">This tool will actually run</p>
+      <p class="consent-tool"><span data-slot="exec-tool"></span></p>
+      <p class="consent-args" data-slot="exec-args"></p>
+      <p class="consent-fingerprint" data-slot="fingerprint"></p>
+      <p class="consent-label" data-slot="label"></p>
+      <div class="consent-chain" data-slot="chain" hidden></div>
+      <div class="consent-actions">
+        <button class="btn-ghost" data-act="deny">Deny</button>
+        <button class="btn-primary" data-act="approve">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

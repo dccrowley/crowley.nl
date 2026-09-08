@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Anatomy of a Dashboard</title>
+<meta name="description" content="Nine dashboard regions in four reading phases, with the questions to settle first, the four data states each region must survive, and every claim traced to a primary source.">
+<meta name="author" content="Don Crowley">
+<style>
+/* ============================================================
+   SEMANTIC TOKENS
+   Greyscale is neutral in both themes: no hue, because a
+   wireframe that looks designed attracts comments about colour.
+   Every text token clears WCAG AA (4.5:1) on every surface it is
+   used on. Every graphical token clears 1.4.11 (3:1).
+   ============================================================ */
+:root {
+    color-scheme: light dark;
+
+    --page:        #f4f4f4;
+    --surface:     #ffffff;
+    --surface-alt: #fafafa;
+
+    --ink-strong:  #1c1c1c;  /* 17.0:1 on surface */
+    --ink-body:    #3a3a3a;  /* 11.4:1 */
+    --ink-muted:   #666666;  /*  5.7:1, 5.2:1 on page */
+
+    --rule:        #8a8a8a;  /*  >=3:1 on every surface: 3.45 on surface, 3.14 on page */
+    --rule-faint:  #d8d8d8;  /* decorative gridlines only */
+
+    --mark-base:   #949494;  /*  3.0:1 ordinary data mark */
+    --mark-emph:   #3f3f3f;  /*  3.5:1 against mark-base */
+
+    --link:        #1a4fd0;  /*  6.8:1 */
+
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Consolas', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+
+    /* rem, so a reader's own font-size preference is honoured.
+       --text-xs (11px at browser default) is for uppercase
+       micro-labels only, never running prose */
+    --text-xs: 0.6875rem;
+    --text-sm: 0.8125rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+
+    /* 8px base. 4px is the only permitted half-step. */
+    --space-h: 4px;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+
+    --radius: 4px;
+    --bw: 2px;
+    --bs: dotted;
+
+    --plot-h: 128px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #121212; --surface: #1f1f1f; --surface-alt: #1a1a1a;
+        --ink-strong: #f2f2f2; --ink-body: #dcdcdc; --ink-muted: #a2a2a2;
+        --rule: #787878; --rule-faint: #333333;
+        --mark-base: #6f6f6f; --mark-emph: #d0d0d0;
+        --link: #93b4ff;
+    }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #121212; --surface: #1f1f1f; --surface-alt: #1a1a1a;
+    --ink-strong: #f2f2f2; --ink-body: #dcdcdc; --ink-muted: #a2a2a2;
+    --rule: #787878; --rule-faint: #333333;
+    --mark-base: #6f6f6f; --mark-emph: #d0d0d0;
+    --link: #93b4ff;
+}
+:root[data-theme="light"] {
+    color-scheme: light;
+    --page: #f4f4f4; --surface: #ffffff; --surface-alt: #fafafa;
+    --ink-strong: #1c1c1c; --ink-body: #3a3a3a; --ink-muted: #666666;
+    --rule: #8a8a8a; --rule-faint: #d8d8d8;
+    --mark-base: #949494; --mark-emph: #3f3f3f;
+    --link: #1a4fd0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--page);
+    color: var(--ink-body);
+    margin: 0;
+    padding: var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+.page { max-width: 1360px; margin: 0 auto; }
+
+a { color: var(--link); }
+/* two-layer ring: the surface-coloured halo keeps the ring visible
+   even on an --ink-strong background */
+:is(a, button):focus-visible {
+    outline: 2px solid var(--ink-strong);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* shared wireframe box primitive */
+.wf {
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: var(--space-2);
+}
+
+.mono { font-family: var(--font-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.micro {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+/* ---------- Theme switcher ---------- */
+.themebar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-5);
+    border-bottom: var(--bw) solid var(--rule);
+}
+.masthead h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+    margin: 0 0 var(--space-1);
+    color: var(--ink-strong);
+}
+.masthead .dek {
+    line-height: var(--leading-relaxed);
+    color: var(--ink-body);
+    max-width: 64ch;
+    margin: 0;
+}
+.meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+    border-left: var(--bw) var(--bs) var(--rule);
+    padding-left: var(--space-2);
+    margin: 0;
+}
+.meta dt {
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--space-1);
+}
+.meta dt:first-child { margin-top: 0; }
+.meta dd { margin: 0; color: var(--ink-body); }
+
+/* ---------- Bands ---------- */
+.band { margin-bottom: var(--space-6); }
+.band-head {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-1);
+    border-bottom: var(--bw) solid var(--rule);
+}
+.band-head h2 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--ink-strong);
+    margin: 0 0 var(--space-h);
+    text-wrap: balance;
+}
+.band-head p {
+    line-height: var(--leading-relaxed);
+    color: var(--ink-body);
+    max-width: 74ch;
+    margin: 0;
+}
+
+/* ---------- Answer-first checklist ---------- */
+.ask {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.ask > li {
+    border-top: var(--bw) var(--bs) var(--rule);
+    padding-top: var(--space-1);
+}
+.ask h3 {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-strong);
+    margin: 0 0 var(--space-h);
+}
+.ask p { margin: 0; color: var(--ink-body); line-height: var(--leading-relaxed); }
+.ask .why { color: var(--ink-muted); margin-top: var(--space-h); }
+
+/* ---------- Specimen ---------- */
+.specimen { margin: 0; }
+.canvas {
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: var(--space-3);
+    position: relative;
+}
+.canvas-label {
+    position: absolute;
+    top: -12px;
+    left: var(--space-2);
+    background: var(--page);
+    padding: 0 var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.specimen figcaption {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    line-height: var(--leading-relaxed);
+    max-width: 90ch;
+}
+/* the specimen is a diagram: below 320px-ish it pans inside its own
+   scroll container rather than forcing the whole page to (1.4.10).
+   The padding/negative-margin pair stops the overhanging region
+   markers being clipped by the scroll box. */
+.canvas-scroll { overflow-x: auto; padding: 12px; margin: -12px; }
+.dash { display: grid; gap: var(--space-2); }
+
+/* region markers. Solid = a region. Outlined = a property of one. */
+.tag, .subtag {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 var(--space-h);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+.tag { background: var(--ink-strong); color: var(--surface); }
+.subtag {
+    background: var(--surface);
+    color: var(--ink-strong);
+    border: var(--bw) solid var(--ink-strong);
+}
+
+.region { position: relative; }
+
+/* wireframe stand-in controls: real buttons, so focus works */
+.ctl {
+    font: inherit;
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--ink-body);
+    background: var(--surface);
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: 999px;
+    padding: var(--space-h) var(--space-2);
+    white-space: nowrap;
+    cursor: pointer;
+}
+.ctl[aria-pressed="true"] {
+    background: var(--ink-strong);
+    color: var(--surface);
+    border-style: solid;
+}
+.ctl.linked { border-style: solid; border-color: var(--ink-strong); color: var(--ink-strong); font-weight: 600; }
+.btn {
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink-body);
+    background: var(--surface);
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-1) var(--space-2);
+    cursor: pointer;
+}
+.btn.solid { background: var(--ink-strong); color: var(--surface); border-style: solid; }
+
+.defn {
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    width: 18px; height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink-muted);
+    margin-left: var(--space-h);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* 1. header */
+.hdr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface-alt);
+}
+.hdr .name { font-weight: 600; font-size: var(--text-base); color: var(--ink-strong); }
+.hdr .name span { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); font-weight: 400; }
+.search {
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-1) var(--space-2);
+    color: var(--ink-muted);
+    max-width: 280px;
+}
+.fresh { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); text-align: right; }
+
+/* 2. filters */
+.filters { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; background: var(--surface-alt); }
+.filters .spacer { flex: 1; }
+
+/* 3. KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); position: relative; }
+.kpi { position: relative; }
+.kpi.primary { background: var(--ink-strong); border-style: solid; }
+.kpi.primary :is(.k-label, .k-val, .k-delta, .k-ref) { color: var(--surface); }
+.kpi.primary .defn { background: var(--ink-strong); border-color: var(--surface); color: var(--surface); }
+.kpi.breach { border-left: var(--space-1) solid var(--ink-strong); }
+.k-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-1);
+    display: flex;
+    align-items: center;
+}
+.k-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--ink-strong);
+    line-height: 1;
+}
+.k-delta, .k-ref {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    margin-top: var(--space-h);
+}
+.state-word {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink-strong);
+    border: 1px solid var(--ink-strong);
+    border-radius: 2px;
+    padding: 0 var(--space-h);
+    margin-top: var(--space-1);
+}
+.state-word.soft { border-style: dashed; font-weight: 400; }
+.spark { margin-top: var(--space-1); height: 24px; display: block; width: 100%; }
+.spark .band { fill: var(--rule-faint); }
+.spark .line { fill: none; stroke: var(--mark-emph); stroke-width: 2; }
+.kpi.primary .spark .line { stroke: var(--surface); }
+.kpi.primary .spark .band { fill: var(--ink-body); }
+
+/* 4/5 visualisation row */
+.viz { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-2); }
+.chart-head { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-2); }
+/* reserved gutter so the outlined region-4 marker never sits on the title */
+.chart-head .titled { position: relative; padding-left: var(--space-4); }
+.chart-head .titled > .subtag { top: 0; left: 0; }
+.chart-title { font-size: var(--text-base); font-weight: 600; line-height: var(--leading-tight); color: var(--ink-strong); margin: 0 0 var(--space-h); text-wrap: balance; }
+.chart-cap { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--ink-muted); max-width: 56ch; margin: 0; }
+.chart-cap b { color: var(--ink-body); font-weight: 600; }
+.toggle { display: flex; flex-shrink: 0; gap: 0; }
+.toggle .ctl { border-radius: 0; }
+.toggle .ctl:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.toggle .ctl:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+.plot { display: grid; grid-template-columns: 48px 1fr; column-gap: var(--space-1); }
+.yaxis {
+    position: relative;
+    height: var(--plot-h);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+}
+.yaxis span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+.plotarea {
+    position: relative;
+    height: var(--plot-h);
+    border-bottom: var(--bw) solid var(--rule);
+    border-left: var(--bw) solid var(--rule);
+}
+.gridline { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule-faint); }
+.targetline { position: absolute; left: 0; right: 0; bottom: 80%; border-top: var(--bw) dashed var(--ink-muted); z-index: 3; }
+.targetflag {
+    position: absolute; right: var(--space-h); bottom: calc(80% + var(--space-h));
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    color: var(--ink-body); background: var(--surface); padding: 0 var(--space-h); z-index: 4;
+}
+.bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-1); padding: 0 var(--space-1); align-items: end; z-index: 1; }
+.bars i { display: block; background: var(--mark-base); border-radius: 2px 2px 0 0; }
+.bars i.emph { background: var(--mark-emph); }
+.xaxis {
+    grid-column: 2;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-1); padding: 0 var(--space-1);
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted);
+    margin-top: var(--space-h);
+}
+.xaxis span { text-align: center; }
+
+/* ranked list: fills are true percentages of the whole */
+.ranks { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.rank { display: grid; grid-template-columns: 80px 1fr 40px; align-items: center; gap: var(--space-1); padding: var(--space-h); border-radius: 2px; }
+.rank.sel { background: var(--rule-faint); outline: var(--bw) solid var(--ink-strong); }
+.rank .nm { font-size: var(--text-sm); color: var(--ink-body); }
+.rank.sel .nm { color: var(--ink-strong); font-weight: 600; }
+.rank .track { height: 12px; background: var(--surface-alt); border: 1px solid var(--rule); border-radius: 2px; position: relative; }
+.rank .fill { position: absolute; inset: 0 auto 0 0; background: var(--mark-base); border-radius: 2px; }
+.rank.sel .fill { background: var(--mark-emph); }
+.rank .pc { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-sm); text-align: right; color: var(--ink-muted); }
+.note { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-1); }
+
+/* 6 insight */
+.insight { display: flex; gap: var(--space-2); align-items: flex-start; background: var(--surface-alt); }
+.insight p { margin: 0; color: var(--ink-body); line-height: var(--leading-normal); }
+.insight .owner { color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--text-xs); margin-top: var(--space-h); }
+
+/* 7 table */
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.tbl caption { text-align: left; font-weight: 600; color: var(--ink-strong); margin-bottom: var(--space-1); }
+.tbl th {
+    text-align: left; font-family: var(--font-mono); font-size: var(--text-xs);
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);
+    font-weight: 500; padding: var(--space-1); border-bottom: var(--bw) solid var(--rule); white-space: nowrap;
+}
+.tbl th[aria-sort] { color: var(--ink-strong); }
+.tbl td { padding: var(--space-1); border-bottom: var(--bw) var(--bs) var(--rule-faint); color: var(--ink-body); white-space: nowrap; }
+.tbl :is(td, th).n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.tbl-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-1); }
+
+/* 8 actions */
+.actions { display: flex; justify-content: flex-end; gap: var(--space-1); background: var(--surface-alt); flex-wrap: wrap; }
+
+/* 9 provenance */
+.prov {
+    display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted);
+    position: relative; padding: var(--space-2) 0 0 var(--space-2);
+}
+
+/* ---------- Phases ---------- */
+.phase {
+    display: grid;
+    grid-template-columns: 216px 1fr;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: var(--bw) solid var(--rule);
+}
+.band-head + .phase { border-top: none; padding-top: var(--space-1); }
+.ph-num { display: block; margin-bottom: var(--space-h); }
+.phase h3 { font-size: var(--text-base); font-weight: 600; color: var(--ink-strong); margin: 0 0 var(--space-1); }
+.phase-side p { margin: 0; color: var(--ink-muted); line-height: var(--leading-relaxed); }
+.regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-3); }
+.rg { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--space-1); align-items: start; }
+.rg-mark {
+    grid-row: 1 / span 3;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 24px; padding: 0 var(--space-h); border-radius: 999px;
+    font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600;
+    background: var(--ink-strong); color: var(--surface);
+}
+.rg-mark.sub { background: var(--surface); color: var(--ink-strong); border: var(--bw) solid var(--ink-strong); }
+.rg h4 { font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); margin: var(--space-h) 0 0; }
+.rg p { margin: var(--space-1) 0 var(--space-h); color: var(--ink-body); line-height: var(--leading-relaxed); max-width: 52ch; }
+.rg p b { color: var(--ink-strong); font-weight: 600; }
+.cite { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); line-height: var(--leading-normal); }
+
+/* a rule the whole screen obeys, deliberately unnumbered */
+.principle { border-left: var(--bw) solid var(--rule); padding-left: var(--space-2); }
+.principle h4 { font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); margin: 0; }
+.principle p { margin: var(--space-1) 0 var(--space-h); color: var(--ink-body); line-height: var(--leading-relaxed); max-width: 52ch; }
+
+.crosscut {
+    border: var(--bw) solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    margin-top: var(--space-3);
+    background: var(--surface-alt);
+    display: grid;
+    grid-template-columns: 216px 1fr;
+    gap: var(--space-4);
+}
+
+/* ---------- States ---------- */
+/* Boxed, so the four states read as one contained set and do not
+   bleed into the sections above and below. */
+.panel {
+    border: var(--bw) solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    background: var(--surface-alt);
+}
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.states > li { display: flex; flex-direction: column; gap: var(--space-1); }
+.st-name { padding-bottom: var(--space-h); border-bottom: var(--bw) solid var(--rule); }
+.st-box { min-height: 128px; }
+.st-box .k-val.dim { color: var(--ink-muted); }
+.st-sub { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-1); line-height: var(--leading-normal); }
+.skel { background: var(--rule-faint); border-radius: 2px; }
+.st-why { color: var(--ink-body); line-height: var(--leading-relaxed); margin: 0; }
+
+/* ---------- Modes ---------- */
+.modes-wrap { overflow-x: auto; }
+.modes { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 680px; }
+.modes th {
+    text-align: left; font-family: var(--font-mono); font-size: var(--text-xs);
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);
+    font-weight: 500; padding: var(--space-1); border-bottom: var(--bw) solid var(--rule); vertical-align: bottom;
+}
+.modes td { padding: var(--space-1); border-bottom: var(--bw) var(--bs) var(--rule-faint); color: var(--ink-body); line-height: var(--leading-normal); vertical-align: top; }
+.modes caption { text-align: left; padding-bottom: var(--space-h); }
+.modes :is(th, td):first-child { width: 22%; }
+.modes tbody th {
+    border-bottom: var(--bw) var(--bs) var(--rule-faint);
+    color: var(--ink-strong);
+    vertical-align: top;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+.modes tr.keyrow :is(th, td) { border-bottom: none; color: var(--ink-strong); }
+
+/* ---------- Limits ---------- */
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.limits h3 { font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); margin: 0 0 var(--space-h); padding-top: var(--space-1); border-top: var(--bw) var(--bs) var(--rule); }
+.limits p { margin: 0; color: var(--ink-body); line-height: var(--leading-relaxed); }
+
+/* ---------- Sources ---------- */
+.sources { padding-top: var(--space-2); border-top: var(--bw) var(--bs) var(--rule); color: var(--ink-body); }
+.sources h2 { font-size: var(--text-base); font-weight: 600; color: var(--ink-strong); margin: 0 0 var(--space-1); }
+.sources > p { max-width: 80ch; color: var(--ink-muted); margin: 0 0 var(--space-2); line-height: var(--leading-relaxed); }
+.sources ol { margin: 0; padding-left: var(--space-3); }
+.sources li { margin-bottom: var(--space-1); line-height: var(--leading-relaxed); }
+.sources .used { color: var(--ink-muted); }
+.caveat {
+    margin-top: var(--space-3);
+    padding: var(--space-2);
+    border: var(--bw) var(--bs) var(--rule);
+    border-radius: var(--radius);
+    max-width: 90ch;
+}
+.caveat h3 { font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); margin: 0 0 var(--space-h); }
+.caveat p { margin: 0 0 var(--space-1); line-height: var(--leading-relaxed); }
+.caveat p:last-child { margin-bottom: 0; }
+
+.credit {
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: var(--bw) solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+}
+
+@media (max-width: 1000px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .viz { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+    body { padding: var(--space-2); }
+    .masthead { grid-template-columns: 1fr; }
+    .hdr { grid-template-columns: 1fr; }
+    .fresh { text-align: left; }
+    .phase, .crosscut { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
+@media print {
+    :root, :root[data-theme="dark"] {
+        color-scheme: light;
+        --page: #ffffff; --surface: #ffffff; --surface-alt: #ffffff;
+        --ink-strong: #1c1c1c; --ink-body: #3a3a3a; --ink-muted: #666666;
+        --rule: #8a8a8a; --rule-faint: #d8d8d8;
+        --mark-base: #949494; --mark-emph: #3f3f3f;
+        --link: #1a4fd0;
+    }
+    body { padding: 0; }
+    .themebar { display: none; }
+    a { color: inherit; text-decoration: underline; }
+    .wf, .kpi, .rg, .principle, tr, .caveat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="themebar">
+    <span class="micro">Theme</span>
+    <div class="toggle" role="group" aria-label="Colour theme">
+      <button type="button" class="ctl" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" class="ctl" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div>
+      <p class="micro">Wireframe reference, version 4</p>
+      <h1>The Anatomy of a Dashboard</h1>
+      <p class="dek">Nine regions, the questions to settle before you draw any of them, and the four data states each region has to survive. The specimen below is one coherent analytical dashboard rather than a menu of every possible part: an example that shows everything at once teaches you to design dashboards that show everything at once.</p>
+    </div>
+    <dl class="meta">
+      <dt>Scope</dt>
+      <dd>Generic reference, not tied to one product</dd>
+      <dt>Audience</dt>
+      <dd>Anyone who designs, builds or reviews dashboards</dd>
+      <dt>Sources</dt>
+      <dd>Eight, cited in the text as [1] to [8] and listed at the end with how each was used</dd>
+      <dt>Reading order</dt>
+      <dd>Left to right. Mirror it for Arabic and Hebrew</dd>
+      <dt>Out of scope</dt>
+      <dd>Five things, named in the closing section</dd>
+    </dl>
+  </header>
+
+  <main>
+
+  <!-- ============ ANSWER FIRST ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Settle these before drawing anything</h2>
+      <p>Layout is the second question. A dashboard that gets these six wrong cannot be rescued by good typography, and every one of them changes what the regions below should contain.</p>
+    </div>
+    <ol class="ask">
+      <li>
+        <h3>Which decision does this support, and who makes it?</h3>
+        <p>Name the decision and the person. If neither can be named, the dashboard is a report and should be built as one.</p>
+        <p class="why">Regions with no decision behind them are decoration.</p>
+      </li>
+      <li>
+        <h3>How often is it read, and under what pressure?</h3>
+        <p>Read hourly by someone on shift, or weekly in a review meeting. This single answer decides almost everything else.</p>
+        <p class="why">See the two-modes table further down.</p>
+      </li>
+      <li>
+        <h3>Must it fit one screen?</h3>
+        <p>Stephen Few's definition of a dashboard requires a single screen. If the content will not fit, decide now whether to cut it or to accept that this is a page and not a dashboard.</p>
+        <p class="why">The specimen below scrolls, and so is a page by Stephen Few's definition.</p>
+      </li>
+      <li>
+        <h3>What is the comparison baseline?</h3>
+        <p>Previous period, or the same period last year. For anything seasonal, including anything in education, previous period is actively misleading.</p>
+        <p class="why">Pick one, state it on the screen, and keep it consistent.</p>
+      </li>
+      <li>
+        <h3>Whose week and whose clock?</h3>
+        <p>Week start, timezone and whether the current period is complete. This causes more disputed numbers than chart choice ever does.</p>
+        <p class="why">A partial final period reads as a collapse. Mark it or exclude it.</p>
+      </li>
+      <li>
+        <h3>How many metrics can earn a place?</h3>
+        <p>Decide the ceiling before you fill the space. Four to six summary figures is a workable default. Anything beyond that is a list, not a summary.</p>
+        <p class="why">Space that exists will be filled unless a number says stop.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ SPECIMEN ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>The specimen</h2>
+      <p>An analytical dashboard: read weekly, scoped to twelve complete ISO weeks, the Monday-start numbered weeks of ISO 8601, with comparison against the previous week stated on the card. In the wireframe, a solid circled number marks one of the nine regions; an outlined circle marks a detail inside the region whose number it repeats. Every figure below reconciles with every other figure, because a reference document is judged on its example.</p>
+    </div>
+
+    <figure class="specimen">
+      <div class="canvas" role="img" aria-label="Wireframe of an analytical dashboard showing nine numbered regions: a header, a filter bar, a four-card summary strip, a bar chart of weekly active users, a ranked segment breakdown, a written insight, a detail table, an action bar and a provenance strip.">
+        <span class="canvas-label">Specimen: analytical dashboard</span>
+        <div class="canvas-scroll">
+        <div class="dash" aria-hidden="true" inert>
+
+          <!-- 1 -->
+          <div class="region wf hdr">
+            <span class="tag">1</span>
+            <div class="name">Product Analytics<span>Workspace: EU production</span></div>
+            <div class="search">Search metrics, segments, saved views</div>
+            <div class="fresh">Data through Sun 26 Jul<br>Refreshed daily 06:00 Europe/Amsterdam</div>
+          </div>
+
+          <!-- 2 -->
+          <div class="region wf filters">
+            <span class="tag">2</span>
+            <button type="button" class="ctl" aria-pressed="true">Last 12 complete weeks</button>
+            <button type="button" class="ctl">vs. previous week</button>
+            <button type="button" class="ctl">All regions</button>
+            <button type="button" class="ctl linked">Linked filter: Segment A &#x2715;</button>
+            <span class="spacer"></span>
+            <button type="button" class="ctl">Saved view: Weekly review</button>
+          </div>
+
+          <!-- 3 -->
+          <div class="kpis">
+            <span class="tag">3</span>
+            <div class="kpi wf primary">
+              <div class="k-label">Weekly active users <button type="button" class="defn" aria-label="How weekly active users is defined">i</button></div>
+              <div class="k-val">42,500</div>
+              <div class="k-delta">9.0% higher than W29, improving</div>
+              <div class="k-ref">Target 40,000, met</div>
+              <svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" focusable="false"><rect class="band" x="0" y="6" width="100" height="10"/><polyline class="line" points="0,20 18,15 36,17 54,12 72,14 86,8 100,4"/></svg>
+            </div>
+            <div class="kpi wf">
+              <div class="k-label">Activation rate <button type="button" class="defn" aria-label="How activation rate is defined">i</button></div>
+              <div class="k-val">18.3%</div>
+              <div class="k-delta">1.1pt higher than W29, improving</div>
+              <div class="k-ref">Target 15.0%, met</div>
+              <svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" focusable="false"><rect class="band" x="0" y="7" width="100" height="10"/><polyline class="line" points="0,16 18,14 36,15 54,11 72,12 86,9 100,7"/></svg>
+            </div>
+            <div class="kpi wf">
+              <div class="k-label">Uptime <button type="button" class="defn" aria-label="How uptime is defined">i</button></div>
+              <div class="k-val">99.2%</div>
+              <div class="k-delta">0.1pt lower than W29, worsening</div>
+              <div class="k-ref">Target 99.5%</div>
+              <span class="state-word soft">Below target</span>
+              <svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" focusable="false"><rect class="band" x="0" y="5" width="100" height="9"/><polyline class="line" points="0,8 18,7 36,9 54,8 72,10 86,9 100,11"/></svg>
+            </div>
+            <div class="kpi wf breach">
+              <span class="subtag" style="left: -12px;" title="A detail within region 3">3</span>
+              <div class="k-label">Support backlog <button type="button" class="defn" aria-label="How support backlog is defined">i</button></div>
+              <div class="k-val">1,204</div>
+              <div class="k-delta">14.2% higher than W29, worsening</div>
+              <div class="k-ref">Alert threshold 1,000</div>
+              <span class="state-word">Over threshold</span>
+              <svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" focusable="false"><rect class="band" x="0" y="12" width="100" height="9"/><polyline class="line" points="0,19 18,18 36,17 54,14 72,11 86,7 100,3"/></svg>
+            </div>
+          </div>
+
+          <!-- 4 / 5 -->
+          <div class="viz">
+            <div class="region wf">
+              <span class="tag">4</span>
+              <div class="chart-head">
+                <div class="titled">
+                  <span class="subtag" title="A detail within region 4">4</span>
+                  <p class="chart-title">Weekly active users rose for a third consecutive week</p>
+                  <p class="chart-cap">Distinct signed-in users per ISO week, twelve complete weeks to W30. <b>The three highlighted bars</b> are the three consecutive rises named in the title. Dashed line is the 40,000 target.</p>
+                </div>
+                <div class="toggle" role="group" aria-label="View as">
+                  <button type="button" class="ctl" aria-pressed="true">Chart</button>
+                  <button type="button" class="ctl" aria-pressed="false">Table</button>
+                </div>
+              </div>
+              <div class="plot">
+                <div class="yaxis">
+                  <span style="bottom:100%">50k</span>
+                  <span style="bottom:75%">37.5k</span>
+                  <span style="bottom:50%">25k</span>
+                  <span style="bottom:25%">12.5k</span>
+                  <span style="bottom:0">0</span>
+                </div>
+                <div class="plotarea">
+                  <span class="gridline" style="bottom:25%"></span>
+                  <span class="gridline" style="bottom:50%"></span>
+                  <span class="gridline" style="bottom:75%"></span>
+                  <span class="gridline" style="bottom:100%"></span>
+                  <span class="targetline"></span>
+                  <span class="targetflag">Target 40k</span>
+                  <div class="bars">
+                    <i style="height:40%"></i>
+                    <i style="height:55%"></i>
+                    <i style="height:48%"></i>
+                    <i style="height:62%"></i>
+                    <i style="height:70%"></i>
+                    <i style="height:58%"></i>
+                    <i style="height:66%"></i>
+                    <i style="height:71%"></i>
+                    <i style="height:64%"></i>
+                    <i class="emph" style="height:70%"></i>
+                    <i class="emph" style="height:78%"></i>
+                    <i class="emph" style="height:85%"></i>
+                  </div>
+                </div>
+                <div class="xaxis">
+                  <span></span><span>W20</span><span></span><span>W22</span><span></span><span>W24</span><span></span><span>W26</span><span></span><span>W28</span><span></span><span>W30</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="region wf">
+              <span class="tag">5</span>
+              <div class="chart-head">
+                <div>
+                  <p class="chart-title">Segment A accounts for a third of all volume</p>
+                  <p class="chart-cap">Share of total volume by segment, W30. Shares sum to 100%, and each bar is drawn as its true share of the full track.</p>
+                </div>
+              </div>
+              <ul class="ranks">
+                <li class="rank sel"><span class="nm">Segment A</span><span class="track"><span class="fill" style="width:34%"></span></span><span class="pc">34%</span></li>
+                <li class="rank"><span class="nm">Segment B</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="pc">25%</span></li>
+                <li class="rank"><span class="nm">Segment C</span><span class="track"><span class="fill" style="width:19%"></span></span><span class="pc">19%</span></li>
+                <li class="rank"><span class="nm">Segment D</span><span class="track"><span class="fill" style="width:12%"></span></span><span class="pc">12%</span></li>
+                <li class="rank"><span class="nm">Segment E</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="pc">10%</span></li>
+              </ul>
+              <p class="note">Selecting a row filters regions 4 and 7. The summary strip stays unfiltered on purpose, so the whole-business figures never move.</p>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="region wf insight">
+            <span class="tag">6</span>
+            <div>
+              <p class="micro">What changed</p>
+              <p>Three consecutive weekly rises took W30 above the 40,000 target for the first time this quarter. Support backlog crossed its alert threshold in the same week. Whether the two are connected is not answerable from this screen.</p>
+              <p class="owner">Written by the analytics team each Monday. Not generated automatically.</p>
+            </div>
+          </div>
+
+          <!-- 7 -->
+          <div class="region wf">
+            <span class="tag">7</span>
+            <div class="tbl-top">
+              <p class="note">Filtered by Segment A. Showing 4 of 148 accounts.</p>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <caption>Detail by account, drill into any row</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Account</th>
+                    <th scope="col">Plan</th>
+                    <th scope="col" class="n" aria-sort="descending">Volume, W30</th>
+                    <th scope="col" class="n">vs. W29</th>
+                    <th scope="col" class="n">% of Segment A</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Northbridge Trust</td><td>Enterprise</td><td class="n">1,736</td><td class="n">6.1% higher</td><td class="n">12.0%</td></tr>
+                  <tr><td>Halden Group</td><td>Enterprise</td><td class="n">1,302</td><td class="n">2.0% higher</td><td class="n">9.0%</td></tr>
+                  <tr><td>Verse Analytics</td><td>Growth</td><td class="n">1,013</td><td class="n">1.4% lower</td><td class="n">7.0%</td></tr>
+                  <tr><td>Kestrel Labs</td><td>Growth</td><td class="n">868</td><td class="n">no change</td><td class="n">6.0%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 8 -->
+          <div class="region wf actions">
+            <span class="tag">8</span>
+            <button type="button" class="btn">Export CSV</button>
+            <button type="button" class="btn">Share this view</button>
+            <button type="button" class="btn solid">Subscribe to digest</button>
+          </div>
+
+          <!-- 9 -->
+          <div class="prov">
+            <span class="tag" style="top: 4px;">9</span>
+            <span>Source: analytics.wau_weekly. Week starts Monday, ISO 8601. Times in Europe/Amsterdam. <a href="#definitions">Metric definitions</a></span>
+            <span>Owner: Analytics team. Reviewed 27 Jul.</span>
+          </div>
+
+        </div>
+        </div>
+      </div>
+      <figcaption>A <b>solid marker</b> numbers a region. An <b>outlined marker</b> carries the same number as its region and points to a detail within it, so the outlined 3 and the outlined 4 are properties of regions 3 and 4 rather than regions of their own. There are nine regions, not eleven. The controls drawn in the specimen are illustrations and deliberately inert. The specimen is deliberately one mode only: an operational dashboard built from the same nine regions would weight them differently, as set out in the two-modes table below.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ PHASES ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Four phases, and one concern that runs through all of them</h2>
+      <p>This is one defensible reading order, not the only one. It groups the regions by the job the reader is doing at that moment: orient, read the state, understand why, act. Trust is not a phase, because it is checked continuously rather than at the end.</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-side">
+        <span class="micro ph-num">Phase 1</span>
+        <h3>Orient</h3>
+        <p>Answer where am I, what am I looking at, and how current is it, before showing a single number.</p>
+      </div>
+      <div class="regions">
+        <div class="rg">
+          <span class="rg-mark">1</span>
+          <h4>Header</h4>
+          <p>Names the workspace, states how current the data is and how often it refreshes, and gives one search entry point. Freshness belongs here because a number's age changes how you read it.</p>
+          <p class="cite">Practice convention. No usability source claims this.</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark">2</span>
+          <h4>Filter and control bar</h4>
+          <p>Persistent, never hidden in a dialog, and it must agree with the charts it governs. It also <b>shows filters set elsewhere</b>: the linked control reflects a selection made in region 5.</p>
+          <p class="cite">Linked views: IBM Carbon [4]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-side">
+        <span class="micro ph-num">Phase 2</span>
+        <h3>Read the state</h3>
+        <p>A few seconds should be enough to know whether anything needs attention.</p>
+      </div>
+      <div class="regions">
+        <div class="rg">
+          <span class="rg-mark">3</span>
+          <h4>Summary strip</h4>
+          <p>Four figures, each with the reference value it is judged against and a definition control for metrics whose method is arguable. Place the most important at the top of the page and follow the F pattern for the rest: the eye-tracking finding that readers sweep across the top of a page, make a shorter sweep below it, then scan down the left edge. Reading order is reversed for right-to-left languages.</p>
+          <p class="cite">Layout rule: IBM Carbon [4]. See the note on the F pattern in the sources.</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark sub">3</span>
+          <h4>Target and threshold are different things</h4>
+          <p>A <b>target</b> is what you are aiming at, and missing it is information. A <b>threshold</b> is what triggers an alert, and crossing it demands action. Uptime is below target and marked quietly. Support backlog is over threshold and marked loudly, with the threshold stated. Direction and verdict are carried by the words higher, lower, improving and worsening. An arrow or a colour may accompany the words but never substitute for them: direction alone cannot say whether up is good, and colour alone excludes whoever cannot see it.</p>
+          <p class="cite">Encode by more than colour: WCAG 1.4.1 [6]. Colour as a secondary cue: NN/g [1]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-side">
+        <span class="micro ph-num">Phase 3</span>
+        <h3>Understand why</h3>
+        <p>The analytical core, including the detail table. A chart shape is abstract until words anchor what it means.</p>
+      </div>
+      <div class="regions">
+        <div class="rg">
+          <span class="rg-mark">4</span>
+          <h4>Primary chart</h4>
+          <p>One chart answers the core question. Length and position are read more accurately than angle and area, so bars and lines beat pies, donuts and gauges. Bars must start at zero because their length is the encoding. Lines need not, and forcing a zero baseline onto a metric that lives between 99% and 100% makes it unreadable. The chart-or-table toggle is not a convenience: the table is the route by which the same numbers reach screen readers and anyone else who cannot read the shape.</p>
+          <p class="cite">Encoding accuracy: Cleveland and McGill [2], as presented by NN/g [1]. Zero baseline for bars: Stephen Few [3]. Table as text alternative: WCAG 1.1.1 [6]</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark sub">4</span>
+          <h4>Title states the finding, caption explains the marks</h4>
+          <p>The title says what happened as a sentence: "rose for a third consecutive week", not "Users over time". The caption gives the unit, the window and how to read any emphasis, and the emphasis on the chart must be exactly what the title describes. If the title and the marks disagree, readers believe the sentence.</p>
+          <p class="cite">Titles carry the takeaway: EU Data Visualisation Guide [5]. Captions are our own addition.</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark">5</span>
+          <h4>Breakdown</h4>
+          <p>A ranked bar list beats a pie for comparing categories, provided the bars are drawn as true shares of the whole track. Scaling the longest bar to fill the space destroys the part-to-whole reading, which is the one thing a pie does adequately.</p>
+          <p class="cite">Encoding accuracy: Cleveland and McGill [2]</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark">6</span>
+          <h4>Written insight</h4>
+          <p>A short note of what actually needs a decision, with a named author and a stated cadence. It must say what it cannot support: co-occurrence is not cause, and an unfalsifiable insight block is worse than none. An unowned one rots within a quarter.</p>
+          <p class="cite">Practice convention. Not sourced.</p>
+        </div>
+        <div class="rg">
+          <span class="rg-mark">7</span>
+          <h4>Detail table</h4>
+          <p>Row-level explanation, with visible sort state and the active filters named. Its percentage column states its own denominator, because two columns labelled "share" with different denominators is the commonest way a dashboard loses an argument. Denser spacing here than anywhere else earns its place.</p>
+          <p class="cite">Compact density for data-rich views: Material Design 3 [7]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-side">
+        <span class="micro ph-num">Phase 4</span>
+        <h3>Act</h3>
+        <p>Give the reader somewhere to go, and make sure what leaves matches what was shown.</p>
+      </div>
+      <div class="regions">
+        <div class="rg">
+          <span class="rg-mark">8</span>
+          <h4>Action bar</h4>
+          <p>Export, share and subscribe together, so they read as things to do rather than more data to scan. Two obligations: an export must reconcile with the figures on screen, and a shared view must carry the filter state, including any cross-filter, or the recipient sees different numbers.</p>
+          <p class="cite">Practice convention. Not sourced.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crosscut">
+      <div class="phase-side">
+        <span class="micro ph-num">Runs throughout</span>
+        <h3>Trust</h3>
+        <p>Checked in the first two seconds and again before anyone acts. Not a final step.</p>
+      </div>
+      <div class="regions">
+        <div class="rg">
+          <span class="rg-mark">9</span>
+          <h4>Provenance strip</h4>
+          <p>Source table, week start, timezone, owner, review date and a route to <b id="definitions">metric definitions</b>. The definition link is what the caption cannot carry: a caption says what is plotted, not how "active user" was counted, and that ambiguity is what derails review meetings.</p>
+          <p class="cite">Practice convention from analytics engineering, not usability research.</p>
+        </div>
+        <div class="principle">
+          <h4>Partial periods and small numbers</h4>
+          <p>Not a region, so it carries no marker: it is a rule the whole screen has to obey. The final bar of any period series is usually incomplete and reads as a collapse. Either exclude incomplete periods, as the specimen does by scoping to twelve complete weeks in regions 2 and 4, or mark them clearly. Where counts are small enough that a handful of users move the figure, say so rather than letting a percentage imply precision it does not have.</p>
+          <p class="cite">Practice convention. The most common way an otherwise honest dashboard misleads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT TO DROP ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Which regions to drop</h2>
+      <p>Nine regions is a vocabulary, not a target. Most good dashboards use five or six. Numbered markers mean order of reading, not order of assembly, and the test for keeping a region is always the same: name the decision it serves.</p>
+    </div>
+    <ol class="ask">
+      <li>
+        <h3>Drop the breakdown (5)</h3>
+        <p>When there is no segmentation a reader would act on differently. A breakdown nobody filters by is five bars of decoration.</p>
+      </li>
+      <li>
+        <h3>Drop the written insight (6)</h3>
+        <p>When nobody will own writing it every cycle. An unowned insight block goes stale and then actively misleads.</p>
+      </li>
+      <li>
+        <h3>Drop the detail table (7)</h3>
+        <p>When the reader cannot act on a single row. If the answer to "what would you do with this row" is nothing, it is a data dump.</p>
+      </li>
+      <li>
+        <h3>Drop the action bar (8)</h3>
+        <p>When the reader has no authority to act. Buttons that lead nowhere teach people to ignore the region.</p>
+      </li>
+      <li>
+        <h3>Never drop provenance (9)</h3>
+        <p>It is the cheapest region and the one that decides whether a number gets acted on or argued with.</p>
+      </li>
+      <li>
+        <h3>Keep regions 1 to 4 in almost every case</h3>
+        <p>Orientation, scope, a summary and one chart is close to the minimum viable dashboard. Below that it is a figure with a caption.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ STATES ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Four data states, not one</h2>
+      <p>Every region above needs all four specified. Slow and broken states are where trust is actually lost, and they are the states most wireframes never draw. Jakob Nielsen's ten-second limit [8] is the practical budget: past it, attention goes elsewhere and a progress indicator becomes mandatory.</p>
+    </div>
+    <div class="panel">
+    <ol class="states">
+      <li>
+        <p class="micro st-name">1. Loaded</p>
+        <div class="wf st-box" role="img" aria-label="Wireframe of a summary card in its loaded state: weekly active users, 42,500, 9.0% higher than W29, target met." inert>
+          <div class="k-label">Weekly active users</div>
+          <div class="k-val">42,500</div>
+          <p class="st-sub">9.0% higher than W29, improving.<br>Target 40,000, met.</p>
+        </div>
+        <p class="st-why">The state that normally gets designed.</p>
+      </li>
+      <li>
+        <p class="micro st-name">2. Loading</p>
+        <div class="wf st-box" role="img" aria-label="Wireframe of the same card while loading: three grey skeleton blocks at the exact size of the label, the figure and the delta." inert>
+          <div class="skel" style="width:60%; height:16px; margin-bottom:8px"></div>
+          <div class="skel" style="width:80%; height:24px; margin-bottom:8px"></div>
+          <div class="skel" style="width:44%; height:16px"></div>
+        </div>
+        <p class="st-why">A skeleton at the real dimensions of the label, figure and delta, so nothing moves when data lands. Past ten seconds it needs a progress indicator, not a spinner.</p>
+      </li>
+      <li>
+        <p class="micro st-name">3. Empty</p>
+        <div class="wf st-box" role="img" aria-label="Wireframe of the same card with no data: it explains that no accounts in Segment A matched the selected weeks and offers a clear-filters control." inert>
+          <div class="k-label">Weekly active users</div>
+          <div class="k-val dim">No data</div>
+          <p class="st-sub">No accounts in Segment A for the selected weeks.</p>
+          <button type="button" class="btn">Clear filters</button>
+        </div>
+        <p class="st-why">Separate "genuinely zero" from "nothing matched your filters", and give the way out. Zero is a finding. Empty is a dead end.</p>
+      </li>
+      <li>
+        <p class="micro st-name">4. Stale or failed</p>
+        <div class="wf st-box" role="img" aria-label="Wireframe of the same card after a failed refresh: the last successful figure, 41,900, marked as four hours old, with a retry control." inert>
+          <div class="k-label">Weekly active users</div>
+          <div class="k-val dim">41,900</div>
+          <p class="st-sub">Last successful load, 4 hours old.<br>Refresh failed at 06:00.</p>
+          <button type="button" class="btn">Retry</button>
+        </div>
+        <p class="st-why">Show the last known figure, marked plainly as old, rather than a blank or a silently current-looking number. Unmarked staleness is the failure that costs trust.</p>
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <!-- ============ MODES ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>The same regions, weighted two ways</h2>
+      <p>Stephen Few distinguishes three kinds of dashboard: strategic, analytical and operational. The two below diverge most in layout, and the specimen above is analytical throughout. Building a hybrid is how a dashboard ends up serving neither reader.</p>
+    </div>
+    <div class="modes-wrap">
+      <table class="modes">
+        <caption class="micro">How emphasis shifts between operational and analytical</caption>
+        <thead>
+          <tr><th scope="col">Dimension</th><th scope="col">Operational</th><th scope="col">Analytical</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">The job</th><td>Notice a deviation now and respond</td><td>Understand what happened and decide</td></tr>
+          <tr><th scope="row">Refresh</th><td>Live, seconds to minutes</td><td>Daily or weekly. Comparison period matters more than recency</td></tr>
+          <tr><th scope="row">Region 3, summary</th><td>Dominant. Large figures, threshold state on every card</td><td>Present but subordinate to the charts below it</td></tr>
+          <tr><th scope="row">Region 2, filters</th><td>A handful, scoped to the operator's own service or region</td><td>Many. Segments, comparison periods, saved views, cross-filtering</td></tr>
+          <tr><th scope="row">Region 7, table</th><td>A short queue of items needing action, or absent</td><td>Central. This is where the work happens</td></tr>
+          <tr><th scope="row">Alerting</th><td>Pushed, because the reader may not be looking</td><td>A passive marker found while scanning</td></tr>
+          <tr class="keyrow"><th scope="row">Failure to design against</th><td>A breach nobody noticed in time</td><td>A confident conclusion drawn from a misread chart</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ LIMITS ============ -->
+  <section class="band">
+    <div class="band-head">
+      <h2>What this reference does not cover</h2>
+      <p>Five omissions, each needing a decision before a real build.</p>
+    </div>
+    <ol class="limits">
+      <li>
+        <h3>Semantic colour</h3>
+        <p>Neutral grey forces state into form and words, which is the right dependency order: a design that works in grey works for colour vision deficiency. The cost is that grey cannot carry good against bad, which is why direction is spelled out in words here. A real build needs a severity palette kept separate from the brand accent, and Stephen Few's bullet graph is the established answer for a value against a target and a qualitative range.</p>
+      </li>
+      <li>
+        <h3>Motion and live updates</h3>
+        <p>How a cross-filter transitions, and how a figure that updates while being read announces itself without stealing the reader's place. Live regions for auto-updating numbers remain an unsolved problem in operational dashboards. Whatever is chosen must honour a reduced-motion preference.</p>
+      </li>
+      <li>
+        <h3>Responsive behaviour</h3>
+        <p>Which regions fold first is a content decision, not a breakpoint decision. Charts and tables can both survive a narrow screen, via horizontal scroll or a card per row, but deciding which one leads is a product call.</p>
+      </li>
+      <li>
+        <h3>Real copy</h3>
+        <p>Titles that state a finding cannot be templated. "Rose for a third consecutive week" has to be computed or written each cycle, and a stale one does more harm than a plain label, because readers trust the sentence over the shape.</p>
+      </li>
+      <li>
+        <h3>Uncertainty and lifecycle</h3>
+        <p>Confidence intervals, small-sample suppression, who sets thresholds and how alert fatigue is managed, and when a dashboard is retired. Stamping a version number in the footer does none of this: lifecycle is a practice, not a label.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section class="sources">
+    <h2>Sources, and how each was used</h2>
+    <p>Each claim above names its source, or says plainly that it is practice convention with no research behind it. Several widely repeated dashboard statistics could not be traced to a primary source and were left out.</p>
+    <ol>
+      <li>
+        <a href="https://www.nngroup.com/articles/dashboards-preattentive/">Dashboards: Making Charts and Graphs Easier to Understand</a>, Nielsen Norman Group (NN/g).
+        <span class="used">Used for: operational versus analytical framing, the preference for length and position over angle and area, and colour as a secondary rather than primary cue. This article states that up to 4.5% of the general population has some form of colour vision deficiency.</span>
+      </li>
+      <li>
+        Cleveland, W. and McGill, R. (1984), <em>Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods</em>, Journal of the American Statistical Association, 79(387), 531&ndash;554.
+        <span class="used">Used for: the accuracy ranking of visual encodings, which originates here rather than with any design system. Extended by Mackinlay (1986), <em>Automating the Design of Graphical Presentations of Relational Information</em>, ACM Transactions on Graphics, and replicated at scale by Heer and Bostock (2010), <em>Crowdsourcing Graphical Perception</em>, ACM CHI.</span>
+      </li>
+      <li>
+        Few, S., <em>Information Dashboard Design</em> (2nd ed., Analytics Press, 2013), building on Tufte, E., <em>The Visual Display of Quantitative Information</em> (2nd ed., Graphics Press, 2001).
+        <span class="used">Used for: the single-screen definition, the three-way strategic, analytical and operational taxonomy, zero baselines for bars specifically, and the bullet graph. Note that Stephen Few argues against literal data-ink maximisation, and that the data-ink ratio, Tufte's rule that ink not spent on data should be removed, has been challenged empirically by Inbar, Tractinsky and Meyer (2007), <em>Minimalism in Information Visualization</em>, ECCE, so it is not treated as settled here.</span>
+      </li>
+      <li>
+        <a href="https://carbondesignsystem.com/data-visualization/dashboards/">Dashboards, presentation versus exploration</a>, IBM Carbon Design System.
+        <span class="used">Used for: linked views that mirror filter changes across charts, drill-down, and the layout rule to place the most important element at the top of the page and follow the F pattern for the rest.</span>
+      </li>
+      <li>
+        <a href="https://data.europa.eu/apps/data-visualisation-guide/understandable-chart-titles">Understandable chart titles</a>, EU Data Visualisation Guide.
+        <span class="used">Used for: a title should communicate what to take away, not describe the topic. It does not discuss captions, so the caption guidance above is ours and is labelled as such.</span>
+      </li>
+      <li>
+        <a href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html">Web Content Accessibility Guidelines (WCAG) 2.1, Success Criterion 1.4.1 Use of Color</a> and <a href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html">Success Criterion 1.1.1 Non-text Content</a>, W3C.
+        <span class="used">Used for: the requirement that colour is never the only means of conveying information, and the requirement that non-text content has a text alternative, which is what the chart-or-table toggle satisfies. These, not a prevalence statistic, are the normative reasons to encode state in form and words.</span>
+      </li>
+      <li>
+        <a href="https://m3.material.io/foundations/layout/understanding-layout/spacing">Material Design 3, layout and spacing</a>, Google.
+        <span class="used">Used for: denser spacing in data-rich views such as tables. Version 3 specifically, because Material 2 and 3 differ on density.</span>
+      </li>
+      <li>
+        <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Response Times: The 3 Important Limits</a>, Jakob Nielsen, 1993.
+        <span class="used">Used for: the ten-second limit beyond which attention moves elsewhere and a progress indicator becomes necessary. This is the defensible basis for taking loading states seriously.</span>
+      </li>
+    </ol>
+
+    <div class="caveat">
+      <h3>A caution about the F pattern</h3>
+      <p>The F pattern is often cited as a reason to place the most important element top left. Nielsen Norman Group's own research describes it as the default behaviour readers fall into when a page gives them no better cues, and argues that good design should reduce it rather than exploit it. Their studies concern prose, not summary cards, and they record a mirrored pattern in right-to-left languages.</p>
+      <p>The layout rule used above is therefore cited to IBM Carbon [4], which does prescribe it for dashboards, and not to NN/g. It is offered as a reasonable convention for left-to-right readers, not as a research finding.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="credit">4 August 2026. Don Crowley.</footer>
+
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function activeTheme() {
+    var set = root.getAttribute('data-theme');
+    if (set === 'light' || set === 'dark') return set;
+    return media && media.matches ? 'dark' : 'light';
+  }
+
+  function syncButtons() {
+    var active = activeTheme();
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-set-theme') === active ? 'true' : 'false');
+    });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      root.setAttribute('data-theme', button.getAttribute('data-set-theme'));
+      syncButtons();
+    });
+  });
+
+  // The host's own theme control also stamps data-theme, so mirror it.
+  if (window.MutationObserver) {
+    new MutationObserver(syncButtons).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  if (media) {
+    if (media.addEventListener) media.addEventListener('change', syncButtons);
+    else if (media.addListener) media.addListener(syncButtons);
+  }
+
+  syncButtons();
+})();
+</script>
+</body>
+</html>

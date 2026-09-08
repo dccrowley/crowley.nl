@@ -7,117 +7,210 @@
     <meta name="description" content="Design leader with 30+ years across Sony Music Europe, Deutsche Bank, Aegon, Iddink Group, and Alef Education. Building high-performing design teams, scalable systems, and operational capability across four countries.">
     <meta name="keywords" content="Design Leader, Head of Design, Director of Design, UX Strategy, Design Operations, Design Systems, Team Leadership, EdTech, FinTech, GovTech, Europe, Netherlands, Ireland">
     <meta name="author" content="Don Crowley">
-    
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="describedby" href="/schema.json" type="application/ld+json">
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Don Crowley">
     <meta property="og:url" content="https://crowley.nl/">
     <meta property="og:title" content="Don Crowley — Design Leader">
     <meta property="og:description" content="30+ years building design teams, systems, and operational capability across Sony Music Europe, Deutsche Bank, Aegon, Iddink Group, and Alef Education. Open to senior leadership roles and advisory engagements across Europe.">
     <meta property="og:locale" content="en_GB">
-    
+    <meta property="og:image" content="https://crowley.nl/don-crowley-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Don Crowley, Head of Design at Alef Education">
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Don Crowley — Design Leader">
-    <meta property="twitter:description" content="30+ years building design teams, systems, and operational capability across four countries. Open to senior leadership roles and advisory engagements across Europe.">
-    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Don Crowley — Design Leader">
+    <meta name="twitter:description" content="30+ years building design teams, systems, and operational capability across Sony Music Europe, Deutsche Bank, Aegon, Iddink Group, and Alef Education. Open to senior leadership roles and advisory engagements across Europe.">
+    <meta name="twitter:image" content="https://crowley.nl/don-crowley-card.jpg">
+
     <!-- Canonical URL -->
     <link rel="canonical" href="https://crowley.nl/">
-    <meta name="theme-color" content="#CC5500">
+    <meta name="theme-color" content="#E3A32E">
+
+    <!-- Favicon — mustard circle, transparent corners. The dot IS the mark, so
+         it is the resting state; the blink at the end of the body winks it off
+         for half a second every 12s rather than on. The polarity used to be
+         inverted, which meant the dot was absent 96% of the time and a bookmark
+         or a glanced-at tab caught a plain disc. favicon.ico carries the dot
+         too, so the sub-pages that fall back to it match this page. -->
+    <link rel="icon" id="siteFavicon" type="image/png" href="favicon-on.png">
 
     <!-- Schema.org structured data -->
+    <!-- Structured data. Inline is the only channel Google's parser reads: it does
+         not fetch the /schema.json referenced by the Link header or by
+         <link rel="describedby">. Keep this block as the source of truth and mirror
+         any edit into /schema.json, not the other way round.
+         The three nodes stay in one @graph so the @id references between them
+         (provider, founder, publisher) resolve inside a single document. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Don Crowley",
-      "jobTitle": "Design Leader",
-      "url": "https://crowley.nl",
-      "nationality": "Irish",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Abu Dhabi",
-        "addressCountry": "AE"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/doncrowley/"
-      ],
-      "knowsAbout": [
-        "UX Strategy",
-        "Design Leadership",
-        "Design Systems",
-        "Design Operations",
-        "Product Operations",
-        "Team Leadership",
-        "AI Integration",
-        "EdTech",
-        "FinTech",
-        "GovTech"
-      ],
-      "alumniOf": [
+      "@graph": [
         {
-          "@type": "EducationalOrganization",
-          "name": "The Hague University of Applied Sciences"
-        }
-      ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "UX Management Certification",
-          "credentialCategory": "Professional Certification",
-          "recognizedBy": {
+          "@type": "Person",
+          "@id": "https://crowley.nl/#person",
+          "name": "Don Crowley",
+          "givenName": "Don",
+          "familyName": "Crowley",
+          "jobTitle": "Head of Design",
+          "url": "https://crowley.nl/",
+          "image": "https://crowley.nl/don-crowley-portrait.jpg",
+          "nationality": "Irish",
+          "description": "Design leader with 30+ years of practice across Sony Music Europe, Deutsche Bank, Aegon, Iddink Group (Magister), and Alef Education. Currently Head of Design at Alef Education, leading seventeen people across Product Design, Content Design, and Product Operations, and positioning for European director-level design roles.",
+          "worksFor": {
             "@type": "Organization",
-            "name": "Nielsen Norman Group"
+            "name": "Alef Education",
+            "url": "https://www.alefeducation.com/"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Abu Dhabi",
+            "addressCountry": "AE"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/doncrowley/",
+            "https://github.com/dccrowley"
+          ],
+          "knowsAbout": [
+            "Design Leadership",
+            "UX Strategy",
+            "Design Systems",
+            "Design Operations",
+            "Product Operations",
+            "Team Leadership",
+            "AI Integration",
+            "AI-Augmented Design Workflows",
+            "Product Discovery",
+            "Top-Task Analysis",
+            "EdTech",
+            "FinTech",
+            "GovTech"
+          ],
+          "affiliation": {
+            "@type": "Role",
+            "roleName": "Guest Lecturer",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "The Hague University of Applied Sciences"
+            }
+          },
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "UX Management Certification",
+              "credentialCategory": "Professional Certification",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "Nielsen Norman Group"
+              }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Strategic Design Leadership Masterclass",
+              "credentialCategory": "Professional Development",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "TU Delft"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://crowley.nl/#website",
+          "url": "https://crowley.nl/",
+          "name": "Don Crowley",
+          "description": "Portfolio, case studies, and writing from Don Crowley, Head of Design at Alef Education and independent design leadership advisor.",
+          "inLanguage": "en-GB",
+          "publisher": {
+            "@id": "https://crowley.nl/#person"
           }
         },
         {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Strategic Design Leadership Masterclass",
-          "credentialCategory": "Professional Development",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "TU Delft"
-          }
+          "@type": "ProfessionalService",
+          "@id": "https://crowley.nl/#advisory",
+          "name": "Don Crowley — Design Leadership Advisory",
+          "url": "https://crowley.nl/",
+          "image": "https://crowley.nl/don-crowley-card.jpg",
+          "description": "Independent advisory for design and product organisations: design leadership, design and product operations, AI adoption in design teams, and product discovery. Available for boardroom-level advisory engagements across Europe.",
+          "serviceType": [
+            "Design leadership advisory",
+            "Design operations consulting",
+            "Product operations consulting",
+            "AI adoption for design teams",
+            "Product discovery and research strategy"
+          ],
+          "provider": {
+            "@id": "https://crowley.nl/#person"
+          },
+          "founder": {
+            "@id": "https://crowley.nl/#person"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "Netherlands" },
+            { "@type": "Country", "name": "Ireland" },
+            { "@type": "Country", "name": "United Kingdom" },
+            { "@type": "Country", "name": "Belgium" },
+            { "@type": "Country", "name": "United Arab Emirates" }
+          ],
+          "knowsAbout": [
+            "Design Leadership",
+            "Design Operations",
+            "Product Operations",
+            "AI-Augmented Design Workflows",
+            "Product Discovery",
+            "Cross-Cultural Team Building"
+          ]
         }
       ]
     }
     </script>
     
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     
+    <link rel="preload" href="fonts/fira-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="strategic-cobalt.css?v=20260810">
     <style>
+        /* ── Gallery tokens (homepage-scoped) ──────────────────── */
         :root {
-            --orange: #CC5500;
-            --coral: #E06633;
-            --pink: #F08866;
-            --light-pink: #FFDDD5;
-            --yellow: #FFD93D;
-            --green: #6BCB77;
-            --blue: #4285F4;
-            --purple: #9B59B6;
-            --navy: #2C3E50;
-            --text-dark: #1a1a1a;
-            --text-mid: #444444;
-            --text-light: #666666;
-            --bg-cream: #FFF8F3;
-            --bg-white: #FFFFFF;
-            --border-light: #f0e6df;
-            
-            --max-width: 1400px;
-            --section-padding: 100px;
-            --mobile-padding: 24px;
+            --ll-navy:        #161412;   /* warm near-black — hero + nav ground */
+            --ll-navy-deep:   #0F0D0B;
+            --ll-ivory:       #ECE7DC;
+            --ll-ivory-soft:  #DED8C9;
+            --ll-teal:        #E3A32E;   /* saffron ochre — the accent role */
+            --ll-teal-deep:   #B87F1D;
+            --ll-sand:        #D9B36A;   /* muted gold — kicker */
+            --ll-coral:       #E3A32E;
+            --ll-slate-muted: #97907F;
+            --ll-rule:        rgba(236, 231, 220, 0.14);
+
+            /* Strategic Cobalt token overrides: unify the rest of the homepage
+               on the Gallery palette. Warm cream cards, ochre accents. */
+            --bg-card:        #F3EFE5;
+            --accent:         #146A54;
+            --accent-ink:     #0E4D3D;
+            --accent-soft:    rgba(227, 163, 46, 0.18);
+            --orange:         #146A54;
+            --orange-light:   rgba(227, 163, 46, 0.18);
+            --green:          #146A54;
+            --coral:          #146A54;
+            --rule:           rgba(22, 20, 18, 0.08);
+            --rule-strong:    rgba(22, 20, 18, 0.18);
         }
-        
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
         }
-        
+
         * {
             margin: 0;
             padding: 0;
@@ -132,12 +225,17 @@
         }
         
         body {
-            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-weight: 400;
             font-size: 1.125rem;
             line-height: 1.7;
             color: var(--text-dark);
             background-color: var(--bg-cream);
+            /* Plain paper. The 80px ruling that used to run here was
+               decoration standing in for structure: it implied everything
+               was placed on it while nothing actually was vertically, and
+               only recently was horizontally. Removed rather than
+               half-kept - the bands and the type carry the rhythm now. */
             overflow-x: hidden;
         }
 
@@ -157,103 +255,92 @@
             top: 0;
         }
         
-        /* --- Decorative shapes --- */
-        .shape {
-            position: absolute;
-            z-index: -1;
-            pointer-events: none;
-        }
-        .shape-circle {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-        }
-        .shape-blob {
-            width: 400px;
-            height: 400px;
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            filter: blur(100px);
-            opacity: 0.2;
-            animation: blob 20s ease-in-out infinite;
-        }
-        @keyframes blob {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            33% { transform: rotate(90deg) scale(1.1); }
-            66% { transform: rotate(270deg) scale(0.9); }
-        }
-        
         /* --- Scroll progress --- */
         .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--orange), var(--coral), var(--pink));
+            /* Solid mustard, matching --accent-2 used everywhere else on the
+               page. !important because strategic-cobalt.css's own
+               .scroll-progress rule (background: var(--accent), var(--accent-ink))
+               is also !important, and this homepage repoints --accent to a
+               leftover green (#146A54) for the work-card accents -- that
+               green was winning the cascade and leaking into the scroll bar. */
+            background: var(--accent-2) !important;
             z-index: 201;
             transition: width 0.1s ease;
         }
         
-        /* --- Navigation --- */
+        /* --- Navigation (Lovable Renaissance) ---
+           !important overrides strategic-cobalt.css's cream nav for the
+           homepage. Writing pages keep cobalt's defaults. */
         nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            padding: 20px 0;
-            background: var(--bg-cream);
+            padding: 18px 0;
+            background: var(--ll-navy) !important;
+            border-bottom: 1px solid var(--ll-rule) !important;
+            box-shadow: none !important;
             z-index: 100;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         nav.scrolled {
-            background: rgba(255, 248, 243, 0.95);
+            background: rgba(22, 20, 18, 0.92) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
         }
         .nav-container {
-            max-width: var(--max-width);
+            max-width: 1280px;   /* was --max-width (1400px = 17.5 cells);
+                                    now the same 16-cell column as the
+                                    content, so the nav sits on the ruling */
             margin: 0 auto;
-            padding: 0 60px;
+            padding: 0 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
         .nav-name {
-            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
             font-weight: 600;
-            font-size: 1.5rem;
-            color: var(--navy);
+            font-size: 17px;   /* whole-pixel, identical to the sub-page top-bar name */
+            letter-spacing: -0.01em;
+            color: var(--ll-ivory) !important;
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
         }
-        .nav-name:hover { color: var(--orange); }
-        
+        .nav-name:hover { color: var(--ll-teal) !important; }
+
         .nav-links {
             display: flex;
-            gap: 40px;
+            gap: 32px;
             list-style: none;
         }
-        .nav-links a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
+        nav .nav-links a {
+            font-family: 'Fira Mono', ui-monospace, monospace !important;
+            color: rgba(236, 231, 220, 0.7) !important;
+            text-decoration: none !important;
+            font-size: 0.75rem;   /* whole-pixel 12px, matching the mono
+                                     kicker scale used in the hero */
+            font-weight: 400;
+            letter-spacing: 0.22em !important;
+            text-transform: uppercase !important;
             position: relative;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
         }
-        .nav-links a::after {
+        nav .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -6px;
             left: 0;
             width: 0;
-            height: 3px;
-            background: var(--orange);
-            transition: width 0.3s ease;
+            height: 1px;
+            background: var(--ll-teal) !important;
+            transition: width 0.2s ease;
         }
-        .nav-links a:hover { color: var(--orange); }
-        .nav-links a:hover::after { width: 100%; }
+        nav .nav-links a:hover { color: var(--ll-ivory) !important; }
+        nav .nav-links a:hover::after { width: 100%; }
 
         /* Mobile hamburger */
         .nav-toggle {
@@ -267,7 +354,7 @@
             display: block;
             width: 24px;
             height: 2px;
-            background: var(--navy);
+            background: var(--ll-ivory) !important;
             margin: 6px 0;
             transition: all 0.3s ease;
         }
@@ -281,644 +368,1393 @@
             transform: rotate(-45deg) translate(5px, -6px);
         }
         
-        /* --- Hero --- */
+        /* --- Hero (Lovable Renaissance — dark-navy, Swiss 12-col) ---
+           !important overrides strategic-cobalt.css's .hero cream rule.
+           Scoped to homepage only. */
         .hero {
-            padding: calc(var(--section-padding) + 80px) 0 var(--section-padding);
             position: relative;
-            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-white) 100%);
-            overflow: hidden;
+            padding: 160px 0 88px;
+            background: var(--ll-navy) !important;
+            color: var(--ll-ivory) !important;
+            /* visible since 30 Aug 2026: the card deck deliberately crosses
+               the hero/work boundary; hidden clipped it at the section edge */
+            overflow: visible;
+            z-index: 2;
         }
-        .hero-shape-1 {
-            top: -200px;
-            right: -150px;
-            background: var(--orange);
-        }
-        .hero-shape-2 {
-            bottom: -100px;
-            left: -100px;
-            background: var(--pink);
-        }
+
+        /* The old four-cell stat baseline was removed here: it predated
+           the docked rail, whose three cards now carry the hero's
+           evidence. Two stat layers made the hero read as a dashboard;
+           the numbers it held (17 people, 6 interviews, 40+ trained,
+           60% cut) all live on in the sections and case studies below. */
+        .hero-shape-1, .hero-shape-2 { display: none; }
         .hero-content {
-            max-width: var(--max-width);
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 60px;
+            padding: 0 32px;
             position: relative;
             z-index: 1;
         }
+        .work-section { position: relative; z-index: 1; }
+        .hero-kicker {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ll-sand);
+            margin-bottom: 32px;
+        }
+        /* Poster headline: commands the full measure, Müller-Brockmann scale.
+           22ch of Fira Mono at 0.6em/ch stays inside the content width at
+           every viewport this clamp can reach. */
         .hero-title {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-size: clamp(2.75rem, 5.5vw, 4.5rem);
-            font-weight: 300;
-            line-height: 1.1;
-            color: var(--navy);
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-size: clamp(2.6rem, 7.6vw, 6.6rem);
+            font-weight: 900 !important;
+            line-height: 1.0;
+            letter-spacing: -0.005em !important;
+            color: var(--ll-ivory) !important;
+            margin: 0 0 12px;
+            max-width: none;
         }
-        .hero-title span {
-            color: var(--orange);
-            font-style: italic;
+        /* 1C copy column: one big sans lead, quiet sub, chips for eligibility */
+        .hero-lead {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(1.5rem, 2.9vw, 2.625rem);
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin: 0;
         }
-        .hero-subtitle {
-            font-size: 1.375rem;
-            font-weight: 500;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-        .hero-location {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-        }
-        .hero-description {
+        .hero-sub {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 1.25rem;
-            line-height: 1.8;
-            color: var(--text-mid);
-            max-width: 780px;
+            line-height: 1.6;
+            color: var(--ink-mid);
+            margin: 0;
+        }
+        /* One mono metadata line in the kicker voice — replaced the four
+           rounded chips 30 Aug 2026 (panel note: chips read as clickable
+           filter furniture and were the one soft shape on a hard page). */
+        .hero-meta {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            line-height: 1.9;
+            color: var(--ink-mid);
+            margin: 4px 0 0;
+        }
+        .hero-title .hl {
+            color: var(--ll-navy) !important;
+            font-style: normal !important;
+            background: var(--ll-teal) !important;
+            padding: 0 0.10em !important;
+            box-shadow: none !important;
+        }
+        /* Terminal caret removed 15 Aug 2026 — an infinite blink beside a
+           headline is a permanent attention claim on the one element that
+           should be read once and left alone. The typewriter reveal below
+           carries the terminal note on its own, and it ends. */
+
+        /* Typewriter reveal for the hero headline.
+           The real text stays in the DOM (never removed), so it is always the
+           accessible name. The reveal uses clip-path over the text's natural
+           width, so the final glyph is never clipped regardless of the font's
+           metrics (a fixed ch width can under-measure and cut the last letter).
+           Runs only on wider screens and only when motion is allowed; otherwise
+           the full headline shows immediately. Lasts < 5s, so SC 2.2.2 does not apply. */
+        @media (min-width: 700px) and (prefers-reduced-motion: no-preference) {
+            .hero-type {
+                display: inline-block;
+                white-space: nowrap;
+                /* inset order: top right bottom left. Top/bottom are negative so
+                   ascenders and the g descender are never clipped; only the right
+                   edge animates for the left-to-right reveal. */
+                clip-path: inset(-0.2em -0.15em -0.4em 0);
+                animation: hero-typing 1.9s steps(22, end) both;
+            }
+            @keyframes hero-typing {
+                from { clip-path: inset(-0.2em 100% -0.4em 0); }
+                to   { clip-path: inset(-0.2em -0.15em -0.4em 0); }
+            }
+        }
+        /* 1C grid: copy owns the width, the card rail docks to the right margin */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 420px;
+            gap: clamp(40px, 6.5vw, 100px);
+            align-items: start;
+        }
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            /* Tight lead/sub pair, wider break before the CTA row: deliberate
+               cadence rather than one repeated interval down the stack */
+            gap: 28px;
+            max-width: 720px;
+            padding-top: 16px;
         }
         .hero-cta {
-            margin-top: 2.5rem;
             display: flex;
-            gap: 1rem;
+            gap: 36px;
+            align-items: center;
             flex-wrap: wrap;
+            margin-top: 12px;
         }
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            font-size: 1rem;
+        a.btn-ll-primary {
+            font-family: 'Fira Mono', ui-monospace, monospace !important;
+            font-size: 0.8rem;
             font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            padding: 18px 30px;
+            background: var(--accent-2);
+            color: var(--ink) !important;
+            border: 2px solid var(--ink);
+            box-shadow: 5px 5px 0 var(--ink);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            border-radius: 0;
+            display: inline-block;
+        }
+        a.btn-ll-primary:hover {
+            background: var(--accent-2);
+            color: var(--ink) !important;
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+        a.btn-ll-link {
+            font-family: 'Fira Mono', ui-monospace, monospace !important;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink) !important;
+            text-decoration: none !important;
+            border-bottom: 2px solid var(--accent-2);
+            padding-bottom: 4px;
+            transition: border-color 0.2s ease;
+        }
+        a.btn-ll-link:hover { border-color: var(--ink); }
+
+        /* ── 1C docked rail — three portrait cards staged as Mac OS 9
+           "Platinum" windows, stepped up-and-right far enough that each
+           back window's title bar clears the one in front, the way real
+           overlapping windows read on a desktop. The deck cycles gently
+           and a click on a peeking window brings it forward.
+
+           Spacing is on the site's 8px unit throughout: 24px card gutter
+           (3u), 44px vertical step (5.5u — title bar 22px plus its own
+           height again, so the bar is never half-hidden), 36px lateral
+           step. Type is on three roles and no more: mono for metadata,
+           Fira Sans Condensed Black for the figure (same voice as the
+           section headlines), Fira Sans for the one line of prose. */
+        .hero-rail {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 552px;
+            margin-top: 16px;
+            /* Panel note 30 Aug 2026: the deck breaks the section grid —
+               the front card overlaps the hero/work boundary so the retro
+               windows read as objects on the page, not content in a column. */
+            margin-bottom: -104px;
+            z-index: 5;
+        }
+        .rail-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 304px;
+            aspect-ratio: 3 / 4;   /* portrait: taller than it is wide */
             text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.3s ease;
+            color: inherit;
+            /* Deck step (--bx/--by) is set per data-pos and transitions
+               slowly; the hover lift rides on the inner window instead, so
+               the two never fight over one transform. */
+            --bx: 0px; --by: 0px;
+            /* Title-bar furniture is identical on all three cards — it is
+               window chrome, not card content. */
+            --widget-line: #211C13;
+            --widget-mark: #211C13;
+            transform: translate(var(--bx), var(--by));
+            /* z-index transitions alongside the travel, so a window changes
+               stacking order in flight rather than snapping at frame one and
+               popping through its neighbour. The levels are spaced 10 apart
+               so the three interpolating integers can never tie mid-move. */
+            transition: transform 0.55s cubic-bezier(0.2, 0, 0, 1),
+                        z-index 0.55s cubic-bezier(0.2, 0, 0, 1);
         }
-        .btn-primary {
-            background: var(--orange);
-            color: white;
+        a.rail-card:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 4px;
         }
-        .btn-primary:hover {
-            background: #b34a00;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(204, 85, 0, 0.3);
+        /* Grammar rule: the site's card language is flat, square, hard
+           offset shadows — no rotation. The single sanctioned exception
+           is the closing CTA portrait (2deg), which bookends the page.
+           The deck steps orthogonally and sits dead level.
+
+           Step widened 15 Aug 2026 from 36/44 to 48/64. At the old figures the
+           vertical offset was 10% of the card's own height, so the three
+           windows read as one thick slab with edges rather than as three
+           objects. 64px is 15% of the height and clears the 22px title bar
+           plus the first content rule beneath it, so each back window shows
+           its own name and the top of its own contents. */
+        /* Fan widened 30 Aug 2026 (panel): back windows were ~80% occluded —
+           title bar only. 88px vertical / 72px lateral steps clear the bar,
+           the metadata line and each card's own stat, so all three windows
+           state one legible fact. */
+        .rail-card[data-pos="0"] { --bx: 0px;   --by: 176px; z-index: 30; }
+        .rail-card[data-pos="1"] { --bx: 72px;  --by: 88px;  z-index: 20; }
+        .rail-card[data-pos="2"] { --bx: 144px; --by: 0px;   z-index: 10; }
+
+        /* ── The window itself ──────────────────────────────────────
+           Platinum's frame: 1px hard outline, a light inner bevel on the
+           top/left and a dark one on the bottom/right, over the card's
+           own ground. The hard offset shadow is the site's, not Apple's —
+           the two idioms agree because both are flat and square. */
+        .rail-window {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--chrome-line);
+            box-shadow:
+                inset 1px 1px 0 var(--bevel-lt),
+                inset -1px -1px 0 var(--bevel-dk),
+                9px 10px 0 rgba(24, 21, 16, 0.18);
+            --hx: 0px; --hy: 0px;   /* hover lift, set by CSS below */
+            transform: translate(var(--hx), var(--hy));
+            transition: transform 0.18s ease-out;
         }
-        .btn-outline {
-            background: transparent;
-            color: var(--orange);
-            border: 2px solid var(--orange);
+        .rail-card[data-pos="0"]:hover .rail-window { --hx: -2px; --hy: -3px; }
+        .rail-card--charts {
+            --card-bg: #E3A32E;
+            --chrome-line: #211C13;
+            --stripe: rgba(255, 255, 255, 0.5);
+            --bevel-lt: rgba(255, 255, 255, 0.5);
+            --bevel-dk: rgba(0, 0, 0, 0.16);
+            --widget-face: #F6E6C4;
+            --well-bg: rgba(59, 47, 12, 0.09);
+            color: #211C13;
         }
-        .btn-outline:hover {
-            background: var(--orange);
-            color: white;
-            transform: translateY(-2px);
+        .rail-card--dash {
+            --card-bg: #F8F4E8;
+            --chrome-line: #211C13;
+            --stripe: #DCD4C0;
+            --bevel-lt: #FFFFFF;
+            --bevel-dk: rgba(0, 0, 0, 0.14);
+            --widget-face: #FFFFFF;
+            --well-bg: #EFEADA;
+            color: #211C13;
         }
-        
+        .rail-card--ops {
+            --card-bg: #211C13;
+            --chrome-line: #6E6551;
+            --stripe: rgba(255, 255, 255, 0.17);
+            --bevel-lt: rgba(255, 255, 255, 0.16);
+            --bevel-dk: rgba(0, 0, 0, 0.4);
+            --widget-face: #E8E2D2;
+            --well-bg: rgba(0, 0, 0, 0.32);
+            color: #F3EFE4;
+        }
+        .rail-card--ops .rail-window { box-shadow:
+            inset 1px 1px 0 var(--bevel-lt),
+            inset -1px -1px 0 var(--bevel-dk),
+            9px 10px 0 rgba(24, 21, 16, 0.22); }
+        a.rail-card--charts:hover, a.rail-card--dash:hover { color: #211C13 !important; }
+        a.rail-card--ops:hover { color: #F3EFE4 !important; }
+
+        /* ── Title bar — Platinum pinstripes, 1px on 1px ────────────
+           The stripes run the full bar and the title sits on a solid
+           patch of the window ground, exactly as OS 9 drew it. */
+        .rail-titlebar {
+            flex-shrink: 0;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 5px;
+            border-bottom: 1px solid var(--chrome-line);
+            background-image: repeating-linear-gradient(
+                to bottom,
+                var(--stripe) 0 1px,
+                transparent 1px 2px
+            );
+            background-clip: padding-box;
+        }
+        .rail-widget {
+            flex-shrink: 0;
+            width: 11px;
+            height: 11px;
+            border: 1px solid var(--widget-line);
+            background: var(--widget-face);
+            box-shadow:
+                inset 1px 1px 0 rgba(255, 255, 255, 0.7),
+                inset -1px -1px 0 rgba(0, 0, 0, 0.22);
+        }
+        /* The zoom box carried a small filled square; the collapse box a
+           single rule. Drawn with a pseudo-element, not an image. */
+        .rail-widget--zoom { position: relative; }
+        .rail-widget--zoom::after {
+            content: '';
+            position: absolute;
+            top: 1px; left: 1px;
+            width: 4px; height: 4px;
+            background: var(--widget-mark);
+        }
+        .rail-widget--shade { position: relative; }
+        .rail-widget--shade::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 1px;
+            width: 7px; height: 1px;
+            background: var(--widget-mark);
+        }
+        .rail-titlewrap {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 0;
+        }
+        .rail-titletext {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;   /* 10px */
+            font-weight: 500;
+            line-height: 1;
+            padding: 0 7px;
+            background: var(--card-bg);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rail-card--charts .rail-titletext { color: #3B2F0C; }
+        .rail-card--dash  .rail-titletext { color: #4A4235; }
+        .rail-card--ops   .rail-titletext { color: #CFC8B4; }
+
+        /* ── Window body — 24px gutter, 8px rhythm ─────────────────── */
+        .rail-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            min-height: 0;
+        }
+        .rail-label {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;   /* 10px */
+            font-weight: 400;
+            line-height: 1.5;      /* 15px */
+            text-transform: uppercase;
+            text-wrap: balance;
+            /* Two lines are reserved whether or not the second is used, so
+               the stat sits on the same baseline on every card and nothing
+               shifts as the deck cycles. Short labels hang from the bottom
+               of the slot, which reads as generous top padding. */
+            min-height: 3em;       /* two lines reserved */
+            display: flex;
+            align-items: flex-end;
+        }
+        .rail-card--charts .rail-label { color: #3B2F0C; }
+        .rail-card--dash .rail-label { color: #6E6759; }
+        .rail-card--ops .rail-label { color: #A79E88; }
+        /* The figure speaks in the same voice as the section headlines —
+           Condensed Black, tight leading, negative tracking held back to
+           -0.01em because the condensed face is already narrow. */
+        .rail-stat {
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3rem, 4.6vw, 4rem);   /* 48 -> 64px */
+            line-height: 0.875;                    /* 56px */
+            letter-spacing: -0.01em;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+            margin-top: 16px;
+        }
+        .rail-stat .frac { font-size: 0.7em; }
+        /* One line of prose per card, so it is set in the text face, not
+           in mono — mono is reserved for metadata across the whole card. */
+        .rail-sub {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.875rem;   /* 14px */
+            font-weight: 400;
+            line-height: 1.5;      /* 21px */
+            margin-top: 8px;
+            min-height: 1.5em;     /* one line; the copy is set to fit */
+        }
+        .rail-card--charts .rail-sub { color: #3B2F0C; }
+        .rail-card--dash .rail-sub { color: #5E5749; }
+        .rail-card--ops .rail-sub { color: #CFC8B4; }
+        .rail-card--ops .rail-stat { color: var(--accent-2); }
+        /* The figure lives in a sunken well — Platinum's inset bevel is
+           the raised one reversed, dark on the top/left. It flexes to
+           eat the slack between the stat block and the footer, which is
+           what stops the portrait format opening a void in the middle,
+           and it gives all three cards one internal structure:
+           title bar / stat block / well / footer. */
+        .rail-fig {
+            flex: 1;
+            min-height: 0;
+            margin-top: 16px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+            background: var(--well-bg);
+            border: 1px solid var(--chrome-line);
+            box-shadow:
+                inset 1px 1px 0 var(--bevel-dk),
+                inset -1px -1px 0 var(--bevel-lt);
+        }
+        .rail-fig > svg { width: 100%; min-height: 0; flex: 1; display: block; }
+        .rail-fig-labels {
+            flex-shrink: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 60.5% 1fr;   /* aligns to the bar groups */
+            font-family: var(--font-mono);
+            font-size: 0.625rem;   /* 10px */
+            line-height: 1.5;
+            text-transform: uppercase;
+            color: #A79E88;
+        }
+        .rail-foot {
+            flex-shrink: 0;
+            margin-top: 14px;
+            font-family: var(--font-mono);
+            font-size: 0.625rem;   /* 10px */
+            font-weight: 500;
+            line-height: 1.5;      /* 15px */
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .rail-card--charts { --rule-tint: rgba(59, 47, 12, 0.3); }
+        .rail-card--dash   { --rule-tint: rgba(94, 87, 73, 0.28); }
+        .rail-card--ops    { --rule-tint: rgba(207, 200, 180, 0.26); }
+        .rail-card--charts .rail-foot { color: #3B2F0C; }
+        .rail-card--dash .rail-foot { color: #6E6759; }
+        .rail-card--ops .rail-foot { color: #A79E88; }
+        .rail-foot .arrow { font-weight: 700; }
+        .rail-card--ops .rail-foot .arrow { color: var(--accent-2); }
+        .rail-wire {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: 1px solid #A79F8A;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 9px;
+            box-sizing: border-box;
+        }
+        .rail-wire .bar { height: 7px; background: #C9C3B2; }
+        .rail-wire svg { width: 100%; }
+        .rail-consolidation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+        }
+        .rail-consolidation .thin { display: flex; gap: 4px; }
+        .rail-consolidation .thin i { width: 4px; height: 22px; background: #8A8371; }
+        .rail-consolidation .arrow { font-family: var(--font-mono); font-weight: 600; font-size: 1.1rem; color: var(--accent-2); }
+        .rail-consolidation .wide { display: flex; gap: 5px; }
+        .rail-consolidation .wide i { width: 11px; height: 22px; background: var(--accent-2); }
+
+        @media (max-width: 900px) {
+            .hero { padding: 130px 0 64px; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-copy { padding-top: 0; gap: 28px; }
+            .hero-rail {
+                max-width: 344px;
+                height: 456px;
+                margin: 40px auto 0;
+            }
+            .rail-card { width: 256px; }
+            .rail-card[data-pos="0"] { --bx: 0px;  --by: 96px; }
+            .rail-card[data-pos="1"] { --bx: 40px; --by: 48px; }
+            .rail-card[data-pos="2"] { --bx: 80px; --by: 0px; }
+            .rail-body { padding: 20px; }
+            .rail-sub { min-height: 3em; }     /* narrower column, two lines */
+            .rail-stat { font-size: 2.75rem; margin-top: 16px; }   /* 44px */
+        }
+
         /* --- Sections --- */
         section {
             padding: var(--section-padding) 0;
             position: relative;
         }
-        .section-container {
-            max-width: var(--max-width);
+        /* --- Work Section — restyled to match the hero's visual language:
+           flat "receipt" cards, hard offset shadows, no radius, no green.
+           Featured card (01) is dark (#26231D), keeping full-strength
+           amber reserved for the primary button rather than competing
+           with it as a second large surface fill. Grid cards (02–04)
+           use cream with amber darkened to #8F5D12 for AA text/UI use,
+           since --accent-2 on the cream card colour only measures
+           1.93:1 (fails the 3:1 large-text minimum). */
+        .work-section {
+            background: #EBE5D7;   /* mid band — 50% mix of paper and dark */
+            position: relative;
+            overflow: hidden;
+            padding: 96px 0 120px;
+        }
+        .work-container {
+            max-width: 1280px;   /* matches .hero-content exactly, so the
+                                    content column lines up under the hero */
             margin: 0 auto;
-            padding: 0 60px;
+            padding: 0 32px;
             position: relative;
             z-index: 1;
         }
-        .section-header {
-            margin-bottom: 60px;
+        .work-header {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 72px;
         }
-        .section-title {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-size: clamp(2.25rem, 3.5vw, 3rem);
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
+        .work-kicker {
+            display: flex;
+            align-items: center;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.875rem;
+            font-weight: 600;   /* matches .lower-kicker's weight so every
+                                   section kicker reads at the same weight */
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
         }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 5px;
-            background: var(--navy);
-            border-radius: 2px;
+        .work-heading {
+            margin: 0;
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-weight: 900;
+            font-size: clamp(2.25rem, 5vw, 4.5rem);
+            line-height: 1.02 !important;
+            letter-spacing: -0.005em !important;
+            color: var(--ink);
         }
-        .section-intro {
-            font-size: 1.2rem;
-            line-height: 1.7;
-            color: var(--text-light);
-            max-width: 680px;
-            margin-top: 1.5rem;
-        }
-        
-        /* --- Work Section --- */
-        .work-section {
-            background: var(--bg-white);
-            position: relative;
-            overflow: hidden;
-        }
-        .work-shape {
-            top: 50%;
-            right: -200px;
-            transform: translateY(-50%);
-            background: var(--yellow);
-        }
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 48px;
-        }
-        .work-item {
-            background: var(--bg-cream);
-            padding: 2.5rem;
-            border-radius: 16px;
-            position: relative;
-            cursor: default;
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-        .work-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            transform: translateX(-100%);
-            transition: transform 0.3s ease;
-        }
-        .work-item:nth-child(1)::before { background: linear-gradient(90deg, var(--orange), var(--coral)); }
-        .work-item:nth-child(2)::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
-        .work-item:nth-child(3)::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
-        .work-item:nth-child(4)::before { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
-        .work-item:nth-child(5)::before { background: linear-gradient(90deg, var(--blue), var(--purple)); }
-        
-        .work-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 40px rgba(0,0,0,0.08);
-        }
-        .work-item:hover::before {
-            transform: translateX(0);
-        }
-        .work-index {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--orange);
-            opacity: 0.15;
-            margin-bottom: 0.75rem;
-            font-family: 'IBM Plex Serif', Georgia, serif;
-        }
-        .work-title {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 500;
-            color: var(--navy);
-            margin-bottom: 0.75rem;
-            line-height: 1.3;
-        }
-        .work-org {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-        .work-description {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: var(--text-mid);
-            margin-bottom: 1.25rem;
-        }
-        .work-meta {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: var(--text-light);
-        }
-        .work-meta-label {
-            color: var(--navy);
-            font-weight: 600;
-        }
-        .work-link {
-            display: inline-block;
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--orange);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .work-link:hover {
-            color: #b34a00;
-        }
-        .work-link::after {
-            content: ' \2192';
-        }
-        
-        /* Full-width feature for 5th item */
-        .work-item--wide {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-        .work-item--wide .work-index {
-            font-size: 2.5rem;
+        .work-lead {
+            margin: 0;
+            max-width: 620px;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--ink-mid);
         }
 
-        /* --- Career spine --- */
-        .career-section {
-            background: var(--bg-cream);
+        /* Featured card (01) — dark variant, chosen over amber to keep
+           accent-2 reading as "primary button" without a large-surface
+           fill competing for that meaning higher up the same page. */
+        .work-featured {
             position: relative;
-            overflow: hidden;
+            background: #26231D;
+            color: #F8F4E8;
+            padding: 56px 64px;
+            box-shadow: 10px 10px 0 rgba(24, 21, 16, 0.18);
+            margin-bottom: 64px;
+            transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
         }
-        .career-shape {
-            bottom: -100px;
-            right: -100px;
-            background: var(--pink);
+        .work-featured:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 13px 13px 0 rgba(24, 21, 16, 0.18);
         }
-        .career-timeline-wrapper {
-            margin-top: 1rem;
-        }
-        .career-timeline-svg {
-            display: block;
-            width: 100%;
-            height: 40px;
-            margin-bottom: 1.25rem;
-        }
-        .career-labels {
+        .work-featured-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 0;
-        }
-        .career-item {
-            text-align: center;
-            padding: 0 1rem 2rem;
-        }
-        .career-org {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-weight: 600;
-            font-size: 1.05rem;
-            color: var(--navy);
-            margin-bottom: 0.25rem;
-        }
-        .career-role {
-            font-size: 0.875rem;
-            color: var(--text-light);
-            margin-bottom: 0.25rem;
-        }
-        .career-years {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--orange);
-            letter-spacing: 0.03em;
-        }
-        .career-sector {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-top: 0.25rem;
-        }
-        
-        /* --- Logo strip --- */
-        .logo-strip {
-            margin-top: 3.5rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--border-light);
-        }
-        .logo-strip-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--text-light);
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        .logo-strip-logos {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            align-items: center;
-            justify-items: center;
-            max-width: 820px;
-            margin: 0 auto;
-        }
-        .logo-strip-logos svg {
-            height: 32px;
-            width: auto;
-            max-width: 100%;
-            opacity: 0.4;
-            transition: opacity 0.3s ease;
-        }
-        .logo-strip-logos svg:last-child {
-            height: 40px;
-        }
-        .logo-strip-logos svg:hover {
-            opacity: 0.65;
-        }
-        
-        /* --- Testimonials --- */
-        .testimonials-section {
-            background: var(--bg-white);
-        }
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 120px 1fr;
             gap: 48px;
-            margin-top: 1rem;
+            align-items: start;
         }
-        .testimonial {
-            background: var(--bg-cream);
-            padding: 2.5rem;
-            border-radius: 16px;
-            border-left: 4px solid var(--orange);
-            position: relative;
-        }
-        .testimonial::before {
-            content: '\201C';
-            font-family: 'IBM Plex Serif', Georgia, serif;
+        .work-featured-num {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-weight: 600;
             font-size: 4rem;
-            color: var(--orange);
-            opacity: 0.2;
-            position: absolute;
-            top: 10px;
-            left: 20px;
             line-height: 1;
+            color: #E3A81F;
         }
-        .testimonial-quote {
-            font-size: 1.1rem;
-            line-height: 1.75;
-            color: var(--text-mid);
-            font-style: italic;
-            margin-bottom: 1.5rem;
+        .work-featured-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .work-featured-meta {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #B5AD9C;
+        }
+        .work-featured-title {
+            margin: 0;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;   /* design originally specified 800 (ExtraBold);
+                                   capped at 600 per the site-wide max-weight rule */
+            font-size: 2.25rem;
+            line-height: 1.15;
+            color: #F8F4E8;
+        }
+        .work-featured-desc {
+            margin: 0;
+            max-width: 860px;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: #CFC8B8;
+        }
+        .work-featured-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(248, 244, 232, 0.15);
+            border-bottom: 1px solid rgba(248, 244, 232, 0.15);
+        }
+        .work-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .work-stat-value {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-weight: 600;
+            font-size: 2.125rem;
+            color: #E3A81F;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+        .work-stat-label {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #B5AD9C;
+        }
+        .work-mattered {
+            margin: 0;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            color: #CFC8B8;
+        }
+        .work-mattered strong { color: #F8F4E8; font-weight: 600; }
+        .work-cta-link {
+            position: relative;
+            display: inline-block;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-weight: 400;
+            font-size: 0.9375rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #E3A81F;
+            text-decoration: none;
+            border-bottom: 2px solid #E3A81F;
+            padding-bottom: 6px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .work-cta-link:hover {
+            color: #F8F4E8 !important;
+            border-color: #F8F4E8;
+        }
+        /* Stretched anchor — the whole card is clickable */
+        .work-cta-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .work-cta-link:focus-visible {
+            outline: none;
+        }
+        .work-featured:has(.work-cta-link:focus-visible) {
+            /* Cream, not ink — ink-on-near-black measures 1.16:1 and would
+               be invisible; cream measures 14.25:1 against this card. */
+            outline: 3px solid #F8F4E8;
+            outline-offset: 4px;
+        }
+
+        /* Grid cards (02–04) */
+        .work-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            align-items: stretch;
+        }
+        .work-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: #F8F4E8;
+            padding: 40px 36px;
+            box-shadow: 8px 8px 0 rgba(24, 21, 16, 0.15);
+            transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+        }
+        .work-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0 rgba(24, 21, 16, 0.15);
+        }
+        .work-card-num {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-weight: 600;
+            font-size: 2.75rem;
+            line-height: 1;
+            color: #8F5D12;   /* darkened from --accent-2, which measures
+                                 1.93:1 on this cream and fails 3:1 */
+        }
+        .work-card-meta {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .work-card-title {
+            margin: 0;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            line-height: 1.25;
+            color: var(--ink);
+        }
+        .work-card-stat {
+            margin: 14px 0 24px;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+        }
+        .work-card-stat .v {
+            display: block;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #8F5D12;
+            letter-spacing: 0.01em;
+        }
+        .work-card-stat .l {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.6875rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .work-card-link {
+            position: relative;
+            display: inline-block;
+            align-self: flex-start;   /* flex was stretching the underline to card width */
+            margin-top: auto;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-weight: 400;
+            font-size: 0.875rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 2px solid #8F5D12;
+            padding-bottom: 5px;
+            transition: color 0.2s;
+        }
+        .work-card-link:hover { color: #8F5D12 !important; }
+        .work-card-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .work-card-link:focus-visible { outline: none; }
+        .work-card:has(.work-card-link:focus-visible) {
+            outline: 3px solid var(--ink);
+            outline-offset: 4px;
+        }
+
+        /* --- Shared header pattern for the lower homepage sections:
+           mono kicker + flexing hairline, then an optional H2/intro.
+           One recipe, reused by career / colleagues / approach / credentials
+           so the four sections read as one continuous system. --- */
+        .lower-kicker-row {
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .lower-kicker {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+        .lower-kicker-rule {
+            flex: 1;
+            height: 1px;
+            background: var(--rule-strong);
+        }
+        .lower-heading {
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 4.6vw, 4rem);
+            letter-spacing: -0.005em !important;
+            line-height: 1.05 !important;
+            color: var(--ink);
+            margin: 0 0 20px 0;
+        }
+        .lower-intro {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.25rem;   /* one intro role: same size as .work-lead,
+                                     .hero-sub and .cta-lead */
+            line-height: 1.6;
+            color: var(--ink-mid);
+            max-width: 620px;
+            margin: 0;
+        }
+
+        /* --- Scroll fill on section headings — the heading arrives dim and
+           inks in word by word as it rises through the viewport band.
+           Applied by JS only (progressive enhancement): without JS, with
+           reduced motion, or without background-clip support the headings
+           stay solid ink. Word spans carry a text-clipped gradient whose
+           split point --p the scroll driver moves from 0 to 1. --- */
+        .fill-heading { --fill-ink: var(--ink); --fill-dim: rgba(24, 21, 16, 0.20); }
+        .cta-heading.fill-heading { --fill-ink: #F8F4E8; --fill-dim: rgba(248, 244, 232, 0.24); }
+        .fill-heading .fw {
+            background-image: linear-gradient(90deg,
+                var(--fill-ink) calc(var(--p, 0) * 100%),
+                var(--fill-dim) calc(var(--p, 0) * 100%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        /* --- Career timeline --- */
+        .career-section {
+            position: relative;
+            padding: 140px 0 130px;   /* bottom matches the sibling sections'
+                                         130 so section gaps read as one beat */
+            /* Dark band. The section grids share the 80px cell and the
+               x=0 origin, so the vertical columns stay one straight line
+               through every band. */
+            background-color: #DFD6C3;
+        }
+        /* Grid underlay removed: the section is transparent, so the body's
+           continuous 80px grid shows through without a restart at the seam. */
+        .career-container {
+            max-width: 1280px;   /* one grid: matches .hero-content and
+                                    .work-container so the left rail is a
+                                    single line down the whole page */
+            margin: 0 auto;
+            padding: 0 32px;
             position: relative;
             z-index: 1;
         }
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--navy);
-            font-size: 1rem;
+        .career-intro { margin: 0 0 88px 0; }
+        .career-timeline {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            column-gap: 40px;
         }
-        .testimonial-role {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        
-        /* --- Approach --- */
-        .approach-section {
-            background: var(--bg-cream);
+        .career-col {
+            border-top: 3px solid var(--ink);
+            padding-top: 22px;
             position: relative;
-            overflow: hidden;
         }
-        .approach-shape {
-            bottom: -150px;
-            left: -150px;
-            background: var(--coral);
+        .career-col::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 0;
+            width: 13px;
+            height: 13px;
+            background: var(--accent-2);
+            border: 2px solid var(--ink);
+        }
+        .career-col--current::before {
+            top: -8px;
+            left: -2px;
+            width: 15px;
+            height: 15px;
+            background: var(--ink);
+        }
+        .career-dates {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+        .career-col--current .career-dates { color: var(--ink); }
+        .career-org {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.375rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .career-role {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.0625rem;
+            font-weight: 400;
+            color: var(--ink-mid);
+            margin-bottom: 10px;
+        }
+        .career-meta {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        /* --- What colleagues say (light band — auto-advancing carousel,
+           pausable per WCAG SC 2.2.2, respects prefers-reduced-motion). --- */
+        .colleagues-section {
+            position: relative;
+            padding: 40px 0 130px;
+            background-color: #F7F3EA;   /* paper band — the rhythm restarts */
+        }
+        .colleagues-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+        .colleagues-section .lower-kicker-row { margin-bottom: 64px; }
+        .colleagues-grid {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            column-gap: 40px;
+            align-items: start;
+            min-height: 300px;
+        }
+        .colleagues-mark {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 10rem;
+            font-weight: 600;
+            line-height: 0.8;
+            color: var(--accent-2);
+            user-select: none;
+        }
+        .colleague-card--second {
+            margin-top: 56px;
+            padding-top: 48px;
+            /* the first quote is anchored by the big mark; this one gets a
+               hairline so it reads as a second voice, not a continuation */
+            border-top: 1px solid var(--rule-strong);
+        }
+        .colleague-card--second .colleagues-quote {
+            font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+            max-width: 760px;
+            color: var(--ink-mid);
+        }
+        .colleagues-quote {
+            margin: 0;
+            border-left: none;
+            padding-left: 0;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+            font-weight: 400;
+            font-style: normal;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            max-width: 940px;
+            color: var(--ink);
+        }
+        .colleagues-byline {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 36px;
+        }
+        .colleagues-dash {
+            width: 40px;
+            height: 3px;
+            background: var(--ink);
+            flex-shrink: 0;
+        }
+        .colleagues-name {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+        }
+        .colleagues-role {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.9375rem;
+            color: var(--ink-soft);
+        }
+
+        /* --- Approach / How I lead --- */
+        .approach-section {
+            position: relative;
+            padding: 40px 0 130px;
+            background-color: #EBE5D7;   /* mid band */
+        }
+        .approach-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+        .approach-intro { margin: 0 0 88px 0; max-width: 720px; }
+        .approach-highlight {
+            font-style: normal;
+            box-shadow: inset 0 -0.45em 0 var(--accent-2);
         }
         .approach-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 48px;
-            max-width: 1100px;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 96px;
+            row-gap: 88px;
         }
         .approach-item {
-            padding: 2rem 2rem 2rem 0;
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            column-gap: 28px;
         }
-        .approach-label {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-size: 1.25rem;
+        .approach-num {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 2.75rem;
             font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 0.75rem;
+            line-height: 1;
+            color: #8F5D12;   /* darkened from --accent-2, which fails 3:1 on this cream */
+        }
+        .approach-title {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 4px 0 14px 0;
+            color: var(--ink);
         }
         .approach-text {
-            font-size: 1.05rem;
-            line-height: 1.75;
-            color: var(--text-mid);
-        }
-        
-        /* --- Writing & Credentials --- */
-        .writing-section {
-            background: var(--bg-white);
-            position: relative;
-        }
-        .writing-shape {
-            top: 50px;
-            right: 100px;
-            background: var(--green);
-            width: 200px;
-            height: 200px;
-        }
-        .writing-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-        .writing-column h3 {
-            font-family: 'IBM Plex Serif', Georgia, serif;
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--border-light);
-        }
-        .writing-items {
-            list-style: none;
-        }
-        .writing-items li {
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border-light);
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: var(--text-mid);
-            position: relative;
-            padding-left: 1.75rem;
-            transition: color 0.3s ease;
-        }
-        .writing-items li:last-child {
-            border-bottom: none;
-        }
-        .writing-items li::before {
-            content: '\2014';
-            position: absolute;
-            left: 0;
-            color: var(--orange);
-            font-weight: 600;
-        }
-        .writing-items li:hover {
-            color: var(--navy);
-        }
-        .writing-items a {
-            color: var(--orange);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-        .writing-items a:hover {
-            color: #b34a00;
-            text-decoration: underline;
-        }
-        
-        /* --- Contact --- */
-        .contact {
-            background: linear-gradient(135deg, var(--navy) 0%, #1a2332 100%);
-            color: var(--bg-white);
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-shape {
-            top: -100px;
-            right: -100px;
-            background: var(--orange);
-            opacity: 0.1;
-            width: 500px;
-            height: 500px;
-        }
-        .contact .section-title {
-            color: var(--bg-white);
-        }
-        .contact .section-title::after {
-            background: var(--orange);
-        }
-        .contact-container {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-            grid-template-rows: auto auto;
-            column-gap: 80px;
-            row-gap: 0;
-        }
-        .contact-container > .section-header {
-            grid-column: 1 / -1;
-            grid-row: 1;
-        }
-        .contact-container > .contact-content {
-            grid-column: 2;
-            grid-row: 2;
-            max-width: 680px;
-        }
-        .contact-portrait {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.65;
+            color: var(--ink-mid);
             margin: 0;
-            width: 220px;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            position: relative;
-            grid-column: 1;
-            grid-row: 2;
-            align-self: start;
         }
-        .contact-portrait img {
+        .approach-outro {
+            max-width: 900px;
+            margin: 120px 0 0 0;
+            padding-top: 56px;
+            border-top: 1px solid rgba(24, 21, 16, 0.18);
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+            font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+        .approach-outro .approach-highlight {
+            box-shadow: inset 0 -0.38em 0 var(--accent-2);
+        }
+        @media (max-width: 720px) {
+            .approach-outro { margin-top: 88px; padding-top: 40px; }
+        }
+
+        /* --- Credentials & writing --- */
+        .credentials-section {
+            position: relative;
+            padding: 40px 0 150px;
+            background-color: #DFD6C3;   /* dark band, closing the second
+                                            cycle before the contact band */
+        }
+        .credentials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+        .credentials-section .lower-heading { margin-bottom: 88px; }
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            column-gap: 72px;
+        }
+        .credentials-divider { background: var(--rule-strong); }
+        .credentials-subhead {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin: 0 0 36px 0;
+        }
+        .credentials-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .credentials-list li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 24px;
+            align-items: baseline;
+            padding: 18px 0;
+            border-top: 1px solid var(--rule-strong);
+        }
+        .credentials-list li:last-child { border-bottom: 1px solid var(--rule-strong); }
+        .credentials-course {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+        .credentials-distinction {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #7D510F;   /* deeper amber: 4.76:1 on this section's
+                                 darker ground (#8F5D12 measures 3.89) */
+        }
+        .credentials-institution {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            text-align: right;
+        }
+        .credentials-entry {
+            padding: 18px 0 28px 0;
+            border-top: 1px solid var(--rule-strong);
+        }
+        .credentials-entry:last-of-type { border-bottom: 1px solid var(--rule-strong); }
+        .credentials-lead {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0 0 10px 0;
+            color: var(--ink);
+        }
+        .credentials-lead a {
+            color: var(--ink);
+            text-decoration-color: var(--accent-2) !important;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+        .credentials-lead a:hover { color: #7D510F !important; }
+        .credentials-detail {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--ink-mid);
+        }
+        .credentials-grid > div:not(.credentials-divider) {
+            border-bottom: 1px solid var(--rule-strong);
+            padding-bottom: 40px;
+        }
+        .credentials-writing-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 40px;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 3px solid var(--accent-2);
+            padding-bottom: 6px;
+            transition: color 0.2s;
+        }
+        .credentials-writing-link:hover { color: #7D510F !important; }
+
+        /* --- Contact CTA — the one dark band on the page, continuing
+           straight into the footer below it. --- */
+        .cta-section {
+            background: var(--bg-2);
+            color: #F8F4E8;
+            /* cancel the generic section padding so the container's authored
+               130/96 governs; without this the band doubles to ~230px on top */
+            padding: 0;
+        }
+        .cta-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 96px 32px 96px;
+            display: grid;
+            /* 260px matches the stacked layout below 1024, so the portrait is one
+               width sitewide. At 340 it outweighed the whole text column and, being
+               the tallest grid item, set the row height and bracketed the text by
+               17px top and bottom. Top-aligned so the two columns share an edge. */
+            grid-template-columns: 1fr 260px;
+            column-gap: 96px;
+            align-items: start;
+        }
+        .cta-section .lower-kicker {
+            color: var(--accent-2);
+            display: block;
+            /* 16 / 32 / 48 down the column: the eyebrow binds to the heading
+               instead of floating between two near-identical intervals. */
+            margin-bottom: 16px;
+        }
+        .cta-heading {
+            font-family: 'Fira Sans Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-weight: 900;
+            font-size: clamp(2.375rem, 4.2vw, 3.625rem);
+            letter-spacing: -0.005em !important;
+            line-height: 1.1 !important;
+            margin: 0 0 32px 0;
+            color: #F8F4E8;
+        }
+        .cta-lead {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 0 0 48px 0;
+            color: #CFC8B8;
+        }
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+        .cta-section .btn-ll-primary {
+            border-color: #F8F4E8 !important;
+            box-shadow: 6px 6px 0 rgba(248, 244, 232, 0.9) !important;
+        }
+        .cta-section .btn-ll-primary:hover {
+            transform: translate(2px, 2px) !important;
+            box-shadow: 4px 4px 0 rgba(248, 244, 232, 0.9) !important;
+        }
+        /* Demoted 30 Aug 2026 (panel): one first action per band — the
+           button leads, this whispers until hovered. */
+        .cta-linkedin {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: rgba(248, 244, 232, 0.75);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(248, 244, 232, 0.35);
+            padding-bottom: 6px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .cta-linkedin:hover {
+            color: #F8F4E8 !important;
+            border-color: var(--accent-2);
+        }
+        .cta-portrait {
+            margin: 0;
+            position: relative;
+        }
+        .cta-portrait picture { display: block; }
+        .cta-portrait img {
             display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(100%) contrast(1.02);
-            transition: filter 0.6s ease;
+            height: auto;
+            border: 3px solid #F8F4E8;
+            box-shadow: 10px 10px 0 var(--accent-2);
+            transform: rotate(2deg);
         }
-        .contact-portrait:hover img,
-        .contact-portrait:focus-within img {
-            filter: grayscale(0%) contrast(1);
-        }
-        .contact-availability {
-            font-size: 1.2rem;
-            line-height: 1.7;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-        .contact-info {
-            margin: 2rem 0;
-        }
-        .contact-info p {
-            margin-bottom: 0.75rem;
-            font-size: 1.15rem;
-        }
-        .contact-info a {
-            color: var(--orange);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .contact-info a:hover {
-            color: var(--coral);
-            text-decoration: underline;
-        }
-        .contact-details {
-            font-size: 1rem;
-            opacity: 0.7;
-            margin-top: 2rem;
-            line-height: 1.8;
-        }
-        
-        /* --- Footer --- */
+
+        /* --- Footer — continues the dark band. --- */
         footer {
-            background: #141c26;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.5);
+            background: var(--bg-2);
+            color: #CFC8B8;
         }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            /* Footer and contact band are the same colour. With the construction
+               stripe gone there was nothing marking the transition, so the legal
+               line just floated below the composition. */
+            border-top: 1px solid rgba(248, 244, 232, 0.12);
+            padding: 48px 32px 56px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-legal {
+            font-family: 'Fira Mono', ui-monospace, monospace;
+            font-size: 0.8125rem;
+            letter-spacing: 0.08em;
+            text-align: center;
+            line-height: 1.7;
+            color: #CFC8B8;
+        }
+        .footer-legal .cookie-settings-link {
+            color: #F8F4E8;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .footer-legal .cookie-settings-link:hover { color: var(--accent-2); }
+
+        /* Cookie consent banner styles now live in /consent.js (shared across all pages) */
 
         /* --- Focus visible --- */
         *:focus-visible {
             outline: 2px solid var(--orange);
             outline-offset: 3px;
         }
+        /* Skip-link / in-page nav targets receive focus programmatically; no ring needed */
+        #main-content:focus { outline: none; }
 
         /* --- Responsive --- */
         @media (max-width: 1024px) {
-            .work-grid {
+            .work-cards {
                 grid-template-columns: 1fr;
             }
-            .work-item--wide {
-                grid-template-columns: 1fr;
-            }
-            .career-timeline-svg {
-                display: none;
-            }
-            .career-labels {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-            .career-item {
-                padding: 1rem;
-                border-bottom: 1px solid var(--border-light);
-            }
-            .career-item:last-child {
-                border-bottom: none;
-            }
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-            .approach-grid {
+            .work-featured-grid {
                 grid-template-columns: 1fr;
                 gap: 24px;
             }
-            .writing-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
+            .work-featured {
+                padding: 40px 32px;
             }
-            .contact-container {
+            .career-timeline {
                 grid-template-columns: 1fr;
-                column-gap: 0;
                 row-gap: 32px;
             }
-            .contact-container > .section-header,
-            .contact-container > .contact-content,
-            .contact-portrait {
-                grid-column: 1;
+            .approach-grid {
+                grid-template-columns: 1fr;
+                row-gap: 56px;
             }
-            .contact-container > .contact-content {
-                grid-row: auto;
+            .credentials-grid {
+                grid-template-columns: 1fr;
+                row-gap: 48px;
             }
-            .contact-portrait {
-                grid-row: auto;
-                justify-self: start;
-                width: 180px;
+            .credentials-divider {
+                display: none;
+            }
+            .cta-container {
+                grid-template-columns: 1fr;
+                padding: 96px 32px 72px;
+            }
+            .cta-portrait {
+                margin-top: 48px;
+                max-width: 260px;
             }
         }
         
         @media (max-width: 768px) {
-            :root {
-                --section-padding: 64px;
-            }
             .nav-container {
                 padding: 0 var(--mobile-padding);
             }
@@ -928,12 +1764,16 @@
                 top: 100%;
                 left: 0;
                 right: 0;
-                background: var(--bg-cream);
+                background: var(--bg);
+                border-top: 1px solid var(--rule);
+                border-bottom: 2px solid var(--ink);
                 flex-direction: column;
                 padding: 1rem var(--mobile-padding) 2rem;
                 gap: 20px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+                box-shadow: 0 12px 30px rgba(33, 28, 19, 0.14);
             }
+            /* Ensure the dropdown links are readable ink on paper (WCAG AA) */
+            nav .nav-links a { color: var(--ink) !important; font-size: 0.95rem; letter-spacing: 0.12em; }
             .nav-links.open {
                 display: flex;
             }
@@ -941,8 +1781,15 @@
                 display: block;
             }
             .hero-content,
-            .section-container {
+            .work-container,
+            .career-container,
+            .colleagues-container,
+            .approach-container,
+            .credentials-container {
                 padding: 0 var(--mobile-padding);
+            }
+            .cta-container {
+                padding: 72px var(--mobile-padding) 56px;
             }
             .hero-title {
                 font-size: clamp(2.25rem, 8vw, 3rem);
@@ -953,16 +1800,87 @@
             .btn {
                 text-align: center;
             }
+            .work-section {
+                padding: 64px 0 80px;
+            }
+            .work-header {
+                margin-bottom: 48px;
+            }
+            .work-featured {
+                padding: 32px 24px;
+            }
+            .work-card {
+                padding: 32px 24px;
+            }
+            .work-featured-stats {
+                gap: 28px;
+            }
+            .career-section {
+                padding: 96px 0 80px;
+            }
+            .colleagues-controls {
+                margin-left: 0;
+            }
+            .colleagues-grid {
+                grid-template-columns: 1fr;
+                row-gap: 24px;
+            }
+            .colleagues-mark {
+                font-size: 4rem;
+            }
+            .footer-inner {
+                padding: 40px 24px 48px;
+            }
         }
 
         /* --- Print --- */
         @media print {
             body { background: white; }
-            nav, .scroll-progress, .shape { display: none; }
+            nav, .scroll-progress { display: none; }
             section { padding: 2rem 0; }
             .hero { padding-top: 2rem; }
             a { text-decoration: underline; }
         }
+
+        /* ================================================================
+           LIGHT PAPER TERMINAL (Lane B) — flip the dark hero, nav and
+           contact closer onto the warm paper ground. Colour only; the
+           layout is untouched. Appended last so it wins the cascade.
+           ================================================================ */
+        nav, nav.scrolled {
+            background: var(--bg) !important;
+            border-bottom: 1px solid var(--rule) !important;
+            backdrop-filter: none !important;
+        }
+        .nav-name { color: var(--ink) !important; }
+        .nav-name:hover { color: var(--accent) !important; }
+        nav .nav-links a { color: var(--ink-mid) !important; }
+        nav .nav-links a:hover { color: var(--accent) !important; }
+        nav .nav-links a::after { background: var(--accent) !important; }
+        .nav-toggle span { background: var(--ink) !important; }
+
+        /* Three-band surface rhythm, repeated twice down the page:
+           paper #F7F3EA -> mid #EBE5D7 (exact 50% mix) -> dark #DFD6C3,
+           then again: paper (colleagues) -> mid (approach) -> dark
+           (credentials). All text tones verified WCAG AA on every band. */
+        .hero { background: #F7F3EA !important; color: var(--ink) !important; }
+        .hero::before {
+            /* darken the 80px underlay grid so it reads on paper */
+            background-image:
+                linear-gradient(to right, rgba(24, 21, 16, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 21, 16, 0.05) 1px, transparent 1px) !important;
+        }
+        .hero-kicker { color: var(--accent) !important; }
+        .hero-title { color: var(--ink) !important; }
+        .hero-title .hl { color: var(--ink) !important; background: var(--accent-2) !important; }
+        a.btn-ll-primary {
+            background: var(--accent-2) !important;
+            color: var(--ink) !important;
+            border: 2px solid var(--ink) !important;
+            box-shadow: 5px 5px 0 var(--ink) !important;
+        }
+        a.btn-ll-primary:hover { box-shadow: 6px 6px 0 var(--ink) !important; }
+
     </style>
 </head>
 <body>
@@ -983,100 +1901,219 @@
             <ul class="nav-links" id="navLinks" role="list">
                 <li><a href="#work">Work</a></li>
                 <li><a href="#career">Career</a></li>
-                <li><a href="#approach">Approach</a></li>
+                <li><a href="#approach">Leadership</a></li>
                 <li><a href="#credentials">Credentials</a></li>
-                <li><a href="blog/">Writing</a></li>
+                <li><a href="blog/index.html">Writing</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
-    
+
+    <main id="main-content" tabindex="-1">
     <!-- Hero -->
-    <section class="hero" id="main-content">
-        <div class="shape shape-circle hero-shape-1"></div>
-        <div class="shape shape-blob hero-shape-2"></div>
+    <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">
-                I turn <span>design functions</span><br>
-                into business<br>
-                assets
-            </h1>
-            <p class="hero-subtitle">Design Leader &middot; 30 years &middot; Sony Music, Deutsche Bank, Aegon, Iddink Group, Alef Education</p>
-	    <p class="hero-location">Based in Abu Dhabi &middot; Irish citizen &middot; EU work rights &middot; Fluent Dutch<!-- &middot; Available for Europe--></p>
-            <p class="hero-description">
-                I started as a designer and never lost the craft instinct. What changed over three decades is where I direct it: towards the systems, decisions, and team structures that make design matter at an organisational level. I have led design in music, banking, insurance, government services, and EdTech. Today I run 17 people across three teams and eight nationalities, owning design and product operations for a platform serving over a million learners. I am ready to bring that experience to a European organisation that wants design to operate as a strategic function, not a finishing service.
-            </p>
-            <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">See the work</a>
-                <a href="https://www.linkedin.com/in/doncrowley/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View my LinkedIn profile</a>
+            <h1 class="hero-title"><span class="hero-type">I never stopped making</span></h1>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-lead">
+                        Design leader for complex products. I&nbsp;raise craft, build the systems, and ship tooling myself with AI.
+                    </p>
+                    <p class="hero-sub">
+                        Open to design leadership roles across Europe, plus advisory work.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="https://cal.eu/don-crowley-7xnhpl" class="btn-ll-primary" target="_blank" rel="noopener noreferrer">Start a conversation &rarr;</a>
+                    </div>
+                    <p class="hero-meta">Irish citizen &middot; full EU work rights &middot; fluent Dutch &middot; currently in Abu Dhabi</p>
+                </div>
+                <div class="hero-rail" id="heroRail" aria-hidden="true">
+                    <a class="rail-card rail-card--charts" data-pos="2" href="blog/dcharts-svg-library.html" tabindex="-1" aria-label="dcharts SVG library">
+                        <div class="rail-window">
+                            <div class="rail-titlebar">
+                                <span class="rail-widget rail-widget--close"></span>
+                                <span class="rail-titlewrap"><span class="rail-titletext">dcharts.svg</span></span>
+                                <span class="rail-widget rail-widget--shade"></span>
+                                <span class="rail-widget rail-widget--zoom"></span>
+                            </div>
+                            <div class="rail-body">
+                                <div class="rail-label">Chart library &middot; Built solo &middot; 2024</div>
+                                <div class="rail-stat">15</div>
+                                <div class="rail-sub">chart types, one library</div>
+                                <div class="rail-fig">
+                                    <!-- The well is the window's content area, so it shows what
+                                         the document holds: six of the chart types, drawn as
+                                         glyphs on a 3x2 grid. Says "chart library" in a way one
+                                         lonely zigzag cannot. -->
+                                    <svg viewBox="0 0 228 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="#3B2F0C" stroke="#3B2F0C">
+                                        <g opacity=".72">
+                                            <g><rect x="8" y="32" width="10" height="26"/><rect x="24" y="18" width="10" height="40"/><rect x="40" y="40" width="10" height="18"/><rect x="56" y="10" width="10" height="48"/></g>
+                                            <g fill="none" stroke-width="2.6"><polyline points="86,50 100,30 114,40 128,16 142,26"/></g>
+                                            <circle cx="128" cy="16" r="3.4" stroke="none"/>
+                                            <g fill="none" stroke-width="9"><circle cx="194" cy="34" r="16" opacity=".38"/><circle cx="194" cy="34" r="16" stroke-dasharray="34 67" transform="rotate(-90 194 34)"/></g>
+                                            <polygon points="8,134 8,116 22,104 36,112 50,96 64,104 64,134" opacity=".55"/>
+                                            <polyline points="8,116 22,104 36,112 50,96 64,104" fill="none" stroke-width="2.6"/>
+                                            <g stroke="none"><circle cx="92" cy="124" r="3.6"/><circle cx="106" cy="110" r="3.6"/><circle cx="118" cy="119" r="3.6"/><circle cx="130" cy="100" r="3.6"/><circle cx="141" cy="112" r="3.6"/></g>
+                                            <g stroke="none"><rect x="170" y="110" width="11" height="24"/><rect x="170" y="95" width="11" height="13" opacity=".45"/><rect x="187" y="104" width="11" height="30"/><rect x="187" y="87" width="11" height="15" opacity=".45"/><rect x="204" y="116" width="11" height="18"/><rect x="204" y="99" width="11" height="15" opacity=".45"/></g>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="rail-foot"><span>Read the case study</span><span class="arrow">&rarr;</span></div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="rail-card rail-card--dash" data-pos="1" href="blog/question-to-dashboard.html" tabindex="-1" aria-label="Question to dashboard">
+                        <div class="rail-window">
+                            <div class="rail-titlebar">
+                                <span class="rail-widget rail-widget--close"></span>
+                                <span class="rail-titlewrap"><span class="rail-titletext">dashboard.fig</span></span>
+                                <span class="rail-widget rail-widget--shade"></span>
+                                <span class="rail-widget rail-widget--zoom"></span>
+                            </div>
+                            <div class="rail-body">
+                                <div class="rail-label">Teacher dashboard &middot; AI workflow &middot; 2026</div>
+                                <div class="rail-stat"><span class="frac">&frac12;</span> day</div>
+                                <div class="rail-sub">asked at nine, live by lunch</div>
+                                <div class="rail-fig">
+                                    <!-- The thing that got built, at a glance: KPI row, chart
+                                         panel, table. Same drawing language as the other wells. -->
+                                    <svg viewBox="0 0 228 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                                        <g fill="none" stroke="#A79F8A" stroke-width="1.6">
+                                            <rect x="1" y="1" width="70" height="32"/>
+                                            <rect x="79" y="1" width="70" height="32"/>
+                                            <rect x="157" y="1" width="70" height="32"/>
+                                            <rect x="1" y="41" width="226" height="54"/>
+                                        </g>
+                                        <g fill="#8A8371" opacity=".75">
+                                            <rect x="8" y="8" width="26" height="4"/>
+                                            <rect x="8" y="18" width="17" height="8"/>
+                                            <rect x="86" y="8" width="26" height="4"/>
+                                            <rect x="86" y="18" width="24" height="8"/>
+                                            <rect x="164" y="8" width="26" height="4"/>
+                                            <rect x="164" y="18" width="13" height="8"/>
+                                        </g>
+                                        <polygon points="10,88 10,74 48,62 86,70 124,52 162,60 200,44 218,50 218,88" fill="#C9C3B2" opacity=".6"/>
+                                        <polyline points="10,74 48,62 86,70 124,52 162,60 200,44 218,50" fill="none" stroke="#8A8371" stroke-width="2.2"/>
+                                        <circle cx="200" cy="44" r="3.4" fill="#8A8371"/>
+                                        <g fill="#B3AC99">
+                                            <rect x="1" y="104" width="94" height="6"/><rect x="103" y="104" width="52" height="6"/><rect x="163" y="104" width="64" height="6"/>
+                                            <rect x="1" y="118" width="74" height="6"/><rect x="103" y="118" width="66" height="6"/><rect x="163" y="118" width="40" height="6"/>
+                                            <rect x="1" y="132" width="86" height="6"/><rect x="103" y="132" width="44" height="6"/><rect x="163" y="132" width="56" height="6"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="rail-foot"><span>Read the case study</span><span class="arrow">&rarr;</span></div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="rail-card rail-card--ops" data-pos="0" href="design-system-ops.html" tabindex="-1" aria-label="Design system and product operations">
+                        <div class="rail-window">
+                            <div class="rail-titlebar">
+                                <span class="rail-widget rail-widget--close"></span>
+                                <span class="rail-titlewrap"><span class="rail-titletext">design-system.md</span></span>
+                                <span class="rail-widget rail-widget--shade"></span>
+                                <span class="rail-widget rail-widget--zoom"></span>
+                            </div>
+                            <div class="rail-body">
+                                <div class="rail-label">Design system consolidation &middot; 2026</div>
+                                <div class="rail-stat">&euro;200K</div>
+                                <div class="rail-sub">saved yearly through consolidation</div>
+                                <div class="rail-fig">
+                                    <!-- Many fragmented stacks collapsing into few. Drawn to fill
+                                         the well rather than float in the middle of it. -->
+                                    <svg viewBox="0 0 228 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                                        <g fill="#8A8371">
+                                            <rect x="4" y="58" width="7" height="46"/><rect x="17" y="40" width="7" height="64"/>
+                                            <rect x="30" y="66" width="7" height="38"/><rect x="43" y="32" width="7" height="72"/>
+                                            <rect x="56" y="52" width="7" height="52"/><rect x="69" y="46" width="7" height="58"/>
+                                            <rect x="82" y="62" width="7" height="42"/>
+                                        </g>
+                                        <path d="M104 74 L124 74 M118 68 L124 74 L118 80" fill="none" stroke="#E3A81F" stroke-width="2.6"/>
+                                        <g fill="#E3A81F">
+                                            <rect x="138" y="42" width="24" height="62"/>
+                                            <rect x="170" y="34" width="24" height="70"/>
+                                            <rect x="202" y="50" width="24" height="54"/>
+                                        </g>
+                                        <line x1="4" y1="104" x2="226" y2="104" stroke="#6E6551" stroke-width="1.4"/>
+                                    </svg>
+                                    <!-- Set, not drawn: as <text> inside the viewBox these scaled
+                                         with the graphic and landed a pixel off the card's small
+                                         size. As real type they sit on the 10px system. -->
+                                    <div class="rail-fig-labels"><span>Before</span><span>After</span></div>
+                                </div>
+                                <div class="rail-foot"><span>Read the case study</span><span class="arrow">&rarr;</span></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             </div>
+
         </div>
     </section>
     
     <!-- Selected Work -->
     <section id="work" class="work-section">
-        <div class="shape shape-blob work-shape"></div>
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">Selected Work</h2>
-                <p class="section-intro">Four projects that show how I think about design leadership: finding the real problem, building the right team, and making the outcome stick.</p>
+        <div class="work-container">
+            <div class="work-header">
+                <div class="work-kicker">
+                    <span>Work &middot; 01 &rarr; 04</span>
+                </div>
+                <h2 class="work-heading">Selected Work</h2>
+                <p class="work-lead">Four pieces of work where I owned the outcome end to end: finding the real problem, shaping what got built, and shipping it. Real numbers. Real decisions. The calls I would defend in a room.</p>
             </div>
-            
-            <div class="work-grid">
-                <article class="work-item work-item--wide">
-                    <div>
-                        <div class="work-index">01</div>
-                    </div>
-                    <div>
-                        <h3 class="work-title">Strategic Discovery for a 2M+ User Platform</h3>
-                        <p class="work-org">Iddink Group (Sanoma Learning) &middot; Netherlands &middot; 2018&ndash;2022</p>
-                        <p class="work-description">Magister held 80% of the Dutch secondary education market. By the time I arrived, that had dropped to 60% and the 14-year-old codebase had no modernisation path. I led a top-task research programme that revealed 95% of daily usage concentrated in just 6&ndash;10 tasks. That finding became the foundation of a phased business case I presented to the board of directors.</p>
-                        <div class="work-meta">
-                            <span class="work-meta-label">Outcome:</span> Board approved a three-year roadmap after three years of inaction. &euro;3M+ development investment secured. Market share stabilised.<br>
-                            <span class="work-meta-label">What mattered:</span> Six interviews unlocked more investment than years of feature requests. The board needed evidence, not enthusiasm.
+
+            <article class="work-featured">
+                <div class="work-featured-grid">
+                    <div class="work-featured-num">01</div>
+                    <div class="work-featured-body">
+                        <div class="work-featured-meta">Alef Education &middot; 2022 &rarr; Now</div>
+                        <h3 class="work-featured-title">Design System and Product Operations</h3>
+                        <p class="work-featured-desc">Alef&rsquo;s platform had grown to over sixty templates with no governance, and product decisions were being made on gut feel. I cut the system to twenty-two disciplined components, then built a feedback analytics dashboard in Claude Code myself: the data pipeline, the chart rendering, and a 0.89 correlation that proved which user complaints actually mapped to drop-off.</p>
+                        <div class="work-featured-stats">
+                            <div class="work-stat">
+                                <span class="work-stat-value">&euro;200K</span>
+                                <span class="work-stat-label">saved yearly</span>
+                            </div>
+                            <div class="work-stat">
+                                <span class="work-stat-value">60 &rarr; 22</span>
+                                <span class="work-stat-label">templates to components</span>
+                            </div>
+                            <div class="work-stat">
+                                <span class="work-stat-value">10 &rarr; 3</span>
+                                <span class="work-stat-label">days to decide</span>
+                            </div>
                         </div>
-                        <a href="magister.html" class="work-link">Read full case study</a>
-                    </div>
-                </article>
-
-                <article class="work-item">
-                    <div class="work-index">02</div>
-                    <h3 class="work-title">Building AI Capability Across 40 People</h3>
-                    <p class="work-org">Alef Education &middot; 2023&ndash;present</p>
-                    <p class="work-description">The organisation had no AI literacy and no integration strategy. I built a training programme from scratch: a five-level prompting framework, hands-on workshops for the international team, research synthesis workflows, and automation tooling. The programme changed how teams make decisions, not just which tools they use.</p>
-                    <div class="work-meta">
-                        <span class="work-meta-label">Outcome:</span> 40+ colleagues trained. Research synthesis reduced from days to hours. Manual workflows cut by over 60%.<br>
-                        <span class="work-meta-label">What mattered:</span> Teaching people to think with AI at the start of a task, not reach for it as a last resort.
-                    </div>
-                    <a href="ai-capability.html" class="work-link">Read full case study</a>
-                </article>
-
-                <article class="work-item">
-                    <div class="work-index">03</div>
-                    <h3 class="work-title">Design System &amp; Product Operations</h3>
-                    <p class="work-org">Alef Education &middot; 2022&ndash;present</p>
-                    <p class="work-description">Sixty-plus templates with no governance. Product decisions made without structured user feedback. I consolidated the design system to 22 reusable components and built a feedback analytics dashboard connecting Usersnap qualitative data to Amplitude quantitative patterns. Two sides of the same problem: building the infrastructure that lets a design org operate at scale.</p>
-                    <div class="work-meta">
-                        <span class="work-meta-label">Outcome:</span> &pound;200K annual savings. 40% faster production. Decision-making reduced from 10 days to 3.<br>
-                        <span class="work-meta-label">What mattered:</span> The discipline to cut 60 templates to 22. And connecting the data nobody was connecting.
-                    </div>
-                    <a href="design-system-ops.html" class="work-link">Read full case study</a>
-                </article>
-
-                <article class="work-item work-item--wide">
-                    <div>
-                        <div class="work-index">04</div>
-                    </div>
-                    <div>
-                        <h3 class="work-title">Building a Cross-Cultural Design Organisation</h3>
-                        <p class="work-org">Alef Education &middot; 2022&ndash;present</p>
-                        <p class="work-description">Sixteen people across six nationalities and twelve markets. This is not a project case study. It is the story of building a team where critique is normal, growth is expected, and people choose to stay. I invested in structured certifications, adapted communication for cultural context, and built the rituals that create psychological safety through predictability.</p>
-                        <div class="work-meta">
-                            <span class="work-meta-label">Outcome:</span> Zero attrition over 18 months. Multiple junior-to-mid promotions. Design earned a seat at the product table.<br>
-                            <span class="work-meta-label">What mattered:</span> People stay where they are growing. That is the retention strategy.
+                        <p class="work-mattered"><strong>What mattered:</strong> the proof of concept became permanent infrastructure.</p>
+                        <div>
+                            <a href="design-system-ops.html" class="work-cta-link">Read full case study &rarr;</a>
                         </div>
-                        <a href="cross-cultural-org.html" class="work-link">Read full case study</a>
                     </div>
+                </div>
+            </article>
+
+            <div class="work-cards">
+                <article class="work-card">
+                    <div class="work-card-num">02</div>
+                    <div class="work-card-meta">Sanoma Learning &middot; NL &middot; 2018</div>
+                    <h3 class="work-card-title">Strategic Discovery for a 2M+ User Platform</h3>
+                    <div class="work-card-stat"><span class="v">&euro;3M+</span><span class="l">investment unlocked</span></div>
+                    <a href="magister.html" class="work-card-link">Case study &rarr;</a>
+                </article>
+
+                <article class="work-card">
+                    <div class="work-card-num">03</div>
+                    <div class="work-card-meta">Alef Education &middot; 2023 &rarr; Now</div>
+                    <h3 class="work-card-title">Making an Organisation AI-Native</h3>
+                    <div class="work-card-stat"><span class="v">40</span><span class="l">people through the AI Playbook</span></div>
+                    <a href="ai-capability.html" class="work-card-link">Case study &rarr;</a>
+                </article>
+
+                <article class="work-card">
+                    <div class="work-card-num">04</div>
+                    <div class="work-card-meta">Alef Education &middot; 2022 &rarr; Now</div>
+                    <h3 class="work-card-title">Building a Team That Ships and Stays</h3>
+                    <div class="work-card-stat"><span class="v">17</span><span class="l">people &middot; 12 markets</span></div>
+                    <a href="cross-cultural-org.html" class="work-card-link">Case study &rarr;</a>
                 </article>
             </div>
         </div>
@@ -1084,211 +2121,222 @@
 
     <!-- Career Spine -->
     <section id="career" class="career-section">
-        <div class="shape shape-circle career-shape"></div>
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">30+ Years, Four Countries</h2>
-                <p class="section-intro">Thirty years. Four countries. Each role added a layer to how I think about design leadership.</p>
+        <div class="career-container">
+            <div class="lower-kicker-row">
+                <span class="lower-kicker">Career &middot; 1992 &rarr; Now</span>
+                <span class="lower-kicker-rule"></span>
             </div>
-            
-            <div class="career-timeline-wrapper">
-                <svg class="career-timeline-svg" viewBox="0 0 1000 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                    <!-- Connecting line -->
-                    <line x1="100" y1="20" x2="900" y2="20" stroke="#f0e6df" stroke-width="2"/>
-                    <!-- Dots at 10%, 30%, 50%, 70%, 90% -->
-                    <circle cx="100" cy="20" r="10" fill="none" stroke="#CC5500" stroke-width="2" opacity="0.3"/>
-                    <circle cx="100" cy="20" r="6" fill="#CC5500"/>
-                    <circle cx="300" cy="20" r="10" fill="none" stroke="#CC5500" stroke-width="2" opacity="0.3"/>
-                    <circle cx="300" cy="20" r="6" fill="#CC5500"/>
-                    <circle cx="500" cy="20" r="10" fill="none" stroke="#CC5500" stroke-width="2" opacity="0.3"/>
-                    <circle cx="500" cy="20" r="6" fill="#CC5500"/>
-                    <circle cx="700" cy="20" r="10" fill="none" stroke="#CC5500" stroke-width="2" opacity="0.3"/>
-                    <circle cx="700" cy="20" r="6" fill="#CC5500"/>
-                    <circle cx="900" cy="20" r="10" fill="none" stroke="#CC5500" stroke-width="2" opacity="0.3"/>
-                    <circle cx="900" cy="20" r="6" fill="#CC5500"/>
-                </svg>
-                <div class="career-labels">
-                    <div class="career-item">
-                        <div class="career-org">Sony Music Europe</div>
-                        <div class="career-role">Design Lead</div>
-                        <div class="career-years">1992&ndash;2005</div>
-                        <div class="career-sector">Music &middot; Netherlands</div>
-                    </div>
-                    <div class="career-item">
-                        <div class="career-org">Cinnamon Interactive</div>
-                        <div class="career-role">Lead UX/UI Designer</div>
-                        <div class="career-years">2005&ndash;2014</div>
-                        <div class="career-sector">Government &middot; Netherlands</div>
-                    </div>
-                    <div class="career-item">
-                        <div class="career-org">Freelance</div>
-                        <div class="career-role">UX/UI Designer</div>
-                        <div class="career-years">2014&ndash;2018</div>
-                        <div class="career-sector">incl. Deutsche Bank (BE), Aegon</div>
-                    </div>
-                    <div class="career-item">
-                        <div class="career-org">Iddink Group</div>
-                        <div class="career-role">Senior UX Designer</div>
-                        <div class="career-years">2018&ndash;2022</div>
-                        <div class="career-sector">EdTech &middot; Netherlands</div>
-                    </div>
-                    <div class="career-item">
-                        <div class="career-org">Alef Education</div>
-                        <div class="career-role">Head of Design</div>
-                        <div class="career-years">2022&ndash;present</div>
-                        <div class="career-sector">EdTech &middot; Abu Dhabi</div>
-                    </div>
+            <h2 class="lower-heading">Four countries, four industries</h2>
+            <p class="lower-intro career-intro">Three decades of practice, each role adding craft and a sharper sense of how design earns its keep.</p>
+
+            <div class="career-timeline">
+                <div class="career-col">
+                    <div class="career-dates">1992&ndash;2005</div>
+                    <div class="career-org">Sony Music Europe</div>
+                    <div class="career-role">Design Lead</div>
+                    <div class="career-meta">Music &middot; NL &middot; UK</div>
+                </div>
+                <div class="career-col">
+                    <div class="career-dates">2005&ndash;2014</div>
+                    <div class="career-org">Digital Consultancy</div>
+                    <div class="career-role">Lead UX/UI Designer</div>
+                    <div class="career-meta">Public sector &middot; NL</div>
+                </div>
+                <div class="career-col">
+                    <div class="career-dates">2014&ndash;2017</div>
+                    <div class="career-org">Freelance</div>
+                    <div class="career-role">UX/UI Designer</div>
+                    <div class="career-meta">Banking &middot; Belgium</div>
+                </div>
+                <div class="career-col">
+                    <div class="career-dates">2018&ndash;2022</div>
+                    <div class="career-org">Sanoma Learning</div>
+                    <div class="career-role">Senior UX Designer</div>
+                    <div class="career-meta">EdTech &middot; NL</div>
+                </div>
+                <div class="career-col career-col--current">
+                    <div class="career-dates">2022 &rarr; Now</div>
+                    <div class="career-org">Alef Education</div>
+                    <div class="career-role">Head of Design</div>
+                    <div class="career-meta">EdTech &middot; Abu Dhabi</div>
                 </div>
             </div>
-            
-            <div class="logo-strip">
-                <div class="logo-strip-label">Organisations I have worked with</div>
-                <div class="logo-strip-logos">
-                    <!-- Sony Music - dot grid approximation -->
-                    <svg viewBox="0 0 100 100" fill="#3d3d3d" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sony Music">
-                        <circle cx="40" cy="5" r="3.5"/><circle cx="50" cy="5" r="3.5"/><circle cx="60" cy="5" r="3.5"/>
-                        <circle cx="30" cy="14" r="3.5"/><circle cx="40" cy="14" r="3.5"/><circle cx="50" cy="14" r="3.5"/><circle cx="60" cy="14" r="3.5"/><circle cx="70" cy="14" r="3.5"/>
-                        <circle cx="20" cy="23" r="3.5"/><circle cx="30" cy="23" r="3.5"/><circle cx="40" cy="23" r="3.5"/><circle cx="50" cy="23" r="3.5"/><circle cx="60" cy="23" r="3.5"/><circle cx="70" cy="23" r="3.5"/><circle cx="80" cy="23" r="3.5"/>
-                        <circle cx="15" cy="32" r="3.5"/><circle cx="25" cy="32" r="3.5"/><circle cx="35" cy="32" r="3.5"/><circle cx="45" cy="32" r="3.5"/><circle cx="55" cy="32" r="3.5"/><circle cx="65" cy="32" r="3.5"/><circle cx="75" cy="32" r="3.5"/><circle cx="85" cy="32" r="3.5"/>
-                        <circle cx="10" cy="41" r="3.5"/><circle cx="20" cy="41" r="3.5"/><circle cx="30" cy="41" r="3.5"/><circle cx="40" cy="41" r="3.5"/><circle cx="50" cy="41" r="3.5"/><circle cx="60" cy="41" r="3.5"/><circle cx="70" cy="41" r="3.5"/><circle cx="80" cy="41" r="3.5"/><circle cx="90" cy="41" r="3.5"/>
-                        <circle cx="10" cy="50" r="3.5"/><circle cx="20" cy="50" r="3.5"/><circle cx="30" cy="50" r="3.5"/><circle cx="40" cy="50" r="3.5"/><circle cx="50" cy="50" r="3.5"/><circle cx="60" cy="50" r="3.5"/><circle cx="70" cy="50" r="3.5"/><circle cx="80" cy="50" r="3.5"/><circle cx="90" cy="50" r="3.5"/>
-                        <circle cx="10" cy="59" r="3.5"/><circle cx="20" cy="59" r="3.5"/><circle cx="30" cy="59" r="3.5"/><circle cx="40" cy="59" r="3.5"/><circle cx="50" cy="59" r="3.5"/><circle cx="60" cy="59" r="3.5"/><circle cx="70" cy="59" r="3.5"/><circle cx="80" cy="59" r="3.5"/><circle cx="90" cy="59" r="3.5"/>
-                        <circle cx="15" cy="68" r="3.5"/><circle cx="25" cy="68" r="3.5"/><circle cx="35" cy="68" r="3.5"/><circle cx="45" cy="68" r="3.5"/><circle cx="55" cy="68" r="3.5"/><circle cx="65" cy="68" r="3.5"/><circle cx="75" cy="68" r="3.5"/><circle cx="85" cy="68" r="3.5"/>
-                        <circle cx="20" cy="77" r="3.5"/><circle cx="30" cy="77" r="3.5"/><circle cx="40" cy="77" r="3.5"/><circle cx="50" cy="77" r="3.5"/><circle cx="60" cy="77" r="3.5"/><circle cx="70" cy="77" r="3.5"/><circle cx="80" cy="77" r="3.5"/>
-                        <circle cx="30" cy="86" r="3.5"/><circle cx="40" cy="86" r="3.5"/><circle cx="50" cy="86" r="3.5"/><circle cx="60" cy="86" r="3.5"/><circle cx="70" cy="86" r="3.5"/>
-                        <circle cx="40" cy="95" r="3.5"/><circle cx="50" cy="95" r="3.5"/><circle cx="60" cy="95" r="3.5"/>
-                    </svg>
-                    
-                    <!-- Cinnamon Interactive - actual logo paths -->
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 185" role="img" aria-label="Cinnamon Interactive">
-                        <path d="M51.863 147.84c-1.41.575-5.98 2.128-11.566 2.128-11.566 0-16.023-7.538-16.023-20.427 0-10.646 3.103-19.565 15.685-19.565 8.8 0 12.242 3.913 12.863 8.516h-6.77c-.282-1.899-1.467-5.812-6.601-5.812-7.73 0-8.97 9.495-8.97 15.422 0 6.445.676 19.162 11.565 19.162 4.908 0 8.35-2.014 9.817-3.107v3.682Zm26.953-29.636c0-4.833-.169-4.89-5.642-5.639v-1.266l11.848-1.323v39.36h-6.206v-31.132Zm35.754-.23c0-5.351-.79-5.121-5.641-6.1v-1.265h11.904l17.772 31.304h.112v-31.304h3.555v38.727h-5.416l-18.618-32.743h-.113v32.743h-3.554v-31.362Zm56.968 0c0-5.351-.79-5.121-5.641-6.1v-1.265H177.8l17.772 31.304h.113v-31.304h3.554v38.727h-5.416l-18.618-32.743h-.113v32.743h-3.554v-31.362Zm67.179-.115 6.431 16.803H232.68l6.037-16.803Zm-14.725 31.477h3.498l4.231-11.97h14.386l4.232 11.97h5.867l-13.766-38.727h-10.606v1.266c2.257.345 4.344.402 4.344 2.704 0 .403-.62 2.417-.959 3.395l-11.227 31.362Zm57.249-31.362c0-5.351-.79-5.121-5.585-6.1v-1.265h12.807l11.17 31.764h.113l10.945-31.764h7.617v38.727h-5.642v-34.24h-.113l-11.848 34.24H296.7l-11.79-33.893h-.113v33.893h-3.555v-31.362Zm70.339 12.142c0-7.768.677-17.436 9.422-17.436 8.575 0 9.083 9.898 9.083 17.436 0 7.365-.339 17.148-9.083 17.148-8.576 0-9.422-10.012-9.422-17.148Zm9.422 19.852c11.734 0 15.289-7.653 15.289-19.852 0-12.372-3.555-20.14-15.289-20.14-12.243 0-15.628 7.768-15.628 20.14 0 12.314 3.724 19.852 15.628 19.852Zm42.637-31.994c0-5.351-.79-5.121-5.642-6.1v-1.265h11.904l17.772 31.304h.112v-31.304h3.555v38.727h-5.416l-18.618-32.743h-.113v32.743h-3.554v-31.362Z" fill="#3d3d3d"/>
-                        <path d="M235.385 165.38h2.79v19.25h-2.79v-19.25Zm23.964 0h3.486l7.588 15.065h.057v-15.064h2.51v19.249h-3.292l-7.783-15.427h-.056v15.427h-2.51v-19.25Zm37.381 2.232h-4.798v-2.231h12.385v2.23h-4.797v17.019h-2.79v-17.018Zm26.557-2.232h10.629v2.232h-7.84v5.887h7.45v2.231h-7.45v6.668h8.091v2.232h-10.88v-19.25Zm33.448 2.232h2.26c2.064 0 3.375.81 3.375 3.152 0 2.568-2.064 3.348-4.016 3.348h-1.619v-6.5Zm-2.79 17.018h2.79v-8.286h1.59c2.678 0 3.013 1.255 3.794 4.017l1.172 4.269h2.538l-1.143-5.357c-.418-2.009-.698-3.683-3.32-4.24v-.056c1.952-.474 3.794-1.534 3.794-4.547 0-3.766-2.623-5.05-5.636-5.05h-5.579v19.25Zm38.024-16.683h.055l2.65 8.955h-5.495l2.79-8.955Zm-8.258 16.683h2.957l1.87-5.497h6.89l1.896 5.497h2.957l-6.583-19.25h-3.431l-6.556 19.25Zm45.304-.837c-.809.362-2.79 1.143-5.05 1.143-4.24 0-7.671-2.622-7.671-10.154 0-5.106 1.674-9.708 7.281-9.708 3.934 0 6.194 2.287 6.194 5.579h-3.237c0-1.172-.335-3.348-3.04-3.348-3.628 0-4.13 4.409-4.13 7.03 0 4.827 1.172 8.37 5.161 8.37 2.371 0 3.99-1.2 4.492-1.507v2.595Zm22.512-16.181h-4.798v-2.231h12.386v2.23h-4.799v17.019h-2.789v-17.018Zm26.557-2.232h2.79v19.25h-2.79v-19.25Zm21.256 0h2.93l5.245 16.069h.056l5.3-16.068h2.93l-6.556 19.249h-3.46l-6.444-19.25Zm34.956 0h10.629v2.232h-7.84v5.887h7.45v2.231h-7.45v6.668h8.09v2.232h-10.88v-19.25Z" fill="#3d3d3d"/>
-                        <path d="M41.76 17.655c-1.853 1.183-3.787 1.649-4.119 1.008-.342-.658.923-2.166 2.665-3.278s3.538-1.56 3.992-.973c.44.57-.686 2.06-2.538 3.243ZM67.03 6.517c-2.08.538-3.072-.034-2.367-1.282.624-1.115 2.752-2.474 4.992-3.188 2.127-.561 3.29-.096 2.617 1.122-.994 1.377-3.106 2.794-5.243 3.348ZM15.554 39.39c-1.268.02-1.202-1.228.089-2.85 1.48-1.66 3.494-2.948 4.878-3.116 1.426-.113 1.524 1.032.157 2.694-1.407 1.641-3.58 3.027-5.124 3.272Zm29.098-17.218c-2.072 1.323-4.276 1.769-4.716.922-.398-.767.973-2.508 2.908-3.744 1.936-1.236 3.978-1.675 4.507-.99.584.754-.625 2.488-2.699 3.812Zm17.388-7.161c-2.168.292-3.13-.515-2.313-1.832.991-1.477 3.3-2.951 5.423-3.463 2.184-.527 3.281.122 2.61 1.642-.754 1.365-3.388 3.048-5.72 3.653ZM24.742 38.83c-1.53-.114-1.66-1.454-.38-3.067 1.484-1.79 3.672-3.187 5.423-3.462 1.536-.185 1.859 1.03.677 2.877-1.534 1.864-3.904 3.379-5.72 3.652Zm23.586-10.924c-2.353 1.503-4.91 1.9-5.472.816-.507-.978.988-3.029 3.164-4.418 2.178-1.39 4.537-1.8 5.21-.93.748.966-.55 3.03-2.902 4.532Zm8-3.167c-2.398.5-3.35-.691-2.104-2.437.9-1.58 3.42-3.188 5.655-3.612 2.308-.435 3.387.495 2.426 2.232-.99 1.794-3.738 3.549-5.976 3.817Zm-20.64 13.182c-1.951.215-2.378-1.312-.987-3.15 1.33-1.855 3.98-3.548 5.924-3.784 1.836-.22 2.508 1.149 1.327 2.933-1.329 2.01-4.224 3.858-6.264 4Zm66.38-33.613c-2.562 1.637-6.756 2.548-8.688 1.873-1.84-.643-1.097-2.548 1.24-4.04 2.484-1.588 6.16-2.503 8.228-2.007 2.173.52 1.945 2.435-.78 4.174ZM36.861 45.954c-2.563 1.636-5.291 1.612-5.643-.073-.334-1.604 1.594-4.267 3.933-5.76 2.485-1.586 4.973-1.745 5.536-.288.593 1.531-1.103 4.382-3.826 6.121ZM20.519 56.391c-2.562 1.636-4.924 1.377-4.88-.56.044-1.846 2.271-4.7 4.608-6.193 2.483-1.585 4.677-1.554 4.862.145.197 1.783-1.866 4.869-4.59 6.608Zm65.367-41.747c-2.723 1.74-6.549 2.415-8.085 1.487-1.462-.883-.423-2.978 2.06-4.565 2.34-1.493 5.718-2.22 7.41-1.483 1.776.774 1.18 2.923-1.385 4.561Zm-16.34 10.437c-2.725 1.739-6.182 2.18-7.323.999-1.085-1.124.25-3.41 2.736-4.995 2.338-1.494 5.418-2.03 6.734-1.053 1.381 1.028.415 3.411-2.148 5.05ZM53.203 35.518c-2.724 1.739-5.817 1.945-6.56.511-.707-1.364.927-3.84 3.41-5.426 2.484-1.587 5.271-1.935 6.213-.719.988 1.279-.34 3.895-3.063 5.634ZM4.338 66.725C1.614 68.464-.38 67.97.06 65.778c.42-2.085 2.944-5.127 5.428-6.714 2.339-1.493 4.233-1.272 4.042.668-.2 2.037-2.63 5.356-5.193 6.993ZM65.89 35.82c-3.3.23-4.68-1.494-3.363-3.898 1.015-2.03 4.259-4.103 6.93-4.426 3.024-.367 4.852 1.21 3.882 3.567-.83 2.339-4.27 4.535-7.449 4.757ZM40.178 52.24c-2.539-.115-3.188-2.445-1.58-5.037 1.587-2.395 4.79-4.565 7.262-4.637 2.566-.075 3.423 2.123 2.12 4.692-1.536 2.79-5.156 5.102-7.802 4.983Zm19.497-6.621c-3.217 2.053-6.949 2.142-7.917.272-.973-1.876.82-4.976 3.719-6.825 2.897-1.85 6.294-2.067 7.587-.394 1.288 1.665-.172 4.892-3.389 6.947Zm26.958-11.127c-3.732.144-5.879-1.659-5.295-4.197 1.146-2.487 4.799-4.82 8.19-5.231 3.995-.385 6.573 1.141 5.977 3.762-.577 2.513-4.695 5.143-8.872 5.666ZM28.78 71.44c-2.425-.69-2.718-3.677-.87-7.023 2.174-3.143 5.458-5.243 8.192-5.232 2.538.545 3.257 3.259 1.546 6.59-2.239 3.575-5.945 5.943-8.868 5.665Zm40.455-10.903c-3.944 2.518-8.761 2.162-10.195-.599-1.42-2.74.547-6.82 4.02-9.036 3.473-2.219 7.795-2.158 9.685.285 1.903 2.461.431 6.831-3.51 9.35ZM115.09 32.53c-5.277.104-8.763-1.895-8.593-4.65.195-2.844 3.947-5.24 9.414-6.011 5.112-.62 9.176 1.012 9.498 4.07-.635 3.321-4.965 6.085-10.32 6.591ZM13.746 97.251c-2.403-1.73-2.174-6.102.323-10.342 2.798-4.508 6.548-6.904 9.202-5.876 2.778.87 3.344 4.734.562 9.775-2.715 4.922-7.052 7.419-10.087 6.443Zm70.63-13.072c-5.094 3.253-11.804 1.858-14.273-2.901-2.129-4.106-.028-9.882 4.31-12.653 4.339-2.77 10.208-2.084 13.038 1.574 3.28 4.242 2.022 10.724-3.074 13.98Z" fill="#3d3d3d"/>
-                    </svg>
-                    
-                    <!-- Deutsche Bank - square with diagonal slash -->
-                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deutsche Bank">
-                        <rect x="2" y="2" width="36" height="36" stroke="#3d3d3d" stroke-width="3"/>
-                        <line x1="8" y1="32" x2="32" y2="8" stroke="#3d3d3d" stroke-width="4"/>
-                    </svg>
-                    
-                    <!-- Aegon -->
-                    <svg viewBox="0 0 100 36" fill="#3d3d3d" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aegon">
-                        <text x="0" y="26" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="0.02em">aegon</text>
-                    </svg>
-                    
-                    <!-- Sanoma Learning / Iddink Group -->
-                    <svg viewBox="0 0 88 22" fill="#3d3d3d" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sanoma Learning">
-                        <text x="0" y="17" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.03em">sanoma</text>
-                    </svg>
-                    
-                    <!-- Alef Education -->
-                    <svg viewBox="0 0 64 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alef Education">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M32.1361 51.9263C27.9484 51.9263 24.0177 50.2939 21.0672 47.3294C18.2004 44.4494 16.6339 40.6545 16.6563 36.6434C16.6897 30.5827 20.4937 24.9626 26.1225 22.6589L26.2867 22.5917V17.6776L25.9433 17.785C17.6913 20.3638 11.9577 28.1949 12.0002 36.8281C12.0542 47.7188 21.102 56.5786 32.1699 56.5786H38.9528L38.9235 56.2888C38.6811 53.8019 36.611 51.9263 34.1083 51.9263H32.1361Z" fill="#3d3d3d"/>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M37.446 17.6883V22.6147L37.6089 22.6824C43.2716 25.0464 47.077 30.7991 47.077 36.9974V51.7433C47.077 54.2444 48.9536 56.3128 51.4426 56.5559L51.7326 56.5843V37.0307C51.7326 28.3149 45.9998 20.4061 37.7914 17.798L37.446 17.6883Z" fill="#3d3d3d"/>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M29.5385 9.17292V37.3664C29.5385 38.6488 30.5827 39.6926 31.8661 39.6926C33.1504 39.6926 34.1946 38.6488 34.1946 37.3664V9.17292C34.1946 7.89013 33.1504 6.84634 31.8661 6.84634C30.5827 6.84634 29.5385 7.89013 29.5385 9.17292Z" fill="#3d3d3d"/>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M34.6113 2.77489C33.5781 3.2264 32.7704 3.45216 32.2215 3.45216C31.8341 3.45216 31.4143 3.32328 30.9299 3.06508C31.5433 2.35536 32.0926 2.00028 32.5444 2.00028C32.8673 2.00028 33.0933 2.12915 33.2552 2.35536C33.5452 1.87095 33.7071 1.48387 33.7071 1.16123C33.7071 0.387077 33.2552 0 32.3185 0C31.5757 0 30.8654 0.387077 30.2196 1.16123C29.6058 1.90339 29.3154 2.678 29.3154 3.4846C29.3154 3.96856 29.6383 4.45252 30.2516 4.90404C29.7673 5.48488 29.3799 6.1946 29.1215 7.03364C30.639 6.03328 32.2865 5.32356 34.1265 4.93648L34.6113 2.77489Z" fill="#3d3d3d"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Testimonials -->
-    <section class="testimonials-section">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">What Colleagues Say</h2>
-                <p class="section-intro">Testimonials from Philip Chesney and Edwin Persoon are included in their respective case studies: <a href="design-system-ops.html#testimonial-chesney" style="color:var(--orange)">Design System &amp; Product Operations</a> and <a href="magister.html#testimonial-persoon" style="color:var(--orange)">Magister</a>.</p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Approach -->
-    <section id="approach" class="approach-section">
-        <div class="shape shape-circle approach-shape"></div>
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">How I Work</h2>
-                <p class="section-intro">I trained in the tradition of the Swiss International Typographic Style and Spiekermann&rsquo;s typographic principles. That foundation shapes how I think about every system I build: clarity is a functional requirement, not a stylistic preference.</p>
-            </div>
-            <div class="approach-grid">
-                <div class="approach-item">
-                    <div class="approach-label">Systems over surfaces</div>
-                    <p class="approach-text">I build design systems, operational processes, and team structures that outlast any single project or person. When I leave an organisation, things should be easier to run than when I arrived. That is the measure.</p>
-                </div>
-                <div class="approach-item">
-                    <div class="approach-label">Clarity enables autonomy</div>
-                    <p class="approach-text">I lead multicultural teams by setting clear goals and creating genuine space for critique. My current team spans eight nationalities. They do not need close management. They need context, honest feedback, and trust that their decisions will be respected.</p>
-                </div>
-                <div class="approach-item">
-                    <div class="approach-label">Evidence before opinion</div>
-                    <p class="approach-text">I present to boards with research, not concept decks. When a product needed a new direction, I started with what users actually did. Opinion earns its seat at the table; it does not automatically occupy it.</p>
-                </div>
-                <div class="approach-item">
-                    <div class="approach-label">AI as an organisational capability</div>
-                    <p class="approach-text">I have integrated AI into design workflows, built training programmes for cross-functional teams, and seen what changes when people learn to think with AI rather than simply deploy it. The value is not in the tool. It is in the decision-making shift that follows.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Writing & Credentials -->
-    <section id="credentials" class="writing-section">
-        <div class="shape shape-circle writing-shape"></div>
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">Credentials &amp; Writing</h2>
-            </div>
-            <div class="writing-grid">
-                <div class="writing-column">
-                    <h3>Professional Development</h3>
-                    <ul class="writing-items">
-                        <li>UX Management Certification &mdash; Nielsen Norman Group</li>
-                        <li>Strategic Design Leadership Masterclass &mdash; TU Delft (96% distinction)</li>
-                        <li>Design Sprint Certification &mdash; AJ&amp;Smart</li>
-                        <li>Information Architecture &amp; Facilitating UX Workshops &mdash; Nielsen Norman Group</li>
-                        <li>Top 10% distinction across multiple UX courses &mdash; Interaction Design Foundation</li>
-                    </ul>
-                </div>
-                <div class="writing-column">
-                    <h3>Speaking &amp; Teaching</h3>
-                    <ul class="writing-items">
-                        <li>Active <a href="https://www.linkedin.com/in/doncrowley/" target="_blank" rel="noopener noreferrer">LinkedIn contributor</a> on AI integration, design systems, and leadership &mdash; publishing 3&ndash;4 posts weekly, consistent readership among European design leaders</li>
-                        <li>Guest Lecturer &mdash; The Hague University of Applied Sciences, design strategy and professional practice</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="shape shape-blob contact-shape"></div>
-        <div class="section-container contact-container">
-            <div class="section-header">
-                <h2 class="section-title">Senior design leadership roles in Europe.</h2>
-            </div>
-            <div class="contact-content">
-                <p class="contact-availability">Available for Head of Design, Director of Design, and VP of Design roles with European organisations. I work best in complex environments where design has room to grow from a delivery function into a strategic one.</p>
-                <div class="contact-info">
-                    <p>Email: <a href="#" id="email-link" data-name="dccrowley" data-domain="gmail" data-tld="com">Loading...</a></p>
-                    <p>LinkedIn: <a href="https://www.linkedin.com/in/doncrowley/" target="_blank" rel="noopener noreferrer">linkedin.com/in/doncrowley</a></p>
-                </div>
-                <div class="contact-details">
-                    Irish citizen with full EU work rights &middot; Fluent Dutch &middot; Property in the Netherlands<br>
-                    Currently based in Abu Dhabi, UAE &middot; Available for relocation or remote
-                </div>
-            </div>
-            <figure class="contact-portrait">
-                <img src="dcc052026.jpg" alt="Portrait of Don Crowley" loading="lazy" width="220" height="275">
-            </figure>
         </div>
     </section>
 
+    <!-- What colleagues say -->
+    <section class="colleagues-section" aria-labelledby="colleagues-heading">
+        <div class="colleagues-container">
+            <h2 id="colleagues-heading" class="visually-hidden">What colleagues say</h2>
+            <div class="lower-kicker-row">
+                <span class="lower-kicker">What colleagues say</span>
+                <span class="lower-kicker-rule"></span>
+            </div>
+
+            <div class="colleagues-grid">
+                <div class="colleagues-mark" aria-hidden="true">&ldquo;</div>
+               <div>
+                    <div class="colleague-card">
+                        <blockquote class="colleagues-quote">Don brings a global design perspective that enhances products and resonates with users worldwide. He also led the charge in integrating AI into the design process, keeping the team innovative and efficient.</blockquote>
+                        <div class="colleagues-byline">
+                            <span class="colleagues-dash" aria-hidden="true"></span>
+                            <span class="colleagues-name">Philip Chesney</span>
+                            <span class="colleagues-role">Former Product Manager, Alef Education</span>
+                        </div>
+                    </div>
+                    <div class="colleague-card colleague-card--second">
+                        <blockquote class="colleagues-quote">Don came in with so much experience, yet he served the younger ones in building up strategic blocks. Really impressed with Don&rsquo;s constant push to become better in focusing on end users and what they need.</blockquote>
+                        <div class="colleagues-byline">
+                            <span class="colleagues-dash" aria-hidden="true"></span>
+                            <span class="colleagues-name">Edwin Persoon</span>
+                            <span class="colleagues-role">Former CTO, Iddink Group (Sanoma Learning)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="approach-section">
+        <div class="approach-container">
+            <div class="lower-kicker-row">
+                <span class="lower-kicker">Leadership &middot; 01 &rarr; 06</span>
+                <span class="lower-kicker-rule"></span>
+            </div>
+            <h2 class="lower-heading">How I lead</h2>
+            <p class="lower-intro approach-intro">I am Head of Design at Alef Education, leading 17 people across three disciplines and 12 markets. I lead the way I practise: hands in the work, decisions anchored to evidence, and a team that grows faster than the market can recruit it. These are the six principles I operate by, <em class="approach-highlight">each one earned on a real project</em>.</p>
+
+            <div class="approach-grid">
+                <div class="approach-item">
+                    <div class="approach-num">01</div>
+                    <div>
+                        <h3 class="approach-title">Cut before you build</h3>
+                        <p class="approach-text">The hardest design work is removal, not addition. At Alef I reduced a library of 60 templates to 22 governed components. Production cycles dropped 40% and the consolidation saved &euro;200K a year. Removing things is harder than adding them.</p>
+                    </div>
+                </div>
+                <div class="approach-item">
+                    <div class="approach-num">02</div>
+                    <div>
+                        <h3 class="approach-title">Depth over breadth</h3>
+                        <p class="approach-text">Six well-chosen interviews beat six hundred survey responses when they surface the real pattern. On Magister, six interviews showed that 95% of daily usage sat in just 6 to 10 tasks. That one finding reversed a declining market position and unlocked over &euro;3M in investment.</p>
+                    </div>
+                </div>
+                <div class="approach-item">
+                    <div class="approach-num">03</div>
+                    <div>
+                        <h3 class="approach-title">Build the tooling yourself</h3>
+                        <p class="approach-text">I ship the systems I ask my teams to imagine, rather than wait for a dev team. I built a feedback analytics dashboard that connected qualitative and quantitative data for the first time, and cut decision cycles from 10 days to 3.</p>
+                    </div>
+                </div>
+                <div class="approach-item">
+                    <div class="approach-num">04</div>
+                    <div>
+                        <h3 class="approach-title">Grow people past the job</h3>
+                        <p class="approach-text">The measure of a design leader is where their people go next, not how long they stay. I widen scope before title, so designers outgrow the role they were hired into. My lead designer left for a role bigger than I could offer him. That is the system working, not failing.</p>
+                    </div>
+                </div>
+                <div class="approach-item">
+                    <div class="approach-num">05</div>
+                    <div>
+                        <h3 class="approach-title">Adapt the communication, not the people</h3>
+                        <p class="approach-text">Across 17 people, six nationalities, and 12 markets, one management style applied uniformly fails on contact. I adjust how I deliver context and feedback to each person. The standard itself never moves.</p>
+                    </div>
+                </div>
+                <div class="approach-item">
+                    <div class="approach-num">06</div>
+                    <div>
+                        <h3 class="approach-title">Make the results visible</h3>
+                        <p class="approach-text">I do not advocate for change, I demonstrate it. When one team cut a research cycle from three days to three hours, the rest of the organisation asked for the same programme. That is how 40 people came through the AI Playbook, and how the design system reached 95% adoption in six months.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="approach-outro">Every number above is really a statement about people. Not the design system. Not the dashboard. <em class="approach-highlight">The people who made them.</em></p>
+        </div>
+    </section>
+
+    <!-- Credentials & writing -->
+    <section id="credentials" class="credentials-section">
+        <div class="credentials-container">
+            <div class="lower-kicker-row">
+                <span class="lower-kicker">Credentials &middot; Writing</span>
+                <span class="lower-kicker-rule"></span>
+            </div>
+            <h2 class="lower-heading">Credentials &amp; writing</h2>
+
+            <div class="credentials-grid">
+                <div>
+                    <h3 class="credentials-subhead">Professional development</h3>
+                    <ul class="credentials-list">
+                        <li>
+                            <span class="credentials-course">UX Management Certification</span>
+                            <span class="credentials-institution">Nielsen Norman Group</span>
+                        </li>
+                        <li>
+                            <span class="credentials-course">Strategic Design Leadership Masterclass <span class="credentials-distinction">96% distinction</span></span>
+                            <span class="credentials-institution">TU Delft</span>
+                        </li>
+                        <li>
+                            <span class="credentials-course">Design Sprint Certification</span>
+                            <span class="credentials-institution">AJ&amp;Smart</span>
+                        </li>
+                        <li>
+                            <span class="credentials-course">Information Architecture &amp; Facilitating UX Workshops</span>
+                            <span class="credentials-institution">Nielsen Norman Group</span>
+                        </li>
+                        <li>
+                            <span class="credentials-course">Top 10% distinction across multiple UX courses</span>
+                            <span class="credentials-institution">Interaction Design Foundation</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="credentials-divider"></div>
+                <div>
+                    <h3 class="credentials-subhead">Speaking and writing</h3>
+                    <div class="credentials-entry">
+                        <p class="credentials-lead">I publish on <a href="https://www.linkedin.com/in/doncrowley/" target="_blank" rel="noopener noreferrer">LinkedIn</a> three to four times a week</p>
+                        <p class="credentials-detail">On AI-native design, design systems, and leadership, with a steady readership among European design leaders.</p>
+                    </div>
+                    <div class="credentials-entry">
+                        <p class="credentials-lead">Guest Lecturer, The Hague University of Applied Sciences</p>
+                        <p class="credentials-detail">Design strategy and professional practice.</p>
+                    </div>
+                    <a href="blog/index.html" class="credentials-writing-link">Read the writing &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="cta-section">
+        <div class="cta-container">
+            <div>
+                <span class="lower-kicker">Contact &middot; Open to work</span>
+                <h2 class="cta-heading">Senior design leadership and advisory across Europe</h2>
+                <p class="cta-lead">I lead design at Alef Education in Abu Dhabi. My roots are European: Irish citizen, a base in the Netherlands, fluent Dutch. The right role brings me home. Head of Design, Director of Design, VP of Design.</p>
+                <div class="cta-actions">
+                    <a href="https://cal.eu/don-crowley-7xnhpl" id="contact-cta" class="btn-ll-primary" target="_blank" rel="noopener noreferrer">Start a conversation &rarr;</a>
+                    <a href="https://www.linkedin.com/in/doncrowley/" class="cta-linkedin" target="_blank" rel="noopener noreferrer">linkedin.com/in/doncrowley</a>
+                </div>
+            </div>
+            <figure class="cta-portrait">
+                <picture>
+                    <source srcset="don-crowley-portrait.webp" type="image/webp">
+                    <img src="don-crowley-portrait.jpg" alt="Portrait of Don Crowley" loading="lazy" decoding="async" width="680" height="907">
+                </picture>
+            </figure>
+        </div>
+    </section>
+    </main>
+
     <footer>
-        <p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p>
+        <div class="footer-inner">
+            <p class="footer-legal">&copy; 2026 Don Crowley. Built with care for typography and accessibility. <button type="button" id="cookie-settings" class="cookie-settings-link">Cookie settings</button></p>
+        </div>
     </footer>
+
+    <!-- Cookie consent banner is injected by /consent.js (shared across all pages) -->
 
     <script>
         // Scroll progress
@@ -1306,7 +2354,8 @@
             }
         });
         
-        // Smooth scroll
+        // Smooth scroll (honours reduced-motion) + move focus to the target for keyboard/AT users
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1314,7 +2363,9 @@
                 if (target) {
                     const navHeight = 80;
                     const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    window.scrollTo({ top: targetPosition, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                    target.focus({ preventScroll: true });
                 }
                 // Close mobile nav if open
                 const navLinks = document.getElementById('navLinks');
@@ -1333,26 +2384,146 @@
             this.setAttribute('aria-expanded', isOpen);
         });
         
-        // Email obfuscation
-        document.addEventListener('DOMContentLoaded', function() {
-            const emailLink = document.getElementById('email-link');
-            if (emailLink) {
-                const name = emailLink.getAttribute('data-name');
-                const domain = emailLink.getAttribute('data-domain');
-                const tld = emailLink.getAttribute('data-tld');
-                const email = name + '@' + domain + '.' + tld;
-                emailLink.href = 'mailto:' + email;
-                emailLink.textContent = email;
-                emailLink.removeAttribute('data-name');
-                emailLink.removeAttribute('data-domain');
-                emailLink.removeAttribute('data-tld');
+        // (Email de-obfuscation removed with the contact-details block —
+        // the CTA now links out to LinkedIn/Cal instead of a mailto:.)
+
+        // Cookie consent + Google Analytics now load from the shared /consent.js (see end of body).
+
+        // What colleagues say — both quotes stacked, no carousel (panel, 30 Aug 2026):
+        // two quotes read together are a stronger claim than either rotated alone.
+
+        // Favicon blink — the dotted circle at rest, winking off for half a
+        // second every 12s. 500ms is short enough to read as a blink rather
+        // than a state change, but long enough to register on a tiny,
+        // peripheral tab icon glanced at in passing: 150ms measured correctly
+        // in the DOM yet was imperceptible in practice, that band being
+        // calibrated for active feedback you are already looking at.
+        // 11500 + 500 makes the period exactly 12s. Under prefers-reduced-
+        // motion the script does nothing at all, leaving the dotted icon
+        // declared in the head exactly where it is.
+        (() => {
+            const icon = document.getElementById('siteFavicon');
+            if (!icon) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const REST_MS = 11500, BLINK_MS = 500;
+            (function cycle() {
+                setTimeout(() => {
+                    icon.href = 'favicon-off.png';
+                    setTimeout(() => { icon.href = 'favicon-on.png'; cycle(); }, BLINK_MS);
+                }, REST_MS);
+            })();
+        })();
+
+        // Scroll fill on section headings — see the .fill-heading styles.
+        // Each heading splits into word spans; as the heading rises from 90%
+        // to 52% of the viewport, words ink in reading order, each one
+        // sweeping from dim to full ink via its --p custom property.
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!(CSS.supports('-webkit-background-clip', 'text') || CSS.supports('background-clip', 'text'))) return;
+            const headings = document.querySelectorAll('.work-heading, .lower-heading, .cta-heading');
+            if (!headings.length) return;
+            const tracked = [];
+            headings.forEach((h) => {
+                const words = h.textContent.split(/\s+/).filter(Boolean);
+                if (words.length < 1) return;
+                h.textContent = '';
+                const spans = words.map((w, k) => {
+                    const s = document.createElement('span');
+                    s.className = 'fw';
+                    s.textContent = w;
+                    h.appendChild(s);
+                    if (k < words.length - 1) h.appendChild(document.createTextNode(' '));
+                    return s;
+                });
+                h.classList.add('fill-heading');
+                tracked.push({ h, spans });
+            });
+            /* Reworked 30 Aug 2026 (panel): the fill used to scrub 1:1 with
+               scroll, so a heading could SETTLE half-inked — worst when an
+               anchor jump landed it mid-band and it just sat there looking
+               broken. Now entering the band only STARTS the fill; a rAF tween
+               always runs it to completion, scroll or no scroll. One-way:
+               an inked heading never dims again. */
+            tracked.forEach((t) => { t.prog = 0; t.done = false; t.enteredAt = 0; });
+            let animating = false;
+            function tick() {
+                let busy = false;
+                const vh = window.innerHeight;
+                const now = performance.now();
+                tracked.forEach((t) => {
+                    if (t.done) return;
+                    const r = t.h.getBoundingClientRect();
+                    const entered = r.top < vh * 0.85 && r.bottom > 0;
+                    if (!entered && t.prog === 0) { t.enteredAt = 0; return; }
+                    /* Beat before the ink (panel, 30 Aug 2026): the heading
+                       arrives dim and HOLDS 300ms, so the reader's eye lands
+                       before the fill fires — otherwise the effect plays while
+                       they are still travelling and nobody sees it. */
+                    if (t.prog === 0) {
+                        if (!t.enteredAt) { t.enteredAt = now; busy = true; return; }
+                        if (now - t.enteredAt < 300) { busy = true; return; }
+                    }
+                    t.prog = Math.min(1, t.prog + 0.028);   /* ~0.6s full sweep */
+                    if (t.prog >= 1) t.done = true; else busy = true;
+                    const n = t.spans.length;
+                    t.spans.forEach((s, k) => {
+                        const wp = Math.min(1, Math.max(0, t.prog * n - k));
+                        s.style.setProperty('--p', wp.toFixed(3));
+                    });
+                });
+                if (busy) requestAnimationFrame(tick); else animating = false;
             }
-        });
+            function queue() {
+                if (!animating) { animating = true; requestAnimationFrame(tick); }
+            }
+            window.addEventListener('scroll', queue, { passive: true });
+            window.addEventListener('resize', queue, { passive: true });
+            queue();
+        })();
+
+        // Hero rail deck — the three portrait windows sit still. Clicking a
+        // peeking window brings it forward instead of navigating; the front
+        // window stays a normal link. The 6.5s auto-cycle and the pointer
+        // parallax were both removed on 15 Aug 2026: the cycle competed with
+        // the headline for attention it had not earned, and the parallax was
+        // bound to the rail alone, so it only ever fired for a cursor already
+        // inside a 400px box on the right margin. Motion here is now something
+        // the reader does, never something that happens at them.
+        (() => {
+            const rail = document.getElementById('heroRail');
+            if (!rail) return;
+            const cards = Array.from(rail.querySelectorAll('.rail-card'));
+            if (cards.length < 2) return;
+            const pos = new Map(cards.map((c) => [c, Number(c.getAttribute('data-pos')) || 0]));
+            const apply = () => cards.forEach((c) => c.setAttribute('data-pos', String(pos.get(c))));
+            cards.forEach((card) => {
+                card.addEventListener('click', (e) => {
+                    if (pos.get(card) !== 0) {
+                        e.preventDefault();
+                        /* The rail is aria-hidden decorative furniture, so
+                           nothing inside it may hold focus — a click leaves
+                           an anchor focused inside a hidden subtree, which
+                           browsers refuse to apply and warn about. */
+                        card.blur();
+                        const shift = pos.get(card);
+                        cards.forEach((c) => pos.set(c, (pos.get(c) - shift + cards.length) % cards.length));
+                        apply();
+                    }
+                });
+            });
+            /* No auto-cycle: the fan is wide enough that every window states
+               its fact standing still, and the €200K card must stay on top
+               for first-time visitors. Movement only when the reader asks. */
+        })();
 
         // Console signature
-        console.log('%c Don Crowley', 'font-family: IBM Plex Serif; font-size: 24px; font-weight: bold; color: #CC5500;');
-        console.log('%c Design Leader', 'font-family: IBM Plex Sans; font-size: 14px; color: #2C3E50;');
-        console.log('%c UX Strategy \u00B7 Design Operations \u00B7 Team Leadership', 'font-family: IBM Plex Sans; font-size: 12px; color: #666;');
+        console.log('%c Don Crowley', 'font-family: Fira Mono, monospace; font-size: 24px; font-weight: 600; color: #E3A81F;');
+        console.log('%c Design Leader', 'font-family: Fira Mono, monospace; font-size: 14px; color: #181510;');
+        console.log('%c UX Strategy · Design Operations · Team Leadership', 'font-family: Fira Mono, monospace; font-size: 12px; color: #655637;');
     </script>
+
+    <!-- Analytics consent + Google Analytics (shared across all pages) -->
+    <script src="/consent.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Crowley — Head of Design at Alef Education</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+    /* ---------- PAGE LAYOUT ---------- */
+    nav {
+        max-width: var(--content-max);
+        margin: 0 auto;
+        padding: var(--s-6) var(--gutter);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    nav .brand {
+        font-weight: 600;
+        font-size: var(--t-16);
+        letter-spacing: var(--tr-h);
+    }
+    nav ul {
+        display: flex;
+        gap: var(--s-8);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    nav a {
+        text-decoration: none;
+        font-size: var(--t-14);
+        color: var(--ink-mid);
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+        max-width: var(--content-max);
+        margin: 0 auto;
+        padding: var(--s-24) var(--gutter) var(--s-16);
+        position: relative;
+    }
+    /* Subtle Vercel-style construction grid behind hero */
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(to right, var(--rule) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+        background-size: 80px 80px;
+        opacity: 0.5;
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s-2);
+        padding: var(--s-2) var(--s-3);
+        background: var(--bg-elev);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-pill);
+        margin-bottom: var(--s-8);
+    }
+    .eyebrow .dot-mark {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .eyebrow span { font-size: var(--t-14); color: var(--ink-mid); }
+
+    .hero h1 {
+        max-width: 1000px;
+    }
+    .hero .lede {
+        margin-top: var(--s-6);
+        max-width: 640px;
+    }
+
+    /* ---------- META ROW ---------- */
+    .meta {
+        margin-top: var(--s-12);
+        padding-top: var(--s-6);
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--s-12);
+    }
+    .meta .stat .num {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: var(--t-31);
+        letter-spacing: var(--tr-h);
+        line-height: 1;
+        margin-bottom: var(--s-2);
+    }
+    .meta .stat .num .dot { color: var(--accent); }
+    .meta .stat .desc {
+        font-size: var(--t-14);
+        color: var(--ink-mid);
+        line-height: 1.4;
+    }
+    .meta .stat .label {
+        display: block;
+        margin-bottom: var(--s-2);
+    }
+
+    @media (max-width: 780px) {
+        .meta { grid-template-columns: 1fr; gap: var(--s-6); }
+        .hero { padding-top: var(--s-12); }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">Don Crowley</div>
+    <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">
+        <span class="dot-mark"></span>
+        <span>Head of Design · Alef Education</span>
+    </div>
+
+    <h1 class="display">
+        Better decisions. Stronger teams. Impact at scale<span class="dot">.</span>
+    </h1>
+
+    <p class="lede">
+        I lead design transformation that improves outcomes — and helps products reach more people.
+    </p>
+
+    <div class="meta">
+        <div class="stat">
+            <span class="label">Reach</span>
+            <div class="num">1M+<span class="dot">.</span></div>
+            <div class="desc">learners reached through EdTech products</div>
+        </div>
+        <div class="stat">
+            <span class="label">Function</span>
+            <div class="num">Scaled<span class="dot">.</span></div>
+            <div class="desc">design maturity across the organisation</div>
+        </div>
+        <div class="stat">
+            <span class="label">Capability</span>
+            <div class="num">40 people<span class="dot">.</span></div>
+            <div class="desc">trained in practical AI</div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

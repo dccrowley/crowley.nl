@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Borders</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body, #map { height: 100%; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .leaflet-whiteOverlay-pane { pointer-events: none; }
+
+    /* ── Tooltip on hover ── */
+    .spiekermann-tooltip {
+      background: rgba(255, 255, 255, 0.94);
+      border: none;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      color: #1a1a1a;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .leaflet-tooltip-left.spiekermann-tooltip::before  { border-left-color:  rgba(255,255,255,0.94); }
+    .leaflet-tooltip-right.spiekermann-tooltip::before { border-right-color: rgba(255,255,255,0.94); }
+    .leaflet-tooltip-top.spiekermann-tooltip::before    { border-top-color:    rgba(255,255,255,0.94); }
+    .leaflet-tooltip-bottom.spiekermann-tooltip::before { border-bottom-color: rgba(255,255,255,0.94); }
+
+    /* ── Permanent map labels ── */
+    .map-label-wrapper {
+      background: transparent !important;
+      border: none !important;
+    }
+    .map-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 3px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.10);
+      color: #1a1a1a;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      padding: 5px 9px;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .map-label.exclave {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(0,0,0,0.14);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.14);
+    }
+
+    /* ── Controls ── */
+    .controls {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      padding: 22px 26px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      font-family: 'Fira Sans', sans-serif;
+      min-width: 220px;
+    }
+
+    .year-display {
+      font-weight: 300;
+      font-size: 44px;
+      line-height: 1;
+      color: #111;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .year-display small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 6px;
+      letter-spacing: 0.07em;
+    }
+
+    .controls input[type="range"] {
+      width: 100%;
+      margin: 14px 0 18px;
+      -webkit-appearance: none;
+      height: 3px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      outline: none;
+    }
+    .controls input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #111;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .controls input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #111;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #444;
+      cursor: pointer;
+    }
+
+    .controls input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #111;
+      cursor: pointer;
+    }
+
+    /* ── Layer legend (bottom right) ── */
+    .layer-controls {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      padding: 16px 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      font-family: 'Fira Sans', sans-serif;
+      min-width: 178px;
+    }
+
+    .layer-controls-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .layer-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #444;
+      cursor: pointer;
+      padding: 3px 0;
+    }
+    .layer-row.disabled { opacity: 0.32; cursor: default; }
+    .layer-row.disabled input { pointer-events: none; }
+
+    .layer-row input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #111;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      flex: none;
+    }
+    .swatch.on-dark { background: #55585c; }
+    .dash {
+      display: block;
+      width: 20px;
+      border-top: 2px dashed currentColor;
+    }
+    .dash-current { color: #ffffff; }
+    .dash-prev    { color: #ff5a5a; }
+    .dash-future  { color: #ffc93d; }
+
+    .layer-name { flex: 1; }
+    .layer-year {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #999;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loading {
+      display: none;
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 400;
+    }
+    .loading.active { display: block; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="controls">
+    <div class="year-display" id="yearLabel">
+      <span id="yearNumber">1500</span>
+      <small>Historical Borders</small>
+    </div>
+    <input type="range" id="yearSlider" min="0" max="7" value="0" step="1">
+    <div class="loading" id="loading">Loading borders…</div>
+  </div>
+
+  <div class="layer-controls">
+    <div class="layer-controls-title">Show borders</div>
+
+    <label class="layer-row" id="currentRow">
+      <input type="checkbox" id="borderToggle" checked>
+      <span class="swatch on-dark"><i class="dash dash-current"></i></span>
+      <span class="layer-name">Current</span>
+      <span class="layer-year" id="currentYearTag">1500</span>
+    </label>
+
+    <label class="layer-row" id="prevRow">
+      <input type="checkbox" id="prevToggle">
+      <span class="swatch on-dark"><i class="dash dash-prev"></i></span>
+      <span class="layer-name">Previous</span>
+      <span class="layer-year" id="prevYearTag">—</span>
+    </label>
+
+    <label class="layer-row" id="futureRow">
+      <input type="checkbox" id="futureToggle">
+      <span class="swatch on-dark"><i class="dash dash-future"></i></span>
+      <span class="layer-name">Future</span>
+      <span class="layer-year" id="futureYearTag">1600</span>
+    </label>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const years = [1500, 1600, 1700, 1800, 1900, 1960, 2000, 2010];
+    const baseUrl = 'https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson';
+
+    const map = L.map('map', {
+      zoomControl: false,
+      attributionControl: false
+    }).setView([30, 10], 2);
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    L.control.attribution({ position: 'bottomleft', prefix: false })
+      .addAttribution('Map data: &copy; OpenTopoMap contributors')
+      .addTo(map);
+
+    map.createPane('whiteOverlay');
+    map.getPane('whiteOverlay').style.zIndex = 300;
+
+    /* Ghost years sit under the current year; the current year's solid dark
+       halo therefore masks them wherever a border did not move, so only real
+       changes show through in red or blue. */
+    map.createPane('ghostPrev');
+    map.getPane('ghostPrev').style.zIndex = 400;
+    map.getPane('ghostPrev').style.pointerEvents = 'none';
+
+    map.createPane('ghostFuture');
+    map.getPane('ghostFuture').style.zIndex = 410;
+    map.getPane('ghostFuture').style.pointerEvents = 'none';
+
+    map.createPane('currentBorders');
+    map.getPane('currentBorders').style.zIndex = 450;
+
+    L.rectangle([[-90, -180], [90, 180]], {
+      pane: 'whiteOverlay',
+      fillColor: 'white',
+      fillOpacity: 0.10,
+      stroke: false,
+      interactive: false
+    }).addTo(map);
+
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: ''
+    }).addTo(map);
+
+    const geoCache = {};
+    const currentCache = {};
+    const ghostCache = {};
+
+    let currentYear = years[0];
+    let currentLayerGroup = null;
+    let prevLayer = null;
+    let futureLayer = null;
+    let renderToken = 0;
+    let pending = 0;
+
+    const labelsLayer = L.layerGroup().addTo(map);
+
+    const yearSlider = document.getElementById('yearSlider');
+    const yearNumber = document.getElementById('yearNumber');
+    const borderToggle = document.getElementById('borderToggle');
+    const prevToggle = document.getElementById('prevToggle');
+    const futureToggle = document.getElementById('futureToggle');
+    const prevRow = document.getElementById('prevRow');
+    const futureRow = document.getElementById('futureRow');
+    const currentYearTag = document.getElementById('currentYearTag');
+    const prevYearTag = document.getElementById('prevYearTag');
+    const futureYearTag = document.getElementById('futureYearTag');
+    const loading = document.getElementById('loading');
+
+    /* ── Border styles ── */
+    function styleStripe() {
+      return {
+        color: '#ffffff',
+        weight: 2.5,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+        dashArray: '5, 7',
+        fillColor: '#bbbbbb',
+        fillOpacity: 0.05
+      };
+    }
+
+    function styleShadow() {
+      return {
+        color: 'rgba(20, 20, 20, 0.35)',
+        weight: 5,
+        opacity: 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        fill: false,
+        interactive: false
+      };
+    }
+
+    /* Ghosts match the current year's stroke weight so a changed border reads
+       as strongly as a live one. The dash rhythm differs from the white line
+       (4/6 vs 5/7) so parallel runs stay tellable apart. */
+    function styleGhost(color) {
+      return () => ({
+        color,
+        weight: 2.5,
+        opacity: 0.85,
+        lineCap: 'round',
+        lineJoin: 'round',
+        dashArray: '4, 6',
+        fill: false,
+        interactive: false
+      });
+    }
+
+    const stylePrev = styleGhost('#d92b2b');
+    const styleFuture = styleGhost('#e3a81f');
+
+    /* ── Geometry helpers ── */
+    function extractRings(latlngs) {
+      if (!latlngs || !latlngs.length) return [];
+      if (latlngs[0].lat !== undefined) return [latlngs];
+      let rings = [];
+      for (const item of latlngs) {
+        rings = rings.concat(extractRings(item));
+      }
+      return rings;
+    }
+
+    function signedArea(ring) {
+      let a = 0;
+      for (let i = 0, len = ring.length; i < len; i++) {
+        const j = (i + 1) % len;
+        a += (ring[i].lng * ring[j].lat) - (ring[j].lng * ring[i].lat);
+      }
+      return a;
+    }
+
+    function getOuterRings(latlngs) {
+      const all = extractRings(latlngs);
+      if (all.length <= 1) return all;
+      const areas = all.map(r => ({ ring: r, area: signedArea(r), abs: Math.abs(signedArea(r)) }));
+      const maxAbs = Math.max(...areas.map(a => a.abs));
+      const dominant = areas.find(a => a.abs === maxAbs).area >= 0 ? 1 : -1;
+      return areas
+        .filter(a => (a.area >= 0 ? 1 : -1) === dominant)
+        .map(a => a.ring);
+    }
+
+    function ringCenter(ring) {
+      let lat = 0, lng = 0;
+      for (const p of ring) { lat += p.lat; lng += p.lng; }
+      return L.latLng(lat / ring.length, lng / ring.length);
+    }
+
+    function ringBoundsArea(ring) {
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      for (const p of ring) {
+        minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat);
+        minLng = Math.min(minLng, p.lng); maxLng = Math.max(maxLng, p.lng);
+      }
+      return (maxLat - minLat) * (maxLng - minLng);
+    }
+
+    /* ── Label builder ── */
+    function buildLabels(geoJsonLayer, labelsGroup) {
+      labelsGroup.clearLayers();
+      const zoom = map.getZoom();
+      const minZoomForAll = 4;
+      const minZoomForExclaves = 5;
+
+      geoJsonLayer.eachLayer(layer => {
+        const props = layer.feature?.properties || {};
+        const name = props.NAME || props.ABBREVN || props.SUBJECTO || '';
+        if (!name) return;
+
+        const latlngs = layer.getLatLngs ? layer.getLatLngs() : [];
+        const rings = getOuterRings(latlngs);
+        if (!rings.length) return;
+
+        const areas = rings.map(r => ringBoundsArea(r));
+        const maxArea = Math.max(...areas);
+
+        rings.forEach((ring, idx) => {
+          const area = areas[idx];
+          const isExclave = (rings.length > 1 && area < maxArea * 0.5);
+
+          // Zoom gating
+          if (zoom < minZoomForAll) return;
+          if (isExclave && zoom < minZoomForExclaves) return;
+
+          const center = ringCenter(ring);
+          const cls = isExclave ? 'map-label exclave' : 'map-label';
+          const size = isExclave ? '9px' : (zoom > 6 ? '11px' : '10px');
+
+          const marker = L.marker(center, {
+            icon: L.divIcon({
+              className: 'map-label-wrapper',
+              html: `<span class="${cls}" style="font-size:${size}">${name}</span>`,
+              iconSize: [100, 20],
+              iconAnchor: [50, 10]
+            }),
+            interactive: false
+          });
+          labelsGroup.addLayer(marker);
+        });
+      });
+    }
+
+    /* ── Data loader ── */
+    function setLoading(delta) {
+      pending += delta;
+      loading.classList.toggle('active', pending > 0);
+    }
+
+    async function fetchGeo(year) {
+      if (geoCache[year]) return geoCache[year];
+
+      setLoading(1);
+      try {
+        const response = await fetch(`${baseUrl}/world_${year}.geojson`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const geojson = await response.json();
+        geoCache[year] = geojson;
+        return geojson;
+      } catch (err) {
+        console.error(`Failed to load borders for ${year}:`, err);
+        return null;
+      } finally {
+        setLoading(-1);
+      }
+    }
+
+    async function buildCurrent(year) {
+      if (currentCache[year]) return currentCache[year];
+
+      const geojson = await fetchGeo(year);
+      if (!geojson) return null;
+
+      const shadow = L.geoJSON(geojson, {
+        pane: 'currentBorders',
+        style: styleShadow,
+        smoothFactor: 2,
+        interactive: false
+      });
+
+      const main = L.geoJSON(geojson, {
+        pane: 'currentBorders',
+        style: styleStripe,
+        smoothFactor: 2,
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties || {};
+          const name = props.NAME || props.ABBREVN || props.SUBJECTO || 'Unknown';
+          layer.bindTooltip(name, {
+            sticky: true,
+            className: 'spiekermann-tooltip',
+            direction: 'top',
+            offset: [0, -6]
+          });
+        }
+      });
+
+      const group = L.layerGroup([shadow, main]);
+      group._mainLayer = main;
+      currentCache[year] = group;
+      return group;
+    }
+
+    async function buildGhost(year, kind) {
+      const key = `${year}:${kind}`;
+      if (ghostCache[key]) return ghostCache[key];
+
+      const geojson = await fetchGeo(year);
+      if (!geojson) return null;
+
+      const layer = L.geoJSON(geojson, {
+        pane: kind === 'prev' ? 'ghostPrev' : 'ghostFuture',
+        style: kind === 'prev' ? stylePrev : styleFuture,
+        smoothFactor: 2,
+        interactive: false
+      });
+      ghostCache[key] = layer;
+      return layer;
+    }
+
+    /* ── Render ── */
+    function updateLegend(year, prevYear, futureYear) {
+      yearNumber.textContent = year;
+      currentYearTag.textContent = year;
+      prevYearTag.textContent = prevYear === null ? '—' : prevYear;
+      futureYearTag.textContent = futureYear === null ? '—' : futureYear;
+
+      prevRow.classList.toggle('disabled', prevYear === null);
+      futureRow.classList.toggle('disabled', futureYear === null);
+      prevToggle.disabled = prevYear === null;
+      futureToggle.disabled = futureYear === null;
+    }
+
+    async function render() {
+      const token = ++renderToken;
+      const idx = parseInt(yearSlider.value, 10);
+      const year = years[idx];
+      const prevYear = idx > 0 ? years[idx - 1] : null;
+      const futureYear = idx < years.length - 1 ? years[idx + 1] : null;
+
+      currentYear = year;
+      updateLegend(year, prevYear, futureYear);
+
+      if (currentLayerGroup) { map.removeLayer(currentLayerGroup); currentLayerGroup = null; }
+      if (prevLayer) { map.removeLayer(prevLayer); prevLayer = null; }
+      if (futureLayer) { map.removeLayer(futureLayer); futureLayer = null; }
+      labelsLayer.clearLayers();
+
+      if (!borderToggle.checked) return;
+
+      const jobs = [];
+
+      if (prevToggle.checked && prevYear !== null) {
+        jobs.push(buildGhost(prevYear, 'prev').then(layer => {
+          if (layer && token === renderToken) { layer.addTo(map); prevLayer = layer; }
+        }));
+      }
+
+      if (futureToggle.checked && futureYear !== null) {
+        jobs.push(buildGhost(futureYear, 'future').then(layer => {
+          if (layer && token === renderToken) { layer.addTo(map); futureLayer = layer; }
+        }));
+      }
+
+      jobs.push(buildCurrent(year).then(group => {
+        if (group && token === renderToken) {
+          group.addTo(map);
+          currentLayerGroup = group;
+          if (group._mainLayer) buildLabels(group._mainLayer, labelsLayer);
+        }
+      }));
+
+      await Promise.all(jobs);
+    }
+
+    yearSlider.addEventListener('input', render);
+    borderToggle.addEventListener('change', render);
+    prevToggle.addEventListener('change', render);
+    futureToggle.addEventListener('change', render);
+
+    map.on('zoomend', () => {
+      if (currentLayerGroup && currentLayerGroup._mainLayer) {
+        buildLabels(currentLayerGroup._mainLayer, labelsLayer);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

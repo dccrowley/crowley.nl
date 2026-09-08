@@ -1,0 +1,203 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://crowley.nl/#person",
+      "name": "Don Crowley",
+      "givenName": "Don",
+      "familyName": "Crowley",
+      "jobTitle": "Head of Design",
+      "url": "https://crowley.nl/",
+      "image": "https://crowley.nl/don-crowley-portrait.jpg",
+      "nationality": "Irish",
+      "description": "Design leader with 30+ years of practice across Sony Music Europe, Deutsche Bank, Aegon, Iddink Group (Magister), and Alef Education. Currently Head of Design at Alef Education, leading seventeen people across Product Design, Content Design, and Product Operations, and positioning for European director-level design roles.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Alef Education",
+        "url": "https://www.alefeducation.com/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Abu Dhabi",
+        "addressCountry": "AE"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/doncrowley/",
+        "https://github.com/dccrowley"
+      ],
+      "knowsAbout": [
+        "Design Leadership",
+        "UX Strategy",
+        "Design Systems",
+        "Design Operations",
+        "Product Operations",
+        "Team Leadership",
+        "AI Integration",
+        "AI-Augmented Design Workflows",
+        "Product Discovery",
+        "Top-Task Analysis",
+        "EdTech",
+        "FinTech",
+        "GovTech"
+      ],
+      "affiliation": {
+        "@type": "Role",
+        "roleName": "Guest Lecturer",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "The Hague University of Applied Sciences"
+        }
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "UX Management Certification",
+          "credentialCategory": "Professional Certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Nielsen Norman Group"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Strategic Design Leadership Masterclass",
+          "credentialCategory": "Professional Development",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "TU Delft"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://crowley.nl/#advisory",
+      "name": "Don Crowley — Design Leadership Advisory",
+      "url": "https://crowley.nl/",
+      "image": "https://crowley.nl/don-crowley-card.jpg",
+      "description": "Independent advisory for design and product organisations: design leadership, design and product operations, AI adoption in design teams, and product discovery. Available for boardroom-level advisory engagements across Europe.",
+      "serviceType": [
+        "Design leadership advisory",
+        "Design operations consulting",
+        "Product operations consulting",
+        "AI adoption for design teams",
+        "Product discovery and research strategy"
+      ],
+      "provider": {
+        "@id": "https://crowley.nl/#person"
+      },
+      "founder": {
+        "@id": "https://crowley.nl/#person"
+      },
+      "areaServed": [
+        { "@type": "Country", "name": "Netherlands" },
+        { "@type": "Country", "name": "Ireland" },
+        { "@type": "Country", "name": "United Kingdom" },
+        { "@type": "Country", "name": "Belgium" },
+        { "@type": "Country", "name": "United Arab Emirates" }
+      ],
+      "knowsAbout": [
+        "Design Leadership",
+        "Design Operations",
+        "Product Operations",
+        "AI-Augmented Design Workflows",
+        "Product Discovery",
+        "Cross-Cultural Team Building"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crowley.nl/#website",
+      "url": "https://crowley.nl/",
+      "name": "Don Crowley",
+      "description": "Portfolio, case studies, and writing from Don Crowley, Head of Design at Alef Education and independent design leadership advisor.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://crowley.nl/#person"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://crowley.nl/#faq",
+      "url": "https://crowley.nl/",
+      "about": {
+        "@id": "https://crowley.nl/#person"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Don Crowley?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Don Crowley is a design leader with more than 30 years of practice. He is Head of Design at Alef Education in Abu Dhabi, leading seventeen people across Product Design, Content Design, and Product Operations. His career spans Sony Music Europe, Deutsche Bank, Aegon, and Iddink Group (Magister)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Don Crowley do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He leads design organisations and ships AI tools solo. As Head of Design at Alef Education he runs Product Design, Content Design, and Product Operations, and he builds production AI workflows using Claude Code, custom MCP servers, and the Vercel CLI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Don Crowley lead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He leads by six principles, each earned on a real project. Cut before you build: he reduced a library of sixty templates to twenty-two governed components, saving 200,000 euro a year. Depth over breadth: six interviews on Magister showed that 95 per cent of daily usage sat in six to ten tasks and unlocked over 3 million euro of investment. Build the tooling yourself: he shipped a feedback analytics dashboard that cut decision cycles from ten days to three. Grow people past the job: he widens scope before title, and his lead designer left for a role bigger than Don could offer him. Adapt the communication, not the people: he leads seventeen people across six nationalities and twelve markets. Make the results visible: when one team cut a research cycle from three days to three hours, the rest of the organisation asked for the same programme, and the design system reached 95 per cent adoption in six months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Don Crowley available for hire or advisory work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. He is positioning for senior, director-level design roles in Europe and is available for independent advisory engagements at board level. His target markets are the Netherlands, Ireland, the United Kingdom, Belgium, and the United Arab Emirates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Don Crowley based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He is Irish, lives in Abu Dhabi, and holds property in Friesland in the Netherlands. He is actively positioning for design leadership roles across Europe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Don Crowley's design philosophy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "His practice combines Swiss typographic discipline (the Spiekermann school, an 8px base unit, WCAG AA contrast) with AI-augmented workflows and the operational craft of running design teams across cultures and time zones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What has Don Crowley built with AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Working solo, he has built an AI Chief of Staff on Claude Code, a two-rail analytics workflow that turns Amplitude data into a deployed page in minutes, and dcharts, a fifteen-type SVG chart library. He also built live teacher dashboards from plain-English questions using a custom MCP server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Don Crowley's notable results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "His top-task research on Magister, a platform with more than 2 million users, unlocked over 3 million euro of investment and reversed a declining market position. At Alef he built an AI capability programme across forty people, consolidated sixty-plus templates to twenty-two reusable components, and led a seventeen-person design organisation across six nationalities, promoting designers from within."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Don Crowley's qualifications?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He holds a UX Management certification from the Nielsen Norman Group and completed the Strategic Design Leadership Masterclass at TU Delft. He has guest-lectured at The Hague University of Applied Sciences."
+          }
+        }
+      ]
+    }
+  ]
+}

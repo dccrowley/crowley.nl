@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From a Monday-Morning Question to a Live Dashboard by Lunch — Don Crowley</title>
+<meta name="description" content="A Head of Year asked how her Year 4 students were engaging with maths this week. The same question, on the old route, would have surfaced a live URL the following Tuesday. On the new route, it surfaced one before the next bell.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/blog/question-to-dashboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/blog/question-to-dashboard.html">
+<meta property="og:title" content="From a Monday-Morning Question to a Live Dashboard by Lunch">
+<meta property="og:description" content="A Head of Year asked how her Year 4 students were engaging with maths this week. The same question, on the old route, would have surfaced a live URL the following Tuesday. On the new route, it surfaced one before the next bell.">
+<meta property="og:image" content="https://crowley.nl/blog/question-to-dashboard-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="article:published_time" content="2026-05-22">
+<meta property="article:author" content="Don Crowley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From a Monday-Morning Question to a Live Dashboard by Lunch">
+<meta name="twitter:description" content="A Head of Year asked how her Year 4 students were engaging with maths this week. The same question, on the old route, would have surfaced a live URL the following Tuesday. On the new route, it surfaced one before the next bell.">
+<meta name="twitter:image" content="https://crowley.nl/blog/question-to-dashboard-poster.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crowley.nl/blog/"},{"@type":"ListItem","position":3,"name":"From a Monday-Morning Question to a Live Dashboard by Lunch","item":"https://crowley.nl/blog/question-to-dashboard.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"From a Monday-Morning Question to a Live Dashboard by Lunch","description":"A Head of Year asked how her Year 4 students were engaging with maths this week. The old route would have surfaced a live URL the following Tuesday. The new route surfaced one before the next bell. Built solo with Claude Code, a custom MCP server, and the Vercel CLI.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design","worksFor":{"@type":"Organization","name":"Alef Education"}},"datePublished":"2026-05-22","publisher":{"@type":"Person","name":"Don Crowley"},"url":"https://crowley.nl/blog/question-to-dashboard.html","mainEntityOfPage":"https://crowley.nl/blog/question-to-dashboard.html","keywords":["EdTech","learning analytics","Vercel","Claude Code","MCP","AI workflow","design leadership","teacher dashboard","Alef"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"From question to dashboard: a Head of Year's Monday-morning question, answered before lunch","description":"A 50-second walkthrough of the workflow. A plain-English question about Year 4 maths engagement becomes a styled, deployed teacher dashboard on a live Vercel URL. Built solo by Don Crowley, Head of Design at Alef Education.","thumbnailUrl":"https://crowley.nl/blog/question-to-dashboard-poster.jpg","uploadDate":"2026-05-22","duration":"PT50S","contentUrl":"https://crowley.nl/blog/from_question_to_dashboard_v2_1080p.mp4","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl"}}
+</script>
+    <link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
+.blog-main{max-width:var(--max-width)}
+.blog-sidebar{padding-top:.5rem}
+.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar ul{list-style:none;padding:0}
+.blog-sidebar li{margin-bottom:1rem}
+.blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
+.blog-sidebar li a:hover{color:var(--orange)}
+.blog-sidebar li.active a{color:var(--orange);font-weight:400}
+.blog-sidebar .sidebar-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.blog-sidebar .sidebar-cta a{color:var(--orange)}
+article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
+article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style: normal;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
+article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
+article p{margin-bottom:1.15rem}
+article ul,article ol{margin:0 0 1.25rem 1.5rem}
+article li{margin-bottom:.4rem}
+article strong{font-weight:600}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.2rem;font-style: normal;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.outcome-block{background:var(--bg-elev);border:none;padding:1.5rem 2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem;margin-top:0}
+.outcome-block p{margin-bottom:.6rem}
+.outcome-block p:last-child{margin-bottom:0}
+.video-wrap{margin:2rem 0;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.video-wrap-inner{padding:56.25% 0 0 0;position:relative;background:#1C1916}
+.video-wrap-inner iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+.series-callout{margin:2.5rem 0;padding-top:1.25rem;border-top:1px solid var(--border);font-size:.92rem;line-height:1.6;color:var(--text-mid)}
+.series-callout strong{color:var(--ink-soft);display:block;font-family:var(--font-mono);font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem}
+.post-nav{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem}
+.post-nav span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.post-nav a{color:var(--orange);text-decoration:none;font-weight:400}
+.post-nav a:hover{color:var(--navy)}
+footer{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:768px){.blog-layout{grid-template-columns:1fr;gap:2rem}.blog-sidebar{order:2;border-top:1px solid var(--border);padding-top:2rem}}
+@media(max-width:600px){html{font-size:16px}article h1{font-size:1.8rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}.blog-layout{padding:2rem 1.25rem 4rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="../index.html">Don Crowley</a>
+  <nav><a href="../index.html#work">Work</a><a href="index.html">Writing</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<div class="blog-layout">
+<main class="blog-main">
+<article>
+
+<h1>From a Monday-Morning Question to a Live Dashboard by Lunch</h1>
+<p class="subtitle">A Head of Year asked how her Year 4 students were engaging with maths this week. On the old route, the answer would arrive the following Tuesday. On the new route, it arrived before the next bell.</p>
+<p class="post-meta">Don Crowley &middot; May 2026 &middot; Part 1 of 2</p>
+
+<p>A teacher's question is the smallest unit of curiosity a school runs on. The question in this demo is the kind every Head of Year asks on a Monday morning, and almost never gets back inside the same week. The video below shows the same question landing on two different routes. One ends with a ticket called <span class="metric-inline">DATA-1947</span> and a delivery promise for next Tuesday. The other ends with a <span class="metric-inline">live URL</span> shared back before lunch.</p>
+
+<div class="video-wrap">
+  <div class="video-wrap-inner">
+    <video
+      controls
+      preload="metadata"
+      playsinline
+      poster="question-to-dashboard-poster.jpg"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:var(--bg);"
+      title="From question to dashboard: a Head of Year's Monday-morning question, answered before lunch">
+      <source src="from_question_to_dashboard_v2_1080p.mp4" type="video/mp4">
+      <track kind="captions" src="from_question_to_dashboard_v2_1080p.en.vtt" srclang="en" label="English" default>
+      Your browser does not support embedded video. <a href="from_question_to_dashboard_v2_1080p.mp4">Download the MP4</a>.
+    </video>
+  </div>
+</div>
+
+<details class="video-transcript">
+  <summary>Transcript</summary>
+  <div class="video-transcript-body">
+    <p>Monday morning, a Head of Year asks: how are our Year 4 students engaging with maths this week? Usually, that's a Slack to data, a ticket in the queue, a meeting on Thursday, a dashboard next Tuesday.</p>
+    <p>I asked Claude the same question, and pointed it at Amplitude. It wrote the query, pulled the events, found the patterns: lesson starts, completion rates, time on task.</p>
+    <p>Then it built the dashboard, charts, KPIs, and the layout, using the design system, not whatever it felt like, and shipped it to a live URL on Vercel.</p>
+    <p>One prompt. No tickets. Asked Monday morning, answered by lunch. That's the bar now.</p>
+  </div>
+</details>
+
+<h2>Why it matters</h2>
+
+<p>Most decisions inside a school, or inside any product that serves a school, are still made on a stale screenshot or a half-remembered conversation. The gap between "I have a question about how my students are doing" and "I have a shareable artefact that answers it" is where teaching attention leaks out of the week. By the time the dashboard arrives, the week it was about is over.</p>
+
+<p>If the person leading design can answer a teacher's question in the time it takes to walk to the staff room, the cost of being curious drops to near zero. That is the thing that changes how a team builds for schools.</p>
+
+<div class="pullquote">A team that can move from a Head of Year's question to a defensible answer before lunch makes different decisions to a team that takes eight days.</div>
+
+<h2>How it works</h2>
+
+<ol>
+<li>One terminal command takes the teacher's question as a plain-English prompt.</li>
+<li>A custom MCP server resolves the prompt into a query against the learning-analytics events table, scoped to the right cohort, subject, and week.</li>
+<li>The results are summarised into KPI tiles and a by-day chart: active learners, completion rate, average time on task, lessons started.</li>
+<li>A code generator wraps the summary in a Swiss-grid HTML teacher dashboard, styled to the crowley.nl design system: 8px base unit, WCAG AA contrast, the teal-and-cream palette.</li>
+<li>The Vercel CLI deploys the static page and returns a live URL. <span class="metric-inline">y4-maths-dashboard.vercel.app</span> is in the clipboard before the next bell.</li>
+</ol>
+
+<h2>The stack</h2>
+
+<ul>
+<li><strong>Claude Code</strong> as the orchestrator that reads the prompt, writes the query, and runs the deploy</li>
+<li><strong>A custom MCP server</strong> that translates a teacher's question into a learning-analytics query, with the cohort, subject, and date window pinned</li>
+<li><strong>Vercel</strong> for instant static deployment, returning a shareable URL</li>
+<li><strong>Remotion</strong> and the <strong>ElevenLabs Rory voice</strong> for this explainer video</li>
+</ul>
+
+<h2>What this changes</h2>
+
+<p>Design leadership in EdTech is shifting from producing artefacts to building loops. The team that can move from a teacher's question to a defensible answer before lunch makes different decisions to the team that takes eight days. Not better-informed. Differently shaped, and with more conviction behind them.</p>
+
+<p>This project is one piece of a small set of AI tools I am building solo, to operate that way myself, and to set the bar for what the team around me should expect from the loop.</p>
+
+<div class="outcome-block">
+  <h3>Outcome</h3>
+  <p>Speed-to-answer for a single Head-of-Year question reduced from <span class="metric-inline">next Tuesday</span> to <span class="metric-inline">before the next bell</span>.</p>
+  <p>Built solo. No engineering ticket. No analyst booking. No Figma handoff.</p>
+  <p>The full case study, including the data gate and cold-reader critique step, is documented as <a href="../amplitude-workflow.html">A Two-Rail Analytics Workflow That Refuses to Lie</a>.</p>
+</div>
+
+<div class="series-callout">
+  <strong>Part 1 of 2</strong>
+  This video shows the workflow: a teacher's question to a live URL, before the next bell. <a href="dcharts-svg-library.html">Part 2</a> shows the chart library the dashboard renders into. Fifteen SVG chart types, two themes, built solo.
+</div>
+
+</article>
+
+<div class="post-nav">
+  <span>Next article</span>
+  <a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies &rarr;</a>
+</div>
+</main>
+<aside class="blog-sidebar">
+<h3>Articles</h3>
+<ul>
+<li><a href="webmcp-consent-theater.html">WebMCP: The Login Is the Trick, and the Loaded Gun</a></li>
+<li><a href="ai-that-disagrees.html">How I Made My AI Disagree With Me</a></li><li><a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly</a></li>
+<li><a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies</a></li>
+<li class="active"><a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch</a></li>
+<li><a href="school-administrator-sneakers.html">We Were Arrogant &mdash; And a School Administrator in Sneakers Proved It</a></li>
+<li><a href="ai-chief-of-staff.html">How I Built an AI Chief of Staff Using Claude Code</a></li>
+<li><a href="hiring-designers.html">Why I Stopped Trusting Job Titles When Hiring Designers</a></li>
+<li><a href="6-interviews-roadmap.html">How 6 User Interviews Changed a 10-Year Roadmap</a></li>
+</ul>
+<div class="sidebar-cta">
+<p>I write about design leadership, AI adoption, and building teams across cultures.</p>
+<p><a href="https://www.linkedin.com/in/doncrowley/">Follow on LinkedIn</a></p>
+</div>
+</aside>
+</div>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>

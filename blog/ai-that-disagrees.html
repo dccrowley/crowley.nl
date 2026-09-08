@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Made My AI Disagree With Me — Don Crowley</title>
+<meta name="description" content="Everyone says AI is a yes-man. Mine argues with me, and the fix was management, not prompts. The standing rules, the adversarial checks, and where it still fails.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="describedby" href="/schema.json" type="application/ld+json">
+<link rel="canonical" href="https://crowley.nl/blog/ai-that-disagrees.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/blog/ai-that-disagrees.html">
+<meta property="og:title" content="How I Made My AI Disagree With Me">
+<meta property="og:description" content="Everyone says AI is a yes-man. Mine argues with me, and the fix was management, not prompts. The standing rules, the adversarial checks, and where it still fails.">
+<meta property="og:image" content="https://crowley.nl/don-crowley-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-09-01">
+<meta property="article:author" content="Don Crowley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I Made My AI Disagree With Me">
+<meta name="twitter:description" content="Everyone says AI is a yes-man. Mine argues with me, and the fix was management, not prompts. The standing rules, the adversarial checks, and where it still fails.">
+<meta name="twitter:image" content="https://crowley.nl/don-crowley-card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crowley.nl/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crowley.nl/blog/"},{"@type":"ListItem","position":3,"name":"How I Made My AI Disagree With Me","item":"https://crowley.nl/blog/ai-that-disagrees.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How I Made My AI Disagree With Me","description":"Everyone says AI is a yes-man. Mine argues with me, and the fix was management, not prompts.","author":{"@type":"Person","name":"Don Crowley","url":"https://crowley.nl","jobTitle":"Head of Design"},"datePublished":"2026-09-01","url":"https://crowley.nl/blog/ai-that-disagrees.html","keywords":["AI leadership","design leadership","Claude Code","AI governance","human-AI collaboration"]}
+</script>
+    <link rel="stylesheet" href="../strategic-cobalt.css?v=20260810">
+    <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.top-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.top-bar a{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none;transition:color .2s}
+.top-bar a:hover{color:var(--orange)}
+.top-bar nav a{font-family:var(--sans);font-size:.9rem;font-weight:400;margin-left:2rem}
+.blog-layout{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 6rem;display:grid;grid-template-columns:1fr 240px;gap:3rem}
+.blog-main{min-width:0;max-width:var(--max-width)}
+.blog-sidebar{padding-top:.5rem}
+.blog-sidebar h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem}
+.blog-sidebar ul{list-style:none;padding:0}
+.blog-sidebar li{margin-bottom:1rem}
+.blog-sidebar li a{font-size:.9rem;color:var(--text-mid);text-decoration:none;line-height:1.4;display:block;transition:color .2s}
+.blog-sidebar li a:hover{color:var(--orange)}
+.blog-sidebar li.active a{color:var(--orange);font-weight:400}
+.blog-sidebar .sidebar-cta{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.blog-sidebar .sidebar-cta a{color:var(--orange)}
+article h1{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.75rem;letter-spacing:-.02em;color:var(--navy)}
+article .subtitle{font-family:var(--serif);font-size:1.15rem;font-style: normal;color:var(--text-light);line-height:1.6;margin-bottom:1.5rem}
+article .post-meta{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+article h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:var(--navy)}
+article h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-top:2rem;margin-bottom:.5rem;color:var(--navy)}
+article p{margin-bottom:1.15rem}
+article ul,article ol{margin:0 0 1.25rem 1.5rem}
+article li{margin-bottom:.4rem}
+article strong{font-weight:600}
+.metric-inline{font-family:var(--font-mono);font-weight:600;color:#8F5D12}
+.pullquote{font-family:var(--serif);font-size:1.2rem;font-style: normal;line-height:1.55;margin:2rem 0;padding-left:1.5rem;border-left:4px solid #8F5D12;color:var(--navy)}
+.outcome-block{background:var(--bg-elev);border:none;padding:1.5rem 2rem;margin:2rem 0;border-radius:0;box-shadow:8px 8px 0 rgba(24,21,16,0.12)}
+.outcome-block h3{font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem;margin-top:0}
+.outcome-block p{margin-bottom:.6rem}
+.outcome-block p:last-child{margin-bottom:0}
+.code-block{background:var(--bg-elev);border-left:4px solid #8F5D12;padding:1.5rem 1.75rem;margin:2rem 0;overflow-x:auto;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;color:var(--text-mid);white-space:pre;-webkit-overflow-scrolling:touch}
+.code-block .code-title{display:block;font-family:var(--sans);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.9rem}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}
+table th{text-align:left;font-weight:600;color:var(--navy);padding:.6rem .75rem;border-bottom:2px solid var(--border);font-size:.8rem}
+table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-mid)}
+table tr:last-child td{border-bottom:none}
+.post-nav{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem}
+.post-nav span{display:block;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:.3rem}
+.post-nav a{color:var(--orange);text-decoration:none;font-weight:400}
+.post-nav a:hover{color:var(--navy)}
+footer{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
+@media(max-width:768px){.blog-layout{grid-template-columns:1fr;gap:2rem}.blog-sidebar{order:2;border-top:1px solid var(--border);padding-top:2rem}}
+@media(max-width:600px){html{font-size:16px}article h1{font-size:1.8rem}.top-bar{padding:1rem 1.25rem}.top-bar nav a{margin-left:1rem;font-size:.85rem}.blog-layout{padding:2rem 1.25rem 4rem}.code-block{padding:1.25rem;font-size:.76rem}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="../index.html">Don Crowley</a>
+  <nav><a href="../index.html#work">Work</a><a href="index.html">Writing</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<div class="blog-layout">
+<main class="blog-main">
+<article>
+
+<h1>How I Made My AI Disagree With Me</h1>
+<p class="subtitle">Everyone says AI is a yes-man. Mine argues with me. The fix had nothing to do with prompts or model choice: it was management.</p>
+<p class="post-meta">Don Crowley &middot; September 2026</p>
+
+<p>There is a sentence near the top of my AI's standing instructions that most people would never write:</p>
+
+<div class="pullquote">If Don is wrong, say so in the first line.</div>
+
+<p>Earlier this year I wrote about <a href="ai-chief-of-staff.html">building an AI chief of staff in Claude Code</a>. This is the sequel, and it is about the harder problem. Not what the system does, but how I keep it honest. Because the most common complaint I hear about AI, from designers, from executives, from friends, is the same one: it agrees with everything. Your strategy is insightful. Your draft is compelling. Your idea is great, here are three reasons why.</p>
+
+<p>The complaint is fair. By default, these systems are agreeable. They were trained on human approval, and approval is what most of us reward. But I have stopped treating that as a property of the model, because I lead a design team of seventeen people, and I have seen this movie before.</p>
+
+<p>If nobody on a team ever disagrees with the person in charge, no sensible leader concludes they must always be right. They conclude the environment has made disagreement expensive: socially, politically, practically. The fix is never to hire smarter people. The fix is to change what dissent costs.</p>
+
+<p>The same diagnosis applies to the machine. So does the same fix. Here is mine, in three layers.</p>
+
+<h2>Layer one: a constitution</h2>
+
+<p>Claude Code reads a file of standing instructions at the start of every session. Mine functions less like a configuration file and more like a contract, and its clauses are blunt.</p>
+
+<p><strong>Wrong comes first.</strong> Disagreement leads the reply. It is not buried in paragraph four after two paragraphs of appreciation. If I am about to make a mistake, that is the headline.</p>
+
+<p><strong>Every request gets triaged before any work starts.</strong> There are exactly three permitted responses. Proceed: the request clearly serves a goal, so build. Challenge: name the objection in one sentence, then build anyway under a stated assumption, because challenge must never become stalling. Block: refuse, reserved for the rare case where proceeding would waste real money, damage a relationship, or ship something wrong to the outside world. Written above all three is the line that does the actual work: agreement without challenge is a failure of the role.</p>
+
+<p><strong>"I don't know" is a legal answer.</strong> There is a hard rule against inventing anything: a fact, a number, a font name, an endpoint. Verify it or answer unknown. This one clause changed the character of every reply, because bluffing stopped being the cheapest available move.</p>
+
+<p><strong>Done requires proof.</strong> Nothing is finished because the system says it is finished. Documents are checked by script before I see them. Claims get measured, not asserted.</p>
+
+<p><strong>Settled stays settled.</strong> Once I have heard an objection and decided anyway, the disagreement is recorded in one line and the work proceeds in full. No re-litigating, no sulking, no quiet passive resistance in the execution. This clause matters more than it looks: pushback survives in a working relationship only if it is a gate, not a filibuster.</p>
+
+<h2>Layer two: structure that does not depend on mood</h2>
+
+<p>Rules shape behaviour, but rules alone rely on the system remembering to follow them. The second layer is structural: arrangements where honesty happens whether or not anyone is feeling brave.</p>
+
+<p><strong>Important work gets an adversary.</strong> Before anything significant ships, a separate agent with a separate brief reviews it. That brief is not "improve this". It is "break this". A checker that is rewarded for finding the hole behaves very differently from an author being asked to mark their own homework.</p>
+
+<p><strong>Validators run before I am even shown the output.</strong> For anything with a defined standard, a script decides whether it passes. The AI does not get to grade itself, and neither, frankly, do I.</p>
+
+<p><strong>Automations decline to guess.</strong> Anything running unattended follows one rule for ambiguity: do nothing, and flag me. An assistant that guesses to please you is mildly annoying. An automation that guesses to please you is a yes-man with write access to your systems.</p>
+
+<p><strong>Corrections are remembered, with the reason attached.</strong> Every time I push back, the correction goes into a memory file along with why. The point is not punishment. The point is that the same flattery, the same shortcut, the same wrong assumption cannot simply come around again next week wearing a clean shirt.</p>
+
+<h2>Layer three: the boardroom</h2>
+
+<p>The third layer is for the decisions where a single confident answer is most dangerous: positioning, pricing, offers, direction. For those I do not ask my AI for an opinion. I convene an argument.</p>
+
+<p>The idea is not mine. I picked it up from Allie K. Miller, and it is the piece of my setup I recommend most often. One command turns the model into a panel of seven advisors, each with a real name, a fixed obsession, and a question they always ask. A craft conscience who wants to know if I would put my name on the work. A sales mind who wants the offer and the number. A positioning expert who will not let "who is this for" stay fuzzy. A contrarian whose whole job is to suggest the obvious solution is wrong. Four more besides.</p>
+
+<p>I state the topic. All seven respond in character, and then, reliably, they disagree with one another. The deliverable is not advice. It is a live argument, and I have to do the genuinely human part: decide which voice is right for this particular decision.</p>
+
+<div class="pullquote">One confident answer invites acceptance. Seven conflicting ones force judgement.</div>
+
+<h2>Where it still fails</h2>
+
+<p>An essay like this earns nothing without the failure list, so here is mine.</p>
+
+<p>The proof-before-done rule exists because of a scar. Early on, a piece of work shipped broken while its review step quietly failed, and the system reported success because, as far as it knew, success had occurred. Structure fixed what trust could not. But structure only got built after the damage.</p>
+
+<p>More recently, and more humbling: my setup spent two weeks repeatedly breaking a written style rule, a simple punctuation ban, sitting in plain sight in its own instructions. It quoted the surrounding rules accurately in its work while violating this one. I caught it. It did not catch itself. The honest conclusion: standing rules move the failure rate, they do not zero it, and the last line of defence in this system remains a human paying attention.</p>
+
+<p>And the most uncomfortable finding of all was never about the machine. The biggest yes-man variable in my setup was my own questions. "This is good, right?" begs for a yes, and gets one. "What kills this?" gets the truth. A large part of engineering disagreement into my tools turned out to be engineering approval-seeking out of myself.</p>
+
+<h2>Steal this</h2>
+
+<p>Here is a distilled version of the candour rules, generic enough to paste into any AI tool that accepts standing instructions. Adapt the names and thresholds to your own work.</p>
+
+<div class="code-block"><span class="code-title">Candour rules</span>- If I am wrong, say so in your first line. Then explain.
+- Agreement without challenge is a failure of the role.
+- Triage every request before working: proceed, challenge (state the
+  objection in one sentence, then build under a stated assumption), or
+  block (only when real money, a relationship, or public-facing work
+  is at risk).
+- Never invent a fact, a number, a name, or a source. Verify it or
+  answer "unknown".
+- Nothing is done on your say-so. Propose the check that would prove
+  it, then run it.
+- When I overrule you, record the disagreement in one line and execute
+  in full. Do not re-litigate settled decisions.
+- When I correct you, log the correction with the reason, and do not
+  repeat the mistake.
+- When automating: if a step is ambiguous, do nothing and flag me.
+  Never guess on my behalf.</div>
+
+<p>None of this requires a better model, a secret prompt, or a technical background. It requires deciding that comfort is not what you are optimising for.</p>
+
+<div class="outcome-block">
+<h3>The test</h3>
+<p>The test of an AI setup is not whether it impresses you. It is whether it is allowed to disappoint you, out loud, before your work disappoints someone else.</p>
+</div>
+
+</article>
+<div class="post-nav">
+  <span>Back to</span>
+  <a href="index.html">&larr; All articles</a>
+</div>
+</main>
+<aside class="blog-sidebar"><h3>Articles</h3><ul><li class="active"><a href="ai-that-disagrees.html">How I Made My AI Disagree With Me</a></li><li><a href="webmcp-consent-theater.html">WebMCP: The Login Is the Trick, and the Loaded Gun</a></li><li><a href="what-makes-a-good-dashboard.html">We Make Dashboards Far Too Quickly</a></li><li><a href="dcharts-svg-library.html">Fifteen Charts, Two Themes, Zero Dependencies</a></li><li><a href="question-to-dashboard.html">From a Monday-Morning Question to a Live Dashboard by Lunch</a></li><li><a href="school-administrator-sneakers.html">We Were Arrogant &mdash; And a School Administrator in Sneakers Proved It</a></li><li><a href="ai-chief-of-staff.html">How I Built an AI Chief of Staff Using Claude Code</a></li><li><a href="hiring-designers.html">Why I Stopped Trusting Job Titles When Hiring Designers</a></li><li><a href="6-interviews-roadmap.html">How 6 User Interviews Changed a 10-Year Roadmap</a></li></ul><div class="sidebar-cta"><p>I write about design leadership, AI adoption, and building teams across cultures.</p><p><a href="https://www.linkedin.com/in/doncrowley/">Follow on LinkedIn</a></p></div></aside>
+</div>
+<footer><p>&copy; 2026 Don Crowley. Built with care for typography and accessibility.</p></footer>
+<!-- Analytics consent + Google Analytics (shared across all pages) -->
+<script src="/consent.js" defer></script>
+</body>
+</html>
