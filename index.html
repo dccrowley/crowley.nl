@@ -971,7 +971,7 @@
         }
         .work-featured-grid {
             display: grid;
-            grid-template-columns: 120px 1fr;
+            grid-template-columns: 400px 1fr;
             gap: 48px;
             align-items: start;
         }
@@ -981,6 +981,76 @@
             font-size: 4rem;
             line-height: 1;
             color: #E3A81F;
+        }
+        /* Featured card dashboard panel: redraws the feedback analytics
+           dashboard in the card's own palette, so the image reads as part
+           of the card rather than a screenshot dropped into it. */
+        .work-dash {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-family: 'Fira Mono', ui-monospace, monospace;
+        }
+        .work-dash .work-featured-num { margin-bottom: 28px; }
+        .work-dash-kicker {
+            font-size: 0.6875rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #B5AD9C;
+        }
+        .work-dash-title {
+            margin: 0 0 12px;
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            font-size: 1.375rem;
+            line-height: 1.2;
+            color: #F8F4E8;
+        }
+        .work-dash-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 16px;
+            font-size: 0.8125rem;
+            color: #E8E2D2;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(248, 244, 232, 0.08);
+        }
+        .work-dash-row .n { font-feature-settings: "tnum" 1; color: #B5AD9C; }
+        .work-dash-row .bar {
+            grid-column: 1 / -1;
+            height: 8px;
+            background: rgba(248, 244, 232, 0.14);
+            position: relative;
+        }
+        .work-dash-row .bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: var(--w);
+            background: #CFC8B8;
+        }
+        .work-dash-row.hot, .work-dash-row.hot .n { color: #E3A81F; }
+        .work-dash-row.hot .bar::after { background: #E3A81F; }
+        .work-dash-corr {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(248, 244, 232, 0.15);
+        }
+        .work-dash-corr .v {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: #E3A81F;
+            line-height: 1;
+        }
+        .work-dash-corr .l {
+            font-size: 0.6875rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #CFC8B8;
+            line-height: 1.5;
         }
         .work-featured-body {
             display: flex;
@@ -1095,7 +1165,16 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
-            background: #F8F4E8;
+            /* Solid card colour first: if the image never loads, the card
+               is the same dark as the featured card (01). The gradient
+               keeps the photograph very dark so cream text stays AA. */
+            background-color: #26231D;
+            background-image: linear-gradient(180deg, rgba(38, 35, 29, 0.55) 0%, rgba(38, 35, 29, 0.78) 55%, rgba(38, 35, 29, 0.94) 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #F8F4E8;
+            min-height: 520px;
             padding: 40px 36px;
             box-shadow: 8px 8px 0 rgba(24, 21, 16, 0.15);
             transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
@@ -1104,13 +1183,15 @@
             transform: translate(-2px, -2px);
             box-shadow: 10px 10px 0 rgba(24, 21, 16, 0.15);
         }
+        .work-card--02 { background-image: linear-gradient(180deg, rgba(38, 35, 29, 0.55) 0%, rgba(38, 35, 29, 0.78) 55%, rgba(38, 35, 29, 0.94) 100%), url('work-02.webp'); }
+        .work-card--03 { background-image: linear-gradient(180deg, rgba(38, 35, 29, 0.55) 0%, rgba(38, 35, 29, 0.78) 55%, rgba(38, 35, 29, 0.94) 100%), url('work-03.webp'); }
+        .work-card--04 { background-image: linear-gradient(180deg, rgba(38, 35, 29, 0.55) 0%, rgba(38, 35, 29, 0.78) 55%, rgba(38, 35, 29, 0.94) 100%), url('work-04.webp'); }
         .work-card-num {
             font-family: 'Fira Mono', ui-monospace, monospace;
             font-weight: 600;
             font-size: 2.75rem;
             line-height: 1;
-            color: #8F5D12;   /* darkened from --accent-2, which measures
-                                 1.93:1 on this cream and fails 3:1 */
+            color: #E3A81F;
         }
         .work-card-meta {
             font-family: 'Fira Mono', ui-monospace, monospace;
@@ -1118,7 +1199,7 @@
             font-weight: 400;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--ink-soft);
+            color: #B5AD9C;
         }
         .work-card-title {
             margin: 0;
@@ -1126,7 +1207,7 @@
             font-weight: 600;
             font-size: 1.5rem;
             line-height: 1.25;
-            color: var(--ink);
+            color: #E3A81F;
         }
         .work-card-stat {
             margin: 14px 0 24px;
@@ -1136,7 +1217,7 @@
             display: block;
             font-size: 1.75rem;
             font-weight: 700;
-            color: #8F5D12;
+            color: #E3A81F;
             letter-spacing: 0.01em;
         }
         .work-card-stat .l {
@@ -1145,7 +1226,7 @@
             font-size: 0.6875rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--ink-soft);
+            color: #E8E2D2;
         }
         .work-card-link {
             position: relative;
@@ -1157,13 +1238,13 @@
             font-size: 0.875rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--ink);
+            color: #F8F4E8;
             text-decoration: none;
-            border-bottom: 2px solid #8F5D12;
+            border-bottom: 2px solid #E3A81F;
             padding-bottom: 5px;
             transition: color 0.2s;
         }
-        .work-card-link:hover { color: #8F5D12 !important; }
+        .work-card-link:hover { color: #E3A81F !important; }
         .work-card-link::before {
             content: '';
             position: absolute;
@@ -1172,7 +1253,7 @@
         }
         .work-card-link:focus-visible { outline: none; }
         .work-card:has(.work-card-link:focus-visible) {
-            outline: 3px solid var(--ink);
+            outline: 3px solid #F8F4E8;
             outline-offset: 4px;
         }
 
@@ -2064,7 +2145,19 @@
 
             <article class="work-featured">
                 <div class="work-featured-grid">
-                    <div class="work-featured-num">01</div>
+                    <div class="work-dash" aria-hidden="true">
+                        <div class="work-featured-num">01</div>
+                        <div class="work-dash-kicker">Teacher journey / friction point</div>
+                        <p class="work-dash-title">Where the workflow breaks</p>
+                        <div class="work-dash-row"><span>Open assignments</span><span class="n">2,847</span><span class="bar" style="--w:100%"></span></div>
+                        <div class="work-dash-row"><span>Click create new</span><span class="n">2,134</span><span class="bar" style="--w:75%"></span></div>
+                        <div class="work-dash-row"><span>Select content</span><span class="n">1,876</span><span class="bar" style="--w:66%"></span></div>
+                        <div class="work-dash-row"><span>Open differentiation</span><span class="n">987</span><span class="bar" style="--w:35%"></span></div>
+                        <div class="work-dash-row hot"><span>Configure levels &minus;57%</span><span class="n">423</span><span class="bar" style="--w:15%"></span></div>
+                        <div class="work-dash-row"><span>Assign to groups</span><span class="n">312</span><span class="bar" style="--w:11%"></span></div>
+                        <div class="work-dash-row"><span>Complete &amp; publish</span><span class="n">234</span><span class="bar" style="--w:8%"></span></div>
+                        <div class="work-dash-corr"><span class="v">0.89</span><span class="l">Complaints &harr; drop-off<br>correlation</span></div>
+                    </div>
                     <div class="work-featured-body">
                         <div class="work-featured-meta">Alef Education &middot; 2022 &rarr; Now</div>
                         <h3 class="work-featured-title">Design System and Product Operations</h3>
@@ -2092,7 +2185,7 @@
             </article>
 
             <div class="work-cards">
-                <article class="work-card">
+                <article class="work-card work-card--02">
                     <div class="work-card-num">02</div>
                     <div class="work-card-meta">Sanoma Learning &middot; NL &middot; 2018</div>
                     <h3 class="work-card-title">Strategic Discovery for a 2M+ User Platform</h3>
@@ -2100,7 +2193,7 @@
                     <a href="magister.html" class="work-card-link">Case study &rarr;</a>
                 </article>
 
-                <article class="work-card">
+                <article class="work-card work-card--03">
                     <div class="work-card-num">03</div>
                     <div class="work-card-meta">Alef Education &middot; 2023 &rarr; Now</div>
                     <h3 class="work-card-title">Making an Organisation AI-Native</h3>
@@ -2108,7 +2201,7 @@
                     <a href="ai-capability.html" class="work-card-link">Case study &rarr;</a>
                 </article>
 
-                <article class="work-card">
+                <article class="work-card work-card--04">
                     <div class="work-card-num">04</div>
                     <div class="work-card-meta">Alef Education &middot; 2022 &rarr; Now</div>
                     <h3 class="work-card-title">Building a Team That Ships and Stays</h3>
