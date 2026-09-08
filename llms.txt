@@ -41,6 +41,8 @@ He writes in UK English, builds in HTML and React, ships solo when the path is c
 
 - [WebMCP: Consent Theater](https://crowley.nl/webmcp/): A running demo of an AI agent shopping a fake store under no consent, naive consent, and poisoned consent, then the honest handshake that defeats all three attacks.
 - [ROAST: give an agent your browser](https://crowley.nl/webmcp-challenge/): The same store under four consent models - none, naive, poisoned, and a mandate - with intent, authority, and effect bound together.
+- [Monday-morning question, lunch-time dashboard (demo)](https://crowley.nl/qd/): The live dashboard built from a Head of Year's question about Year 4 maths engagement, the working result behind the article of the same name.
+- [Historical Borders](https://crowley.nl/historymap.html): An interactive map experiment showing how borders in Europe moved over time.
 - [Bead Chute](https://crowley.nl/beads.html): A generative toy. Coloured beads trickle down a grid, fuse into glass tubes, and get wiped out, running forever and never quite the same twice.
 
 ## FAQ

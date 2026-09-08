@@ -91,11 +91,26 @@
         "@id": "https://crowley.nl/#person"
       },
       "areaServed": [
-        { "@type": "Country", "name": "Netherlands" },
-        { "@type": "Country", "name": "Ireland" },
-        { "@type": "Country", "name": "United Kingdom" },
-        { "@type": "Country", "name": "Belgium" },
-        { "@type": "Country", "name": "United Arab Emirates" }
+        {
+          "@type": "Country",
+          "name": "Netherlands"
+        },
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Belgium"
+        },
+        {
+          "@type": "Country",
+          "name": "United Arab Emirates"
+        }
       ],
       "knowsAbout": [
         "Design Leadership",
@@ -115,7 +130,153 @@
       "inLanguage": "en-GB",
       "publisher": {
         "@id": "https://crowley.nl/#person"
-      }
+      },
+      "hasPart": [
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/",
+          "url": "https://crowley.nl/",
+          "name": "Don Crowley — Design Leader | UX Strategy, Design Operations & Team Leadership"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/blog/",
+          "url": "https://crowley.nl/blog/",
+          "name": "Writing | Design Leadership, AI, and Team Building"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/tools.html",
+          "url": "https://crowley.nl/tools.html",
+          "name": "The Toolbox"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/magister.html",
+          "url": "https://crowley.nl/magister.html",
+          "name": "Magister: Strategic Discovery for a 2M+ User Platform"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/ai-capability.html",
+          "url": "https://crowley.nl/ai-capability.html",
+          "name": "Building AI Capability Across 40 People"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/design-system-ops.html",
+          "url": "https://crowley.nl/design-system-ops.html",
+          "name": "Design System & Product Operations"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/cross-cultural-org.html",
+          "url": "https://crowley.nl/cross-cultural-org.html",
+          "name": "Building a Cross-Cultural Design Organisation"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/product-operations.html",
+          "url": "https://crowley.nl/product-operations.html",
+          "name": "Product Operations as a Discipline"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/amplitude-workflow.html",
+          "url": "https://crowley.nl/amplitude-workflow.html",
+          "name": "A Two-Rail Analytics Workflow"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/dashboard-anatomy.html",
+          "url": "https://crowley.nl/dashboard-anatomy.html",
+          "name": "The Anatomy of a Dashboard"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/ai-that-disagrees.html",
+          "url": "https://crowley.nl/blog/ai-that-disagrees.html",
+          "name": "How I Made My AI Disagree With Me"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/webmcp-consent-theater.html",
+          "url": "https://crowley.nl/blog/webmcp-consent-theater.html",
+          "name": "WebMCP: The Login Is the Trick, and the Loaded Gun"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/what-makes-a-good-dashboard.html",
+          "url": "https://crowley.nl/blog/what-makes-a-good-dashboard.html",
+          "name": "We Make Dashboards Far Too Quickly"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/question-to-dashboard.html",
+          "url": "https://crowley.nl/blog/question-to-dashboard.html",
+          "name": "From a Monday-Morning Question to a Live Dashboard by Lunch"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/dcharts-svg-library.html",
+          "url": "https://crowley.nl/blog/dcharts-svg-library.html",
+          "name": "Fifteen Charts, Two Themes, Zero Dependencies"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/school-administrator-sneakers.html",
+          "url": "https://crowley.nl/blog/school-administrator-sneakers.html",
+          "name": "We Were Arrogant — And a School Administrator in Sneakers Proved It"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/ai-chief-of-staff.html",
+          "url": "https://crowley.nl/blog/ai-chief-of-staff.html",
+          "name": "How I Built an AI Chief of Staff Using Claude Code"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/hiring-designers.html",
+          "url": "https://crowley.nl/blog/hiring-designers.html",
+          "name": "Why I Stopped Trusting Job Titles When Hiring Designers"
+        },
+        {
+          "@type": "Article",
+          "@id": "https://crowley.nl/blog/6-interviews-roadmap.html",
+          "url": "https://crowley.nl/blog/6-interviews-roadmap.html",
+          "name": "How 6 User Interviews Changed a 10-Year Roadmap"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/webmcp/",
+          "url": "https://crowley.nl/webmcp/",
+          "name": "WebMCP: Consent Theater"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/webmcp-challenge/",
+          "url": "https://crowley.nl/webmcp-challenge/",
+          "name": "ROAST - what happens when you give an agent your browser"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/beads.html",
+          "url": "https://crowley.nl/beads.html",
+          "name": "Bead Chute"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/qd/",
+          "url": "https://crowley.nl/qd/",
+          "name": "From Question to Dashboard"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crowley.nl/historymap.html",
+          "url": "https://crowley.nl/historymap.html",
+          "name": "Historical Borders"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
