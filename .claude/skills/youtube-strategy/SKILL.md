@@ -152,7 +152,8 @@ Thumbnail rules:
 - Text is brief. Brevity is the whole game.
 - Image and text are a juxtaposition, not a repeat.
 - Guide the eye: reader goes left to right, finds the whites of the eyes first, then follows a line to the object. Use rule of thirds and depth.
-- One accent colour. If the arrow is red, nothing else is red. Arrows measurably lift impressions.
+- Standing rule: every thumbnail concept includes an arrow. Hand-drawn is fine. Bryant's A/B data shows a small arrow measurably lifts impressions because it tells the eye where to look. Keep this until Don's own split tests show it hurting, then retire it and note the date here.
+- One accent colour. If the arrow is red, nothing else is red.
 - Dark or black backgrounds stand out against a bright feed. Red block behind white text is proven and now common; use with intent.
 - Show the transformation or the conflict, with the subject mid-action so the still has motion.
 - Authority cues that need no reading (scrubs for a doctor, a boardroom for a leader).
@@ -254,7 +255,7 @@ Video brief (`YT: Brief - [working title]`):
 - Core viewer and broad viewer
 - Wow factor used
 - 10 titles, ranked, with the format and reason
-- 3 thumbnail concepts (image, text, accent colour, eye path)
+- 3 thumbnail concepts (image, text, arrow placement, accent colour, eye path)
 - Intro script (first 30 seconds, verbatim)
 - Structure outline (sections, the over-deliver layer, the ending tension)
 - Give (CTA) and description links
@@ -294,7 +295,7 @@ Before delivering any brief or packaging, score it 1 to 10 on each dimension and
 - Demand proof (are there real outliers, plural, with reasons)
 - Idea strength (contrarian, wow factor, cross-niche reach)
 - Title (max loaded, rhythm, three points, not a summary)
-- Thumbnail (passes cover-the-text, one accent, eye path, feed test)
+- Thumbnail (passes cover-the-text, has an arrow, one accent, eye path, feed test)
 - Intro (title verbatim, promise-proof-plan, over-deliver by 30s)
 - Fit to core viewer (one-glance recognition)
 - Give (CTA passes the unbiased expert test)
