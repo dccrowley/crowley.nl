@@ -33,29 +33,34 @@ The method is distilled from two sources: Jake Bryant (strategist behind 2.5 bil
 
 ## Creator profile
 
-Fill this in during the first session. Every deliverable must be checked against it. If any field is blank, ask before producing packaging.
+Filled in the first session on 2026-09-13. Every deliverable must be checked against it.
 
 - Name and on-camera role: Don Crowley, Head of Design at Alef Education, 30 plus years across four countries, AI-forward leader
-- Niche (one line):
-- Wow factor (what Don has that nobody else on YouTube in this niche has):
-- Primary goal for the first 6 months (views, leads, revenue, authority):
-- Success KPI at 6 months (a number, not a feeling):
-- Offer or next step behind the videos (product, service, newsletter, nothing yet):
-- Core viewer (the person who must feel "this is for me" in one glance):
-- Broad viewer (the person outside the niche we also want to pull in):
-- Format and lift (talking head, screen, whiteboard, on location; hours available per video):
-- Cadence commitment (weekly is the default while learning; fortnightly minimum):
-- Team (editor, thumbnail designer, researcher, or solo):
-- Views versus revenue trade-off accepted (see Rule 3):
+- Niche (one line): AI adoption for medium and large companies, taking teams past chat into real workflows, with IT and compliance in the room
+- Wow factor: has trained a 40 person organisation and run a national EdTech AI rollout with IT and compliance sign-off. Most AI content is made by solo operators who have never had to get past a security review.
+- Primary goal for the first 6 months: leads and revenue, not views
+- Success KPI at 6 months: qualified training enquiries per month (set the number in the first data review; views are a diagnostic, not the goal)
+- Offer: a paid AI training programme for companies. Lead magnet: an AI rollout readiness scorecard or rollout plan template, gated by email
+- Core viewer: product, operations and technology executives in any sector who have to make AI adoption work across a team, not just for themselves
+- Broad viewer: any manager stuck at chat. Uses ChatGPT or Claude alone and wants the next step for their team. Large pool, pulls the click
+- Titles follow the execs-in-any-sector boundary. EdTech is credibility, not the niche. Name education only when the story needs it
+- Format and lift: weekly, solo, higher polish. Descript for the cut, Claude with Hyperframes and Remotion for graphics and motion. Budget the polish so weekly holds for 12 weeks
+- Cadence commitment: weekly for 12 weeks. Fortnightly only if a video is a full production
+- Team: solo, with AI tooling. Delegate the demand map to an AI run or a VA
+- Views versus revenue trade-off: accepted. Fewer views, higher value per thousand. Go broad through the "manager stuck at chat" angle without losing the executive's one-glance recognition
 
-Interview questions to fill the profile, in order:
-1. What do you want to happen in the next 6 months? If you got a million views per upload but made no money, are you happy?
-2. What do you have that nobody else in this space has? Years, results, access, a contrarian view.
-3. Who is the one person the video must be for, and who is the broader person we also want?
-4. What can you sell or offer at the end, and what would an unbiased expert still recommend?
-5. What is the realistic lift per video, and can you hold weekly for 12 weeks?
+Off limits on camera:
+- Naming Alef Education or its clients. Use "a national EdTech rollout" or "a 40 person organisation" phrasing
+- Naming vendors negatively. No takedowns of specific AI tools or companies
+- Fear-based packaging is allowed but must be honest and about the viewer's situation, never about a named vendor
 
----
+Positioning implications for every brief:
+- The unique mechanism is "IT and compliance in the room". Most viewers want the outcome (a team that actually uses AI). Package the outcome, use the mechanism as the hook. Example shape: "If you don't understand [compliance, IT, the security review], you don't understand why your AI rollout stalled"
+- The contrarian angle available: the blockers (IT, compliance) are the reason rollouts succeed, not fail. Make them the hero
+- Cross-niche bridges worth testing: money (what a stalled rollout costs), time (from chat to workflow in 30 days), status (the manager whose team moved first)
+- Every video should be one the core executive would forward to their IT lead
+
+Re-interview when any of these change: offer, core viewer, cadence, or after the first month's data review.
 
 ## Ten rules (the non-negotiables)
 
